@@ -1,6 +1,6 @@
 // <span class="og-tooltip" data-tip="Copy link"><button aria-label="Copy link">…</button></span>
 // CSS-only: shows on hover and keyboard focus. Put the same text in aria-label so screen
-// readers announce it (the tooltip itself is decorative).
+// readers announce it (the tooltip itself is decorative). og-ui.js lets Esc hide it.
 // Placement: data-tip-side="bottom" (default top).
 .og-tooltip {
   position: relative;
@@ -38,6 +38,11 @@
 
   &:focus-within::after {
     transition-delay: 0ms;
+  }
+
+  // Esc hides it until focus and the pointer leave (og-ui.js; WCAG 1.4.13).
+  &[data-og-tip-hidden]::after {
+    opacity: 0;
   }
 
   &[data-tip-side='bottom']::after {

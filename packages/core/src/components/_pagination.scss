@@ -6,6 +6,7 @@
 //   <a class="og-pagination__item" href="?p=2" aria-current="page">2</a>
 //   <span class="og-pagination__gap">…</span>
 // </nav>
+// On the first page mark Previous aria-disabled="true"; og-ui.js stops it activating.
 .og-pagination {
   display: inline-flex;
   flex-wrap: wrap;

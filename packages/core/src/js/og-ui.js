@@ -21,9 +21,13 @@ export function initOgUI(root = document) {
   syncSliders(root);
   if (started) return;
   started = true;
+  // Screen readers only announce changes to a live region that already existed.
+  toastRegion();
 
   document.addEventListener('click', onClick);
   document.addEventListener('keydown', onKeydown);
+  document.addEventListener('focusout', onTooltipLeave);
+  document.addEventListener('mouseout', onTooltipLeave);
   document.addEventListener('input', onInput);
   document.addEventListener('toggle', onToggle, true);
   window.addEventListener('resize', repositionOpenPopovers, { passive: true });
@@ -36,6 +40,12 @@ export function initOgUI(root = document) {
 function onClick(event) {
   const target = event.target;
   if (!(target instanceof Element)) return;
+
+  // aria-disabled links stay focusable so screen readers find them, but must not activate.
+  if (target.closest('a[aria-disabled="true"]')) {
+    event.preventDefault();
+    return;
+  }
 
   const opener = target.closest('[data-og-open]');
   if (opener) {
@@ -123,11 +133,18 @@ function menuItems(menu) {
 }
 
 // ---------------------------------------------------------------------------
-// Keyboard: menus and tabs
+// Keyboard: tooltips, menus and tabs
 
 function onKeydown(event) {
   const target = event.target;
   if (!(target instanceof Element)) return;
+
+  // Esc hides an open tooltip without moving focus (WCAG 1.4.13).
+  if (event.key === 'Escape') {
+    document
+      .querySelectorAll('.og-tooltip:hover, .og-tooltip:focus-within')
+      .forEach((tip) => tip.setAttribute('data-og-tip-hidden', ''));
+  }
 
   const menu = target.closest('[role="menu"]');
   if (menu) {
@@ -164,6 +181,12 @@ function onKeydown(event) {
       to.focus();
     }
   }
+}
+
+/** A tooltip hidden with Esc shows again once focus and the pointer have left it. */
+function onTooltipLeave(event) {
+  const tip = event.target instanceof Element && event.target.closest('.og-tooltip[data-og-tip-hidden]');
+  if (tip && !tip.contains(event.relatedTarget)) tip.removeAttribute('data-og-tip-hidden');
 }
 
 function selectTab(tab) {
@@ -203,6 +226,17 @@ function syncSliders(root) {
 
 let region = null;
 
+function toastRegion() {
+  if (!region || !region.isConnected) {
+    region = document.createElement('ol');
+    region.className = 'og-toast-region';
+    region.setAttribute('aria-live', 'polite');
+    region.setAttribute('aria-label', 'Notifications');
+    document.body.append(region);
+  }
+  return region;
+}
+
 /**
  * Show a notification.
  * @param {string} title
@@ -212,14 +246,6 @@ let region = null;
  */
 export function ogToast(title, options = {}) {
   const { description, variant, duration = 4000 } = options;
-  if (!region || !region.isConnected) {
-    region = document.createElement('ol');
-    region.className = 'og-toast-region';
-    region.setAttribute('aria-live', 'polite');
-    region.setAttribute('aria-label', 'Notifications');
-    document.body.append(region);
-  }
-
   const toast = document.createElement('li');
   toast.className = `og-toast${variant ? ` og-toast--${variant}` : ''}`;
   if (variant === 'danger') toast.setAttribute('role', 'alert');
@@ -260,7 +286,7 @@ export function ogToast(title, options = {}) {
   toast.addEventListener('focusin', () => clearTimeout(timer));
   toast.addEventListener('focusout', start);
 
-  region.append(toast);
+  toastRegion().append(toast);
   start();
   return dismiss;
 }

@@ -21,12 +21,14 @@
 }
 
 // Dropdown menu: a popover with role="menu".
-// <div popover id="actions" class="og-popover og-menu" role="menu">
+// <button popovertarget="actions" aria-haspopup="menu">Actions</button>
+// <div popover id="actions" class="og-popover og-menu" role="menu" aria-label="Project actions">
 //   <button class="og-menu__item" role="menuitem">Rename</button>
 //   <hr class="og-menu__separator" />
 //   <button class="og-menu__item og-menu__item--danger" role="menuitem">Delete</button>
 // </div>
-// og-ui.js adds arrow-key navigation, Home/End and closes the menu after a choice.
+// og-ui.js focuses the first item, adds arrow keys, Home/End, and closes the menu after a
+// choice or on Tab. Esc and focus return to the trigger come from the popover API.
 .og-menu {
   display: none;
   min-width: 11rem;
