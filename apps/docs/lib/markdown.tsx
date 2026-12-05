@@ -26,7 +26,14 @@ export function Markdown({ source }: { source: string }) {
     for (const para of chunk.split(/\n{2,}/)) {
       const p = para.trim();
       if (!p) continue;
-      if (p.startsWith('## ')) {
+      if (p.startsWith('### ')) {
+        const text = p.slice(4);
+        out.push(
+          <h3 key={key++} id={slugify(text)}>
+            {text}
+          </h3>,
+        );
+      } else if (p.startsWith('## ')) {
         const text = p.slice(3);
         out.push(
           <h2 key={key++} id={slugify(text)}>

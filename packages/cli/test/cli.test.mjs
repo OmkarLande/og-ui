@@ -21,7 +21,7 @@ test('init, theme, add (CSS and React) and index.css order', () => {
   for (const f of ['theme.css', 'base.css', 'themes/glass.css', 'themes/brutal.css', 'components/button.css', 'components/dialog.css', 'components/popover.css']) {
     assert.ok(existsSync(join(dir, 'og-ui', f)), f);
   }
-  for (const f of ['overlays.tsx', 'util.ts', 'og-ui.d.ts']) assert.ok(existsSync(join(dir, 'components/og', f)), f);
+  for (const f of ['overlays.tsx', 'util.ts']) assert.ok(existsSync(join(dir, 'components/og', f)), f);
   assert.match(out, /npm i @og-ui\/core/);
 
   // Scoped themes never claim :root, so they can't override the default by import order.

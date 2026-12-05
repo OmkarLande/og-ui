@@ -37,4 +37,5 @@ for (const name of components) {
 console.log(`  ✓ dist/components/*.css (${components.join(', ')})`);
 
 copyFileSync(join(src, 'js', 'og-ui.js'), join(dist, 'og-ui.js'));
+copyFileSync(join(src, 'js', 'og-ui.d.ts'), join(dist, 'og-ui.d.ts'));
 console.log('  ✓ dist/og-ui.js (behaviours)');

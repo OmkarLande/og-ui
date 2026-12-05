@@ -38,28 +38,221 @@ import { initOgUI } from '@og-ui/core/og-ui.js';
 initOgUI();                          // keyboard for menus and tabs, sliders, toasts
 \`\`\`
 
-## React
+## Use it with your framework
+
+OG UI is plain CSS classes, so it works in any framework: load the two stylesheets once, call \`initOgUI()\` once in the browser, and write the markup from the component pages. React also gets typed components (\`@og-ui/react\`).
+
+### Next.js (app router)
 
 \`\`\`bash
 npm i @og-ui/react @og-ui/core @og-ui/tokens
 \`\`\`
 
 \`\`\`tsx
-// app/layout.tsx (Next.js app router)
+// app/layout.tsx
 import '@og-ui/tokens/themes.css';
 import '@og-ui/core/og-ui.css';
 import { ThemeProvider } from '@og-ui/react';
 
-export default function RootLayout({ children }) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" data-og-theme="clean">
-      <body><ThemeProvider theme="clean">{children}</ThemeProvider></body>
+      <body>
+        <ThemeProvider theme="clean">{children}</ThemeProvider>
+      </body>
     </html>
   );
 }
 \`\`\`
 
-The components are thin, typed wrappers over the same classes. They forward refs, pass native props through and are safe to render on the server.
+\`\`\`tsx
+// app/page.tsx: a server component; the OG UI components are client components already
+import { Button, Card } from '@og-ui/react';
+
+export default function Page() {
+  return (
+    <Card title="Invoice #1042" footer={<Button variant="primary">Send</Button>}>
+      ₹4,200 for design work.
+    </Card>
+  );
+}
+\`\`\`
+
+\`ThemeProvider\` starts the behaviours and lets any client component call \`useTheme()\` to switch theme, mode or density. The components forward refs, pass native props through and render on the server.
+
+### React (Vite)
+
+\`\`\`tsx
+// src/main.tsx
+import { createRoot } from 'react-dom/client';
+import '@og-ui/tokens/themes.css';
+import '@og-ui/core/og-ui.css';
+import { ThemeProvider, Button, useToast } from '@og-ui/react';
+
+function App() {
+  const toast = useToast();
+  return <Button variant="primary" onClick={() => toast('Saved', { variant: 'success' })}>Save</Button>;
+}
+
+createRoot(document.getElementById('root')!).render(
+  <ThemeProvider theme="glass" mode="auto"><App /></ThemeProvider>,
+);
+\`\`\`
+
+### Vue 3
+
+\`\`\`bash
+npm i @og-ui/core @og-ui/tokens
+\`\`\`
+
+\`\`\`ts
+// src/main.ts
+import { createApp } from 'vue';
+import '@og-ui/tokens/themes.css';
+import '@og-ui/core/og-ui.css';
+import { initOgUI } from '@og-ui/core/og-ui.js';
+import App from './App.vue';
+
+createApp(App).mount('#app');
+initOgUI();
+\`\`\`
+
+\`\`\`html
+<!-- src/App.vue -->
+<script setup lang="ts">
+import { ref, watchEffect } from 'vue';
+import { ogToast } from '@og-ui/core/og-ui.js';
+
+const theme = ref('clean');
+watchEffect(() => (document.documentElement.dataset.ogTheme = theme.value));
+</script>
+
+<template>
+  <article class="og-card">
+    <h3 class="og-card__title">Theme</h3>
+    <label class="og-field">
+      <span class="og-label">Theme</span>
+      <span class="og-select">
+        <select v-model="theme">
+          <option value="clean">Clean</option>
+          <option value="glass">Glass</option>
+          <option value="clay">Clay</option>
+        </select>
+      </span>
+    </label>
+    <button class="og-button og-button--primary" @click="ogToast('Saved', { variant: 'success' })">Save</button>
+  </article>
+</template>
+\`\`\`
+
+**Nuxt:** add the two stylesheets to \`css\` in \`nuxt.config.ts\` and call \`initOgUI()\` from a client-only plugin (\`plugins/og-ui.client.ts\`).
+
+### Angular
+
+\`\`\`json
+// angular.json → projects.<app>.architect.build.options
+"styles": [
+  "node_modules/@og-ui/tokens/dist/themes.css",
+  "node_modules/@og-ui/core/dist/og-ui.css",
+  "src/styles.css"
+]
+\`\`\`
+
+\`\`\`ts
+// src/main.ts
+import { bootstrapApplication } from '@angular/platform-browser';
+import { initOgUI } from '@og-ui/core/og-ui.js';
+import { AppComponent } from './app/app.component';
+
+bootstrapApplication(AppComponent).then(() => initOgUI());
+\`\`\`
+
+\`\`\`ts
+// src/app/app.component.ts
+import { Component } from '@angular/core';
+import { ogToast } from '@og-ui/core/og-ui.js';
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  template: \`
+    <article class="og-card">
+      <h3 class="og-card__title">Invoice #1042</h3>
+      <button class="og-button og-button--primary" (click)="send()">Send</button>
+    </article>
+  \`,
+})
+export class AppComponent {
+  send() {
+    ogToast('Invoice sent', { variant: 'success' });
+  }
+}
+\`\`\`
+
+With server-side rendering, call \`initOgUI()\` only in the browser (\`afterNextRender\` or \`isPlatformBrowser\`).
+
+### Svelte and SvelteKit
+
+\`\`\`html
+<!-- src/routes/+layout.svelte (SvelteKit) or App.svelte -->
+<script lang="ts">
+  import '@og-ui/tokens/themes.css';
+  import '@og-ui/core/og-ui.css';
+  import { onMount } from 'svelte';
+  import { initOgUI } from '@og-ui/core/og-ui.js';
+
+  let { children } = $props();
+  onMount(() => initOgUI());
+</script>
+
+{@render children()}
+\`\`\`
+
+\`\`\`html
+<button class="og-button og-button--primary">Save</button>
+\`\`\`
+
+Set \`data-og-theme\` on \`<html>\` in \`src/app.html\` so the first paint is themed.
+
+### Astro
+
+\`\`\`html
+---
+// src/layouts/Layout.astro
+import '@og-ui/tokens/themes.css';
+import '@og-ui/core/og-ui.css';
+---
+<html lang="en" data-og-theme="aurora">
+  <body>
+    <slot />
+    <script>
+      import { initOgUI } from '@og-ui/core/og-ui.js';
+      initOgUI();
+    </script>
+  </body>
+</html>
+\`\`\`
+
+### Plain HTML
+
+No build step: load the files from a CDN.
+
+\`\`\`html
+<!doctype html>
+<html lang="en" data-og-theme="clean">
+  <head>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@og-ui/tokens@0.1/dist/themes.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@og-ui/core@0.1/dist/og-ui.css" />
+  </head>
+  <body>
+    <button class="og-button og-button--primary">Save</button>
+    <script type="module">
+      import { initOgUI } from 'https://cdn.jsdelivr.net/npm/@og-ui/core@0.1/dist/og-ui.js';
+      initOgUI();
+    </script>
+  </body>
+</html>
+\`\`\`
 
 ## Pick a theme and mode
 

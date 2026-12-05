@@ -51,6 +51,22 @@ test('docs: theme switch, dialog in a preview, toast, llms files, registry', asy
   await page.locator('.d-example').first().getByRole('button', { name: 'Success toast' }).click();
   await expect(page.locator('.og-toast')).toContainText('Invoice sent');
 
+  // Ctrl+K search: open, filter, arrow, Enter navigates; "/" opens it too.
+  await page.goto('http://localhost:3200/docs/installation/');
+  await page.keyboard.press('Control+k');
+  await expect(page.locator('.d-search__input')).toBeFocused();
+  await page.keyboard.type('tab');
+  await expect(page.getByRole('option').first()).toContainText('Tabs');
+  await expect(page.getByRole('option').first()).toHaveAttribute('aria-selected', 'true');
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/docs\/components\/tabs\/$/);
+  await page.keyboard.press('/');
+  await expect(page.locator('.d-search')).toHaveJSProperty('open', true);
+  await page.keyboard.type('zzz');
+  await expect(page.locator('.d-search__empty')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.d-search')).toHaveJSProperty('open', false);
+
   const llms = await (await request.get('http://localhost:3200/llms.txt')).text();
   expect(llms).toMatch(/^# OG UI/);
   expect(llms).toContain('/docs/components/tabs/');

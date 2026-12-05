@@ -7,6 +7,7 @@ import '@og-ui/core/og-ui.css';
 import './docs.css';
 import { OgInit } from '../components/og-init';
 import { PreviewThemeProvider } from '../components/theme-context';
+import { Search } from '../components/search';
 
 const sans = Manrope({ subsets: ['latin'], variable: '--d-font-sans', display: 'swap' });
 const mono = Geist_Mono({ subsets: ['latin'], variable: '--d-font-mono', display: 'swap' });
@@ -34,12 +35,15 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 <span className="d-logo__mark" aria-hidden="true" />
                 OG UI
               </Link>
-              <nav className="d-nav" aria-label="Main">
-                <Link href="/docs/installation/">Install</Link>
-                <Link href="/docs/components/button/">Components</Link>
-                <Link href="/docs/theming/">Theming</Link>
-                <a href="/llms.txt">llms.txt</a>
-              </nav>
+              <div className="d-header__end">
+                <nav className="d-nav" aria-label="Main">
+                  <Link href="/docs/installation/">Install</Link>
+                  <Link href="/docs/components/button/">Components</Link>
+                  <Link href="/docs/theming/">Theming</Link>
+                  <a href="/llms.txt">llms.txt</a>
+                </nav>
+                <Search />
+              </div>
             </div>
           </header>
           <div id="main">{children}</div>

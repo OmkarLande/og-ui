@@ -15,7 +15,10 @@
     "./base.css": "./dist/base.css",
     "./components/*.css": "./dist/components/*.css",
     "./scss/*": "./src/*",
-    "./og-ui.js": "./dist/og-ui.js"
+    "./og-ui.js": {
+      "types": "./dist/og-ui.d.ts",
+      "default": "./dist/og-ui.js"
+    }
   },
   "files": [
     "dist",
