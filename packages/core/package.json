@@ -1,6 +1,6 @@
 {
   "name": "@og-ui/core",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "OG UI core: framework-free components (CSS + a tiny behaviour script) that read the OG UI theme contract.",
   "license": "MIT",
   "author": "Omkar",
