@@ -1,0 +1,52 @@
+// Shared building blocks. Components only ever talk to the theme contract through these.
+
+// Paint one of the three materials: raised, inset or overlay.
+@mixin surface($name) {
+  background: var(--og-surface-#{$name}-fill);
+  border: var(--og-border-width) solid var(--og-surface-#{$name}-border);
+  box-shadow: var(--og-surface-#{$name}-shadow);
+  -webkit-backdrop-filter: var(--og-surface-#{$name}-filter);
+  backdrop-filter: var(--og-surface-#{$name}-filter);
+}
+
+// The effect slot: a ::before layer between the fill and the content. Themes use it for
+// glass highlights, clay sheen, liquid-glass specular edges and (later) textures, so a
+// new theme can add decoration without any component changing.
+@mixin effect-slot($name) {
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--og-surface-#{$name}-highlight);
+    pointer-events: none;
+    z-index: -1;
+  }
+}
+
+@mixin focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--og-color-focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+// Only cheap properties animate. Shadows change instantly on most frames that matter.
+@mixin interactive-transition {
+  transition-property: transform, background-color, border-color, color, box-shadow;
+  transition-duration: var(--og-motion-duration);
+  transition-timing-function: var(--og-easing);
+}
+
+@mixin disabled {
+  &:disabled,
+  &[aria-disabled='true'] {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    pointer-events: none;
+  }
+}

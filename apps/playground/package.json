@@ -1,0 +1,17 @@
+{
+  "name": "@og-ui/playground",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@og-ui/core": "workspace:*",
+    "@og-ui/tokens": "workspace:*"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}

@@ -1,0 +1,26 @@
+@use '../mixins' as *;
+
+// Utility classes to put any element in a theme material:
+// <div class="og-surface og-surface--overlay">…</div>
+.og-surface {
+  @include surface(raised);
+  @include effect-slot(raised);
+
+  border-radius: var(--og-radius-lg);
+
+  &--inset {
+    @include surface(inset);
+
+    &::before {
+      background: var(--og-surface-inset-highlight);
+    }
+  }
+
+  &--overlay {
+    @include surface(overlay);
+
+    &::before {
+      background: var(--og-surface-overlay-highlight);
+    }
+  }
+}

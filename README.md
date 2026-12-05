@@ -1,0 +1,66 @@
+# OG UI
+
+One component library, many design themes. Switch between Clean SaaS, Glassmorphism, Liquid glass,
+Neumorphism, Claymorphism, Neubrutalism and Aurora by changing one attribute: no component code changes.
+
+```html
+<html data-og-theme="glass" data-og-mode="dark">
+  <button class="og-button og-button--primary">Save</button>
+</html>
+```
+
+Docs (soon): https://ui.ogom.in
+
+## How it works
+
+Components never use raw colours or shadows. They read a **theme contract**
+(`packages/tokens/src/contract.ts`): semantic colours, three surface materials
+(`raised`, `inset`, `overlay`), an effect slot (a `::before` layer for highlights and textures)
+and a few "feel" values (radius, border width, press/hover motion). Every theme fills in the
+contract. A new theme is one new file in `packages/tokens/src/themes/`; users change nothing.
+
+- `data-og-theme="<name>"` picks the theme, on `<html>` or on any subtree (themes nest).
+- `data-og-mode="light" | "dark"` forces a mode; leave it off to follow the OS.
+- `--og-accent` re-tints any theme: `<html style="--og-accent: #e11d48">`.
+- `data-og-density="compact"` tightens every control and card (default `comfortable`).
+- `data-og-backdrop="grid" | "dots" | "grain" | "photo" | "none"` swaps the page background
+  (photo reads `--og-backdrop-photo: url(...)`). Leave it off for the theme's own backdrop.
+- Six palette colours per theme: `og-badge--1…6` and `og-card--tint-1…6` (full-colour cards in
+  Neubrutalism, soft tints elsewhere).
+- Respects `prefers-reduced-motion` and `prefers-reduced-transparency` automatically.
+
+### Performance rules
+
+- Zero-runtime CSS: switching themes is one attribute change, no JS per component.
+- Only the `overlay` surface may use `backdrop-filter`. Repeated surfaces fake glass with
+  translucency + a highlight. The token build warns when a theme breaks this.
+- Max two shadow layers per surface. Animations stick to `transform`, colours and opacity.
+
+## Packages
+
+| Package | What |
+|---|---|
+| `@og-ui/tokens` | Theme contract + themes, compiled to CSS variables (`themes.css`, `themes/<name>.css`) and JSON |
+| `@og-ui/core` | Framework-free components in SCSS, compiled to `og-ui.css` and `components/<name>.css` |
+| `@og-ui/cli` | The `ogui` command: `ogui add button card`, `ogui theme glass` |
+| `apps/playground` | Live theme switcher and a stress test with up to 3,000 components |
+
+## Develop
+
+Needs Node 22+ and pnpm (`corepack enable pnpm`).
+
+```bash
+pnpm install
+pnpm dev        # builds packages, opens the playground
+pnpm build      # builds every package
+```
+
+Playground shortcuts: `[` and `]` cycle themes. URL params: `?theme=clay&mode=dark&count=600`.
+
+## Release
+
+Veronica builds and runs `npm stage publish`; a maintainer approves each release on npm with 2FA.
+
+## License
+
+MIT © Omkar

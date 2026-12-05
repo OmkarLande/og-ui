@@ -1,0 +1,54 @@
+// <span class="og-badge og-badge--success">Paid</span>
+// Variants: --accent --success --warning --danger --solid (combine: og-badge--accent og-badge--solid)
+.og-badge {
+  --_c: var(--og-color-text-muted);
+
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  height: 1.375rem;
+  padding: 0 0.5rem;
+  border: var(--og-border-width) solid color-mix(in oklab, var(--_c) 35%, transparent);
+  border-radius: var(--og-radius-full);
+  background: color-mix(in oklab, var(--_c) 14%, transparent);
+  // Mixing in the text colour keeps light accents (yellow, lime) readable on light pages.
+  color: color-mix(in oklab, var(--_c) 60%, var(--og-color-text));
+  font-family: var(--og-font);
+  font-size: 0.75rem;
+  font-weight: var(--og-font-weight-strong);
+  line-height: 1;
+  white-space: nowrap;
+
+  &--accent {
+    --_c: var(--og-color-accent);
+  }
+
+  &--success {
+    --_c: var(--og-color-success);
+  }
+
+  &--warning {
+    --_c: var(--og-color-warning);
+  }
+
+  &--danger {
+    --_c: var(--og-color-danger);
+  }
+
+  // Categorical colours from the theme palette: og-badge--1 … og-badge--6
+  @for $i from 1 through 6 {
+    &--#{$i} {
+      --_c: var(--og-palette-#{$i});
+    }
+  }
+
+  &--solid {
+    border-color: var(--og-color-accent-border);
+    background: var(--_c);
+    color: var(--og-color-bg);
+
+    &.og-badge--accent {
+      color: var(--og-color-accent-contrast);
+    }
+  }
+}

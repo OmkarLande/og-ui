@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en" data-og-theme="clean">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OG UI playground</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Nunito:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="pg-bar og-surface og-surface--overlay">
+      <strong class="pg-logo">OG UI</strong>
+      <label class="pg-control">
+        <span class="og-label">Theme</span>
+        <select id="theme" class="og-input pg-select" aria-label="Theme"></select>
+      </label>
+      <div class="pg-control" role="group" aria-label="Mode">
+        <span class="og-label">Mode</span>
+        <div class="pg-seg">
+          <button class="og-button og-button--sm" data-mode="auto" aria-pressed="true">Auto</button>
+          <button class="og-button og-button--sm" data-mode="light" aria-pressed="false">Light</button>
+          <button class="og-button og-button--sm" data-mode="dark" aria-pressed="false">Dark</button>
+        </div>
+      </div>
+      <label class="pg-control">
+        <span class="og-label">Accent</span>
+        <span class="pg-accent">
+          <input id="accent" type="color" value="#4f46e5" aria-label="Accent colour" />
+          <button id="accent-reset" class="og-button og-button--ghost og-button--sm" type="button">Theme default</button>
+        </span>
+      </label>
+      <label class="pg-control">
+        <span class="og-label">Backdrop</span>
+        <select id="backdrop" class="og-input pg-select pg-select--sm" aria-label="Backdrop">
+          <option value="theme">Theme</option>
+          <option value="none">None</option>
+          <option value="grid">Grid</option>
+          <option value="dots">Dots</option>
+          <option value="grain">Grain</option>
+          <option value="photo">Photo</option>
+        </select>
+      </label>
+      <div class="pg-control" role="group" aria-label="Density">
+        <span class="og-label">Density</span>
+        <div class="pg-seg">
+          <button class="og-button og-button--sm" data-density="comfortable" aria-pressed="true">Comfy</button>
+          <button class="og-button og-button--sm" data-density="compact" aria-pressed="false">Compact</button>
+        </div>
+      </div>
+      <label class="pg-control">
+        <span class="og-label">Stress test</span>
+        <select id="count" class="og-input pg-select" aria-label="Number of stress-test cards">
+          <option value="0">Off</option>
+          <option value="50">50 cards (~250 components)</option>
+          <option value="200" selected>200 cards (~1,000 components)</option>
+          <option value="600">600 cards (~3,000 components)</option>
+        </select>
+      </label>
+      <output id="timing" class="og-badge og-badge--accent pg-timing">switch: –</output>
+    </header>
+
+    <main class="pg-main">
+      <section class="pg-hero">
+        <div>
+          <h1 class="pg-title" id="theme-label">Clean SaaS</h1>
+          <p class="pg-lede" id="theme-desc"></p>
+        </div>
+        <div class="pg-row">
+          <button class="og-button og-button--primary">Primary</button>
+          <button class="og-button">Default</button>
+          <button class="og-button og-button--ghost">Ghost</button>
+          <button class="og-button og-button--danger">Delete</button>
+          <button class="og-button" disabled>Disabled</button>
+          <button class="og-button og-button--icon" aria-label="Add">+</button>
+        </div>
+        <div class="pg-row">
+          <span class="og-badge">Default</span>
+          <span class="og-badge og-badge--accent">New</span>
+          <span class="og-badge og-badge--success">Paid</span>
+          <span class="og-badge og-badge--warning">Pending</span>
+          <span class="og-badge og-badge--danger">Failed</span>
+          <span class="og-badge og-badge--accent og-badge--solid">Pro</span>
+        </div>
+        <div class="pg-row">
+          <span class="og-badge og-badge--1">Design</span>
+          <span class="og-badge og-badge--2">Marketing</span>
+          <span class="og-badge og-badge--3">Finance</span>
+          <span class="og-badge og-badge--4">Ops</span>
+          <span class="og-badge og-badge--5">Research</span>
+          <span class="og-badge og-badge--6">Support</span>
+        </div>
+      </section>
+
+      <section class="pg-tints">
+        <article class="og-card og-card--tint-1">
+          <header class="og-card__header">
+            <h2 class="og-card__title">Palette tint 1</h2>
+            <p class="og-card__description">Subtle in most themes, full colour in Neubrutalism.</p>
+          </header>
+        </article>
+        <article class="og-card og-card--tint-2">
+          <header class="og-card__header">
+            <h2 class="og-card__title">Palette tint 2</h2>
+            <p class="og-card__description">The theme's tintStrength decides how loud.</p>
+          </header>
+        </article>
+        <article class="og-card og-card--tint-3">
+          <header class="og-card__header">
+            <h2 class="og-card__title">Palette tint 3</h2>
+            <p class="og-card__description">Text switches to onTint so it stays readable.</p>
+          </header>
+        </article>
+        <article class="og-card og-card--tint-5">
+          <header class="og-card__header">
+            <h2 class="og-card__title">Palette tint 5</h2>
+            <p class="og-card__description">Six colours per theme, for tags, avatars and charts.</p>
+          </header>
+        </article>
+      </section>
+
+      <section class="pg-showcase">
+        <article class="og-card">
+          <header class="og-card__header">
+            <h2 class="og-card__title">Create your account</h2>
+            <p class="og-card__description">Same markup in every theme. Only the tokens change.</p>
+          </header>
+          <div class="og-card__body pg-form">
+            <label class="og-field">
+              <span class="og-label">Name</span>
+              <input class="og-input" placeholder="Omkar" />
+            </label>
+            <label class="og-field">
+              <span class="og-label">Email</span>
+              <input class="og-input" type="email" placeholder="you@example.com" aria-invalid="true" value="omkar@" />
+              <span class="og-hint">Enter a full email address.</span>
+            </label>
+            <label class="og-field">
+              <span class="og-label">Bio</span>
+              <textarea class="og-input og-input--multiline" placeholder="A few words about you"></textarea>
+            </label>
+          </div>
+          <footer class="og-card__footer">
+            <button class="og-button og-button--primary">Create account</button>
+            <button class="og-button og-button--ghost">Cancel</button>
+          </footer>
+        </article>
+
+        <article class="og-card">
+          <header class="og-card__header">
+            <h2 class="og-card__title">Monthly revenue</h2>
+            <p class="og-card__description">Raised surface with the theme's effect slot.</p>
+          </header>
+          <div class="og-card__body">
+            <p class="pg-stat">₹4,82,300</p>
+            <span class="og-badge og-badge--success">+12.4% vs last month</span>
+          </div>
+          <div class="og-surface og-surface--inset pg-well">Inset surface: wells, tracks, pressed states</div>
+        </article>
+
+        <article class="og-card og-card--floating">
+          <header class="og-card__header">
+            <h2 class="og-card__title">Floating panel</h2>
+            <p class="og-card__description">
+              Overlay surface. The only material allowed to use backdrop blur, so pages with
+              hundreds of components stay fast.
+            </p>
+          </header>
+          <footer class="og-card__footer">
+            <button class="og-button og-button--primary og-button--sm">Confirm</button>
+            <button class="og-button og-button--sm">Later</button>
+          </footer>
+        </article>
+
+        <section class="og-card" data-og-theme="brutal" data-og-mode="light">
+          <header class="og-card__header">
+            <h2 class="og-card__title">Nested theme</h2>
+            <p class="og-card__description">
+              This block sets <code>data-og-theme="brutal"</code> on itself. Themes scope to any subtree.
+            </p>
+          </header>
+          <footer class="og-card__footer">
+            <button class="og-button og-button--primary">Ship it</button>
+            <span class="og-badge og-badge--accent og-badge--solid">Scoped</span>
+          </footer>
+        </section>
+      </section>
+
+      <section>
+        <h2 class="pg-h2">Stress test <span class="og-badge" id="count-label"></span></h2>
+        <div id="grid" class="pg-grid"></div>
+      </section>
+    </main>
+
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>

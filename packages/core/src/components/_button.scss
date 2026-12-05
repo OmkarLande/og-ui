@@ -1,0 +1,114 @@
+@use '../mixins' as *;
+
+// <button class="og-button">Save</button>
+// Variants: --primary --ghost --danger   Sizes: --sm --lg   Shape: --icon
+.og-button {
+  @include surface(raised);
+  @include effect-slot(raised);
+  @include focus-ring;
+  @include interactive-transition;
+  @include disabled;
+
+  --_h: var(--og-control-h-md);
+  --_px: var(--og-control-px);
+  --_fs: 0.875rem;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: var(--_h);
+  padding: 0 var(--_px);
+  border-radius: var(--og-radius-control);
+  color: var(--og-color-text);
+  font: inherit;
+  font-family: var(--og-font);
+  font-size: var(--_fs);
+  font-weight: var(--og-font-weight-strong);
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+
+  &:hover {
+    background: color-mix(in oklab, var(--og-surface-raised-fill), var(--og-color-text) 5%);
+    transform: var(--og-motion-hover);
+  }
+
+  &:active {
+    box-shadow: var(--og-surface-inset-shadow);
+    transform: var(--og-motion-press);
+  }
+
+  // Variants -------------------------------------------------------------
+
+  &--primary {
+    background: var(--og-color-accent);
+    border-color: var(--og-color-accent-border);
+    box-shadow: var(--og-effect-glow), var(--og-surface-raised-shadow);
+    color: var(--og-color-accent-contrast);
+
+    &:hover {
+      background: color-mix(in oklab, var(--og-color-accent), var(--og-color-text) 12%);
+    }
+  }
+
+  &--danger {
+    background: var(--og-color-danger);
+    border-color: var(--og-color-accent-border);
+    // Page colour on danger reads well in both modes (dark ink on light red, white on deep red).
+    color: var(--og-color-bg);
+
+    &:hover {
+      background: color-mix(in oklab, var(--og-color-danger), #000 12%);
+    }
+  }
+
+  &--ghost {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+
+    &::before {
+      display: none;
+    }
+
+    &:hover {
+      background: color-mix(in oklab, var(--og-color-text) 8%, transparent);
+      transform: none;
+    }
+
+    &:active {
+      box-shadow: none;
+      background: color-mix(in oklab, var(--og-color-text) 12%, transparent);
+    }
+  }
+
+  // Sizes ------------------------------------------------------------------
+
+  &--sm {
+    --_h: var(--og-control-h-sm);
+    --_px: calc(var(--og-control-px) * 0.75);
+    --_fs: 0.8125rem;
+  }
+
+  &--lg {
+    --_h: var(--og-control-h-lg);
+    --_px: calc(var(--og-control-px) * 1.5);
+    --_fs: 1rem;
+  }
+
+  &--icon {
+    width: var(--_h);
+    padding: 0;
+  }
+
+  &--block {
+    display: flex;
+    width: 100%;
+  }
+}

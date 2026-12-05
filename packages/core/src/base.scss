@@ -1,0 +1,92 @@
+// Optional page-level styles: paints the themed background and text on the root and on
+// any element that switches theme locally (data-og-theme on a section).
+
+:root,
+[data-og-theme] {
+  background-color: var(--og-color-bg);
+  background-image: var(--og-color-bg-image);
+  background-size: var(--og-color-bg-size);
+  color: var(--og-color-text);
+  font-family: var(--og-font);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+[data-og-mode='dark'] {
+  color-scheme: dark;
+}
+
+[data-og-mode='light'] {
+  color-scheme: light;
+}
+
+:root {
+  min-height: 100%;
+}
+
+[class^='og-'],
+[class*=' og-'],
+[class^='og-']::before,
+[class*=' og-']::before {
+  box-sizing: border-box;
+}
+
+// Backdrop switch: data-og-backdrop="theme" (default) | "none" | "grid" | "dots" | "grain" | "photo".
+// "grain" works on <html> only; the others work on any themed element.
+// "photo" reads the image from --og-backdrop-photo: url(...)
+$grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .28 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+[data-og-backdrop='none'] {
+  background-image: none;
+}
+
+[data-og-backdrop='grid'] {
+  --_line: color-mix(in oklab, var(--og-color-text) 7%, transparent);
+  background-image:
+    linear-gradient(var(--_line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--_line) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+[data-og-backdrop='dots'] {
+  background-image: radial-gradient(color-mix(in oklab, var(--og-color-text) 16%, transparent) 1px, transparent 1.5px);
+  background-size: 18px 18px;
+}
+
+// Film grain sits on its own fixed overlay above everything (page-level only),
+// so it never disturbs the theme's own background layers.
+:root[data-og-backdrop='grain']::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  background-image: $grain;
+  background-size: 160px 160px;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+[data-og-backdrop='photo'] {
+  background-image:
+    linear-gradient(
+      color-mix(in oklab, var(--og-color-bg) 30%, transparent),
+      color-mix(in oklab, var(--og-color-bg) 55%, transparent)
+    ),
+    var(--og-backdrop-photo, none);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+// On dark pages the grain is inverted so it shows as light specks.
+:root[data-og-mode='dark'][data-og-backdrop='grain']::before {
+  filter: invert(1);
+  opacity: 0.3;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-og-mode='light'])[data-og-backdrop='grain']::before {
+    filter: invert(1);
+    opacity: 0.3;
+  }
+}

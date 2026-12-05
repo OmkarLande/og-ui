@@ -1,0 +1,32 @@
+/** Small shared values theme files can reuse. Themes are free to ignore them. */
+
+export const fonts = {
+  sans: `Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`,
+  apple: `-apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", sans-serif`,
+  rounded: `Nunito, Quicksand, ui-rounded, ui-sans-serif, system-ui, sans-serif`,
+  grotesk: `"Space Grotesk", Archivo, ui-sans-serif, system-ui, sans-serif`,
+  mono: `"Geist Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`,
+};
+
+/** Status colours that read well on light and dark backgrounds. */
+export const status = {
+  light: { success: '#15803d', warning: '#b45309', danger: '#dc2626' },
+  dark: { success: '#22c55e', warning: '#f59e0b', danger: '#f87171' },
+};
+
+/** Lets users re-tint any theme with `--og-accent` while the theme keeps a default. */
+export const accent = (fallback: string) => `var(--og-accent, ${fallback})`;
+export const accentContrast = (fallback: string) => `var(--og-accent-contrast, ${fallback})`;
+
+/** No glow. A real shadow value so it can sit in a comma-separated box-shadow list. */
+export const noGlow = '0 0 0 transparent';
+
+/** A soft accent glow for dark themes. */
+export const accentGlow = (fallback: string, strength = 55) =>
+  `0 0 24px -4px color-mix(in oklab, var(--og-accent, ${fallback}) ${strength}%, transparent)`;
+
+/** Default categorical palettes, tuned for contrast on light and dark pages. */
+export const palettes = {
+  light: ['#2563eb', '#db2777', '#059669', '#d97706', '#7c3aed', '#0891b2'],
+  dark: ['#60a5fa', '#f472b6', '#34d399', '#fbbf24', '#a78bfa', '#22d3ee'],
+} as const;

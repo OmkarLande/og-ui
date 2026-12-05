@@ -1,0 +1,14 @@
+{
+  "name": "og-ui-monorepo",
+  "private": true,
+  "description": "OG UI: one component library, many design themes. Switch themes with zero code changes.",
+  "license": "MIT",
+  "packageManager": "pnpm@12.26.0",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "pnpm -r --filter \"./packages/**\" build",
+    "dev": "pnpm build && pnpm --filter @og-ui/playground dev",
+    "typecheck": "pnpm -r typecheck",
+    "clean": "pnpm -r exec rm -rf dist"
+  }
+}
