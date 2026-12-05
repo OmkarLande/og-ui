@@ -19,7 +19,7 @@ const toLin = (c: number) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) *
 const toGam = (c: number) => (c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055);
 
 function toOklab([r, g, b]: Rgba): [number, number, number] {
-  const [lr, lg, lb] = [r, g, b].map(toLin);
+  const lr = toLin(r), lg = toLin(g), lb = toLin(b);
   const l = Math.cbrt(0.4122214708 * lr + 0.5363325363 * lg + 0.0514459929 * lb);
   const m = Math.cbrt(0.2119034982 * lr + 0.6806995451 * lg + 0.1073969566 * lb);
   const s = Math.cbrt(0.0883024619 * lr + 0.2817188376 * lg + 0.6299787005 * lb);
@@ -34,12 +34,13 @@ function fromOklab([L, a, b]: [number, number, number], alpha: number): Rgba {
   const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3;
   const m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3;
   const s = (L - 0.0894841775 * a - 1.291485548 * b) ** 3;
-  const rgb = [
-    4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
-    -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
-    -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s,
-  ].map((c) => Math.min(1, Math.max(0, toGam(c))));
-  return [rgb[0], rgb[1], rgb[2], alpha];
+  const g = (c: number) => Math.min(1, Math.max(0, toGam(c)));
+  return [
+    g(4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s),
+    g(-1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s),
+    g(-0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s),
+    alpha,
+  ];
 }
 
 /** color-mix(in oklab, a p, b) with premultiplied alpha, as CSS specifies. */
@@ -47,13 +48,15 @@ function mix(a: Rgba, b: Rgba, p: number): Rgba {
   const alpha = a[3] * p + b[3] * (1 - p);
   if (alpha === 0) return [0, 0, 0, 0];
   const la = toOklab(a), lb = toOklab(b);
-  const lab = la.map((v, i) => (v * a[3] * p + lb[i] * b[3] * (1 - p)) / alpha) as [number, number, number];
-  return fromOklab(lab, alpha);
+  const ch = (i: 0 | 1 | 2) => (la[i] * a[3] * p + lb[i] * b[3] * (1 - p)) / alpha;
+  return fromOklab([ch(0), ch(1), ch(2)], alpha);
 }
 
 /** Paint a translucent colour over an opaque one. */
-const over = (top: Rgba, under: Rgba): Rgba =>
-  [0, 1, 2].map((i) => top[i] * top[3] + under[i] * (1 - top[3])).concat(1) as Rgba;
+const over = (top: Rgba, under: Rgba): Rgba => {
+  const ch = (i: 0 | 1 | 2) => top[i] * top[3] + under[i] * (1 - top[3]);
+  return [ch(0), ch(1), ch(2), 1];
+};
 
 /** Split on top-level commas only. */
 function args(s: string): string[] {
@@ -73,29 +76,28 @@ function parse(css: string): Rgba {
   if (v === 'transparent') return [0, 0, 0, 0];
   let m = /^#([0-9a-f]{3,8})$/i.exec(v);
   if (m) {
-    let h = m[1];
+    let h = m[1]!;
     if (h.length <= 4) h = [...h].map((c) => c + c).join('');
     const n = (i: number) => parseInt(h.slice(i, i + 2), 16) / 255;
     return [n(0), n(2), n(4), h.length === 8 ? n(6) : 1];
   }
   m = /^var\((.*)\)$/s.exec(v);
-  if (m) return parse(args(m[1])[1]);
+  if (m) return parse(args(m[1]!)[1] ?? '');
   m = /^color-mix\((.*)\)$/s.exec(v);
   if (m) {
-    const [, a, b] = args(m[1]);
+    const [, a = '', b = ''] = args(m[1]!);
     const pa = /^(.*?)\s+([\d.]+)%$/.exec(a);
-    return pa ? mix(parse(pa[1]), parse(b), +pa[2] / 100) : mix(parse(a), parse(b), 0.5);
+    return pa ? mix(parse(pa[1]!), parse(b), +pa[2]! / 100) : mix(parse(a), parse(b), 0.5);
   }
   throw new Error(`Cannot parse colour: ${css}`);
 }
 
 const lum = (c: Rgba) => {
-  const [r, g, b] = c.slice(0, 3).map(toLin);
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  return 0.2126 * toLin(c[0]) + 0.7152 * toLin(c[1]) + 0.0722 * toLin(c[2]);
 };
 export function ratio(fg: Rgba, bg: Rgba): number {
-  const [a, b] = [lum(over(fg, bg)), lum(bg)].sort((x, y) => y - x);
-  return (a + 0.05) / (b + 0.05);
+  const a = lum(over(fg, bg)), b = lum(bg);
+  return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 }
 const hex = (c: Rgba) => '#' + c.slice(0, 3).map((x) => Math.round(x * 255).toString(16).padStart(2, '0')).join('');
 
