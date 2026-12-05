@@ -10,8 +10,8 @@ export const fonts = {
 
 /** Status colours that read well on light and dark backgrounds. */
 export const status = {
-  light: { success: '#15803d', warning: '#b45309', danger: '#dc2626' },
-  dark: { success: '#22c55e', warning: '#f59e0b', danger: '#f87171' },
+  light: { success: '#15803d', warning: '#b45309', danger: '#b91c1c' },
+  dark: { success: '#22c55e', warning: '#f59e0b', danger: '#fc8181' },
 };
 
 /** Lets users re-tint any theme with `--og-accent` while the theme keeps a default. */

@@ -12,7 +12,8 @@
   border-radius: var(--og-radius-full);
   background: color-mix(in oklab, var(--_c) 14%, transparent);
   // Mixing in the text colour keeps light accents (yellow, lime) readable on light pages.
-  color: color-mix(in oklab, var(--_c) 60%, var(--og-color-text));
+  // 50% keeps pastel palettes (brutal) at 4.5:1; scripts/contrast.ts checks it.
+  color: color-mix(in oklab, var(--_c) 50%, var(--og-color-text));
   font-family: var(--og-font);
   font-size: 0.75rem;
   font-weight: var(--og-font-weight-strong);

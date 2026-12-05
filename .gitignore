@@ -5,3 +5,5 @@ dist/
 *.tgz
 .env*
 .npmrc
+test-results/
+playwright-report/

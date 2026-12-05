@@ -34,7 +34,7 @@ export default defineTheme({
         onTint: '#0f172a',
         textMuted: '#475569',
         border: 'rgba(255, 255, 255, 0.55)',
-        accent: accent('#6366f1'),
+        accent: accent('#4f46e5'),
         accentContrast: accentContrast('#ffffff'),
         accentBorder: 'transparent',
         focusRing: accent('#4f46e5'),

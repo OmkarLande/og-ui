@@ -19,6 +19,7 @@
   "publishConfig": { "access": "public" },
   "scripts": {
     "build": "tsx scripts/build.ts && tsc -p tsconfig.build.json",
+    "contrast": "tsx scripts/contrast.ts",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {

@@ -14,7 +14,7 @@
   border: var(--og-border-width) solid var(--og-surface-raised-border);
   border-radius: var(--og-radius-full);
   background: color-mix(in oklab, var(--_c) 22%, var(--og-surface-raised-fill));
-  color: color-mix(in oklab, var(--_c) 55%, var(--og-color-text));
+  color: color-mix(in oklab, var(--_c) 50%, var(--og-color-text));
   font-family: var(--og-font);
   font-size: calc(var(--_s) * 0.38);
   font-weight: var(--og-font-weight-strong);
