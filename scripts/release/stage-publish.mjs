@@ -28,12 +28,9 @@ if (major < 11 || (major === 11 && minor < 15)) {
 
 // The token goes into a throwaway npmrc outside the checkout, never into the repo.
 const env = { ...process.env };
+const noToken = !dryRun && !process.env.NPM_TOKEN;
 let npmrc;
-if (!dryRun) {
-  if (!process.env.NPM_TOKEN) {
-    console.error('NPM_TOKEN is not set. In Veronica it comes from the project secret listed in veronica.yml.');
-    process.exit(1);
-  }
+if (!dryRun && !noToken) {
   npmrc = join(tmpdir(), `og-ui-npmrc-${process.pid}`);
   writeFileSync(npmrc, `//registry.npmjs.org/:_authToken=${process.env.NPM_TOKEN}\n`, { mode: 0o600 });
   env.NPM_CONFIG_USERCONFIG = npmrc;
@@ -46,6 +43,13 @@ try {
   const plan = JSON.parse(readFileSync(`${out}/plan.json`, 'utf8')).plan.flat().filter((p) => p.kind === 'publish');
   if (plan.length === 0) {
     console.log('Nothing to stage: every package version is already on npm.');
+    process.exit(0);
+  }
+  // Without a token, say what's waiting and pass, so the rest of the pipeline (the docs) still ships.
+  if (noToken) {
+    console.warn(`\nNPM_TOKEN is not set, so these versions were NOT staged:`);
+    for (const p of plan) console.warn(`  - ${p.name}@${p.version}`);
+    console.warn('Add NPM_TOKEN to the Veronica project env and run the pipeline again.');
     process.exit(0);
   }
 

@@ -130,7 +130,7 @@ Keep the Playwright image tag equal to the `@playwright/test` version in `apps/p
 |---|---|
 | `unknown key "secrets"` | Veronica is older than commit `2893518` (setup step 1). |
 | `ui.ogom.in` doesn't load | Check its `A` record is `201.18.203.49` (Veronica's server), not vps1. |
-| `secret NPM_TOKEN is listed in veronica.yml but not set` | Add `NPM_TOKEN` to the project's env in Veronica. |
+| `warning: secret NPM_TOKEN is listed … but not set` and `these versions were NOT staged` | Add `NPM_TOKEN` in Veronica: project → edit settings → Environment variables (`NPM_TOKEN=…`), then run the pipeline again. The docs still deploy without it. |
 | `staged publishing needs npm >= 11.15` | The stage upgrades npm itself; check that the registry is reachable from Veronica. |
 | `Nothing to stage` | Expected when no version changed. Run `pnpm version-packages` to release. |
 | 403 from `npm stage publish` | The token expired or lacks write access to `@og-ui`; make a new one and update the env var. |
