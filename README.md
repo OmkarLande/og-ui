@@ -73,7 +73,7 @@ Every component's markup is documented at the top of its SCSS file in
 
 ```bash
 claude mcp add og-ui -- npx -y @og-ui/mcp   # or any MCP client: command "npx", args ["-y", "@og-ui/mcp"]
-npx skills add <github-user>/og-ui           # installs skills/og-ui/SKILL.md once this repo is on GitHub
+npx skills add OmkarLande/og-ui              # installs skills/og-ui/SKILL.md once this repo is on GitHub
 ```
 
 Agents can also read https://ui.ogom.in/llms.txt and https://ui.ogom.in/llms-full.txt.
