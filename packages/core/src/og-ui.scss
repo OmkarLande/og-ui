@@ -1,7 +1,28 @@
 // Everything in one file. For single components, use dist/components/<name>.css.
 @use 'base';
 @use 'components/surface';
+// Actions & display
 @use 'components/button';
-@use 'components/card';
-@use 'components/input';
 @use 'components/badge';
+@use 'components/avatar';
+@use 'components/card';
+// Forms
+@use 'components/input';
+@use 'components/select';
+@use 'components/checkbox';
+@use 'components/switch';
+@use 'components/slider';
+// Overlays
+@use 'components/dialog';
+@use 'components/popover';
+@use 'components/tooltip';
+// Feedback
+@use 'components/toast';
+@use 'components/alert';
+@use 'components/progress';
+@use 'components/skeleton';
+// Navigation & data
+@use 'components/tabs';
+@use 'components/accordion';
+@use 'components/table';
+@use 'components/pagination';

@@ -1,0 +1,45 @@
+@use '../mixins' as *;
+
+// <label class="og-check"><input type="checkbox" role="switch" class="og-switch" /> Notifications</label>
+.og-switch {
+  @include surface(inset);
+  @include focus-ring;
+
+  --_w: 2.5rem;
+  --_h: 1.5rem;
+  --_pad: 3px;
+
+  position: relative;
+  flex: none;
+  width: var(--_w);
+  height: var(--_h);
+  margin: 0;
+  border-radius: var(--og-radius-full);
+  appearance: none;
+  cursor: inherit;
+  transition: background-color var(--og-motion-duration) var(--og-easing);
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: var(--_pad);
+    left: var(--_pad);
+    width: calc(var(--_h) - var(--_pad) * 2 - var(--og-border-width) * 2);
+    aspect-ratio: 1;
+    border-radius: var(--og-radius-full);
+    background: var(--og-surface-raised-bg-solid);
+    box-shadow: var(--og-surface-raised-shadow);
+    transition: transform var(--og-motion-duration) var(--og-easing);
+  }
+
+  &:checked {
+    background: var(--og-color-accent);
+    border-color: var(--og-color-accent-border);
+    // Inset shadows wash out the accent in soft themes; a filled track reads clearer.
+    box-shadow: none;
+
+    &::before {
+      transform: translateX(calc(var(--_w) - var(--_h)));
+    }
+  }
+}

@@ -1,21 +1,29 @@
 {
   "name": "@og-ui/core",
   "version": "0.0.1",
-  "description": "OG UI core styles: framework-free components that read the OG UI theme contract.",
+  "description": "OG UI core: framework-free components (CSS + a tiny behaviour script) that read the OG UI theme contract.",
   "license": "MIT",
   "author": "Omkar",
   "homepage": "https://ui.ogom.in",
   "type": "module",
-  "sideEffects": ["*.css"],
+  "sideEffects": [
+    "*.css"
+  ],
   "exports": {
     "./og-ui.css": "./dist/og-ui.css",
     "./og-ui.min.css": "./dist/og-ui.min.css",
     "./base.css": "./dist/base.css",
     "./components/*.css": "./dist/components/*.css",
-    "./scss/*": "./src/*"
+    "./scss/*": "./src/*",
+    "./og-ui.js": "./dist/og-ui.js"
   },
-  "files": ["dist", "src"],
-  "publishConfig": { "access": "public" },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "node scripts/build.mjs"
   },

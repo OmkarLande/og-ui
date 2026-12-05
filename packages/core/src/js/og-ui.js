@@ -1,0 +1,266 @@
+/**
+ * OG UI behaviours: the few things HTML and CSS can't do alone.
+ *
+ * Everything else is native: <dialog> traps focus, popovers light-dismiss, <details>
+ * opens and closes, form inputs are real inputs. This file only adds:
+ *   - data-og-open / data-og-close for dialogs and drawers, plus click-outside to close
+ *   - placing popovers and menus next to the button that opened them
+ *   - arrow-key navigation for menus (role="menu") and tabs ([data-og-tabs])
+ *   - the filled part of range sliders (.og-slider)
+ *   - ogToast() notifications
+ *
+ * It uses event delegation on the document, so content added later just works.
+ * Import once:  import { initOgUI, ogToast } from '@og-ui/core/og-ui.js'; initOgUI();
+ * No framework, no dependencies, about 3 KB gzipped.
+ */
+
+let started = false;
+
+/** Start listening. Safe to call more than once. */
+export function initOgUI(root = document) {
+  syncSliders(root);
+  if (started) return;
+  started = true;
+
+  document.addEventListener('click', onClick);
+  document.addEventListener('keydown', onKeydown);
+  document.addEventListener('input', onInput);
+  document.addEventListener('toggle', onToggle, true);
+  window.addEventListener('resize', repositionOpenPopovers, { passive: true });
+  window.addEventListener('scroll', repositionOpenPopovers, { passive: true, capture: true });
+}
+
+// ---------------------------------------------------------------------------
+// Dialogs and drawers
+
+function onClick(event) {
+  const target = event.target;
+  if (!(target instanceof Element)) return;
+
+  const opener = target.closest('[data-og-open]');
+  if (opener) {
+    const dialog = document.getElementById(opener.getAttribute('data-og-open'));
+    if (dialog instanceof HTMLDialogElement) dialog.showModal();
+    return;
+  }
+
+  const closer = target.closest('[data-og-close]');
+  if (closer) {
+    closer.closest('dialog')?.close(closer.getAttribute('data-og-close') || undefined);
+    return;
+  }
+
+  // A click on the dialog element itself (not its content) is a click on the backdrop.
+  if (target instanceof HTMLDialogElement && target.matches('.og-dialog') && target.open) {
+    const box = target.getBoundingClientRect();
+    const inside =
+      event.clientX >= box.left &&
+      event.clientX <= box.right &&
+      event.clientY >= box.top &&
+      event.clientY <= box.bottom;
+    if (!inside) target.close();
+    return;
+  }
+
+  // Choosing a menu item closes its menu.
+  const item = target.closest('[role="menuitem"]');
+  const menu = item?.closest('[popover]');
+  if (menu && !item.hasAttribute('aria-haspopup')) menu.hidePopover();
+
+  // Remember which button opened a popover, to place the popover next to it.
+  const invoker = target.closest('[popovertarget]');
+  if (invoker) lastInvoker.set(invoker.getAttribute('popovertarget'), invoker);
+
+  // Tabs
+  const tab = target.closest('[role="tab"]');
+  if (tab?.closest('[data-og-tabs]')) selectTab(tab);
+}
+
+// ---------------------------------------------------------------------------
+// Popovers and menus
+
+const lastInvoker = new Map();
+
+function onToggle(event) {
+  const el = event.target;
+  if (!(el instanceof HTMLElement) || !el.matches('.og-popover')) return;
+  if (event.newState !== 'open') return;
+
+  placePopover(el);
+  if (el.getAttribute('role') === 'menu') {
+    const items = menuItems(el);
+    items[0]?.focus();
+  }
+}
+
+function placePopover(el) {
+  const trigger =
+    lastInvoker.get(el.id) || document.querySelector(`[popovertarget="${CSS.escape(el.id)}"]`);
+  if (!trigger) return;
+
+  const gap = 6;
+  const t = trigger.getBoundingClientRect();
+  const p = el.getBoundingClientRect();
+  const vw = document.documentElement.clientWidth;
+  const vh = document.documentElement.clientHeight;
+
+  let top = t.bottom + gap;
+  if (top + p.height > vh - 8 && t.top - gap - p.height > 8) top = t.top - gap - p.height;
+
+  let left = t.left;
+  if (left + p.width > vw - 8) left = Math.max(8, t.right - p.width);
+
+  el.style.top = `${Math.round(top)}px`;
+  el.style.left = `${Math.round(left)}px`;
+}
+
+function repositionOpenPopovers() {
+  document.querySelectorAll('.og-popover:popover-open').forEach(placePopover);
+}
+
+function menuItems(menu) {
+  return [...menu.querySelectorAll('[role="menuitem"]:not([disabled]):not([aria-disabled="true"])')];
+}
+
+// ---------------------------------------------------------------------------
+// Keyboard: menus and tabs
+
+function onKeydown(event) {
+  const target = event.target;
+  if (!(target instanceof Element)) return;
+
+  const menu = target.closest('[role="menu"]');
+  if (menu) {
+    const items = menuItems(menu);
+    const i = items.indexOf(target);
+    const go = (n) => {
+      event.preventDefault();
+      items[(n + items.length) % items.length]?.focus();
+    };
+    if (event.key === 'ArrowDown') go(i + 1);
+    else if (event.key === 'ArrowUp') go(i - 1);
+    else if (event.key === 'Home') go(0);
+    else if (event.key === 'End') go(items.length - 1);
+    else if (event.key === 'Tab') menu.hidePopover?.();
+    return;
+  }
+
+  const tab = target.closest('[role="tab"]');
+  const tabs = tab?.closest('[data-og-tabs]');
+  if (tabs) {
+    const list = [...tabs.querySelectorAll('[role="tab"]:not([disabled])')];
+    const i = list.indexOf(tab);
+    const vertical = tab.closest('[role="tablist"]')?.getAttribute('aria-orientation') === 'vertical';
+    const next = vertical ? 'ArrowDown' : 'ArrowRight';
+    const prev = vertical ? 'ArrowUp' : 'ArrowLeft';
+    let to = null;
+    if (event.key === next) to = list[(i + 1) % list.length];
+    else if (event.key === prev) to = list[(i - 1 + list.length) % list.length];
+    else if (event.key === 'Home') to = list[0];
+    else if (event.key === 'End') to = list[list.length - 1];
+    if (to) {
+      event.preventDefault();
+      selectTab(to);
+      to.focus();
+    }
+  }
+}
+
+function selectTab(tab) {
+  const tabs = tab.closest('[data-og-tabs]');
+  tabs.querySelectorAll('[role="tab"]').forEach((t) => {
+    const on = t === tab;
+    t.setAttribute('aria-selected', String(on));
+    t.tabIndex = on ? 0 : -1;
+    const panel = document.getElementById(t.getAttribute('aria-controls'));
+    if (panel) panel.hidden = !on;
+  });
+  tabs.dispatchEvent(new CustomEvent('og-tab-change', { detail: { tab }, bubbles: true }));
+}
+
+// ---------------------------------------------------------------------------
+// Sliders
+
+function onInput(event) {
+  if (event.target instanceof HTMLInputElement && event.target.matches('.og-slider')) {
+    syncSlider(event.target);
+  }
+}
+
+function syncSlider(input) {
+  const min = Number(input.min || 0);
+  const max = Number(input.max || 100);
+  const pct = max === min ? 0 : ((Number(input.value) - min) / (max - min)) * 100;
+  input.style.setProperty('--_value', `${pct}%`);
+}
+
+function syncSliders(root) {
+  root.querySelectorAll?.('.og-slider').forEach(syncSlider);
+}
+
+// ---------------------------------------------------------------------------
+// Toasts
+
+let region = null;
+
+/**
+ * Show a notification.
+ * @param {string} title
+ * @param {{ description?: string, variant?: 'success'|'warning'|'danger'|'accent', duration?: number }} [options]
+ *   duration in ms; 0 keeps it until closed. Default 4000.
+ * @returns {() => void} call to dismiss early
+ */
+export function ogToast(title, options = {}) {
+  const { description, variant, duration = 4000 } = options;
+  if (!region || !region.isConnected) {
+    region = document.createElement('ol');
+    region.className = 'og-toast-region';
+    region.setAttribute('aria-live', 'polite');
+    region.setAttribute('aria-label', 'Notifications');
+    document.body.append(region);
+  }
+
+  const toast = document.createElement('li');
+  toast.className = `og-toast${variant ? ` og-toast--${variant}` : ''}`;
+  if (variant === 'danger') toast.setAttribute('role', 'alert');
+
+  const titleEl = document.createElement('div');
+  titleEl.className = 'og-toast__title';
+  titleEl.textContent = title;
+  toast.append(titleEl);
+
+  if (description) {
+    const desc = document.createElement('div');
+    desc.className = 'og-toast__description';
+    desc.textContent = description;
+    toast.append(desc);
+  }
+
+  const close = document.createElement('button');
+  close.className = 'og-toast__close';
+  close.type = 'button';
+  close.setAttribute('aria-label', 'Dismiss');
+  toast.append(close);
+
+  let timer;
+  const dismiss = () => {
+    clearTimeout(timer);
+    toast.setAttribute('data-leaving', '');
+    const ms = parseFloat(getComputedStyle(toast).transitionDuration) * 1000 || 0;
+    setTimeout(() => toast.remove(), ms + 20);
+  };
+  close.addEventListener('click', dismiss);
+
+  // Pause while hovered or focused, so people can read it.
+  const start = () => {
+    if (duration > 0) timer = setTimeout(dismiss, duration);
+  };
+  toast.addEventListener('mouseenter', () => clearTimeout(timer));
+  toast.addEventListener('mouseleave', start);
+  toast.addEventListener('focusin', () => clearTimeout(timer));
+  toast.addEventListener('focusout', start);
+
+  region.append(toast);
+  start();
+  return dismiss;
+}

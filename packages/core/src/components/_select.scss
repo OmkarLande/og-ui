@@ -1,0 +1,44 @@
+@use '../mixins' as *;
+
+// <label class="og-field">
+//   <span class="og-label">Plan</span>
+//   <span class="og-select"><select><option>Free</option></select></span>
+// </label>
+// A styled native <select>: keyboard, mobile pickers and screen readers all work for free.
+.og-select {
+  position: relative;
+  display: block;
+
+  select {
+    @include surface(inset);
+    @include interactive-transition;
+    @include disabled;
+
+    display: block;
+    width: 100%;
+    height: var(--og-control-h-md);
+    padding: 0 2.25rem 0 calc(var(--og-control-px) * 0.875);
+    border-radius: var(--og-radius-control);
+    color: var(--og-color-text);
+    font: inherit;
+    font-family: var(--og-font);
+    font-size: 0.875rem;
+    appearance: none;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid var(--og-color-focus-ring);
+      outline-offset: 2px;
+    }
+  }
+
+  &::after {
+    @include icon($icon-chevron);
+    position: absolute;
+    top: 50%;
+    right: 0.75rem;
+    color: var(--og-color-text-muted);
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+}

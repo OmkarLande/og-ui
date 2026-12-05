@@ -1,0 +1,68 @@
+// <progress class="og-progress" value="40" max="100" aria-label="Upload"></progress>
+// Leave out value for an indeterminate (moving) bar.
+.og-progress {
+  --_h: 0.5rem;
+
+  display: block;
+  width: 100%;
+  height: var(--_h);
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--og-radius-full);
+  background: var(--og-surface-inset-fill);
+  box-shadow: var(--og-surface-inset-shadow);
+  color: var(--og-color-accent);
+  appearance: none;
+
+  &::-webkit-progress-bar {
+    background: transparent;
+  }
+
+  &::-webkit-progress-value {
+    border-radius: var(--og-radius-full);
+    background: var(--og-color-accent);
+    transition: width var(--og-motion-duration) var(--og-easing);
+  }
+
+  &::-moz-progress-bar {
+    border-radius: var(--og-radius-full);
+    background: var(--og-color-accent);
+  }
+
+  &:indeterminate {
+    background-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      var(--og-color-accent) 40%,
+      var(--og-color-accent) 60%,
+      transparent 100%
+    );
+    background-repeat: no-repeat;
+    background-size: 40% 100%;
+    animation: og-progress-slide 1.2s ease-in-out infinite;
+
+    &::-webkit-progress-bar {
+      background: transparent;
+    }
+
+    &::-moz-progress-bar {
+      background: transparent;
+    }
+  }
+}
+
+@keyframes og-progress-slide {
+  from {
+    background-position: -40% 0;
+  }
+  to {
+    background-position: 140% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .og-progress:indeterminate {
+    animation: none;
+    background-position: 50% 0;
+  }
+}

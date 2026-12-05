@@ -4,7 +4,7 @@
 //   dist/components/<name>.css           one component, for single-component installs
 // Every output needs only @og-ui/tokens' CSS alongside it.
 import * as sass from 'sass';
-import { mkdirSync, readdirSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -35,3 +35,6 @@ for (const name of components) {
   writeFileSync(join(dist, 'components', `${name}.css`), banner(name) + css + '\n');
 }
 console.log(`  ✓ dist/components/*.css (${components.join(', ')})`);
+
+copyFileSync(join(src, 'js', 'og-ui.js'), join(dist, 'og-ui.js'));
+console.log('  ✓ dist/og-ui.js (behaviours)');

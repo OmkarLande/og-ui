@@ -50,3 +50,41 @@
     pointer-events: none;
   }
 }
+
+// Icons as masks, so they take the current text colour in every theme.
+$icon-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+$icon-dash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8h8' stroke='black' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");
+$icon-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+$icon-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 4l8 8M12 4l-8 8' stroke='black' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+
+@mixin icon($mask, $size: 1rem) {
+  content: '';
+  display: inline-block;
+  width: $size;
+  height: $size;
+  background: currentColor;
+  -webkit-mask: $mask center / contain no-repeat;
+  mask: $mask center / contain no-repeat;
+}
+
+// Fade + lift in, for things that appear (popovers, dialogs, toasts).
+@mixin enter($from: translateY(4px) scale(0.98)) {
+  transition:
+    opacity var(--og-motion-duration) var(--og-easing),
+    transform var(--og-motion-duration) var(--og-easing),
+    overlay var(--og-motion-duration) allow-discrete,
+    display var(--og-motion-duration) allow-discrete;
+  opacity: 0;
+  transform: $from;
+
+  &:popover-open,
+  &[open] {
+    opacity: 1;
+    transform: none;
+
+    @starting-style {
+      opacity: 0;
+      transform: $from;
+    }
+  }
+}

@@ -1,0 +1,81 @@
+@use '../mixins' as *;
+
+// <div class="og-accordion">
+//   <details name="faq" open>
+//     <summary>What is OG UI?</summary>
+//     <div class="og-accordion__content">…</div>
+//   </details>
+// </div>
+// Native <details>: keyboard and screen readers work with no JS. Same `name` = only one open.
+.og-accordion {
+  @include surface(raised);
+
+  overflow: hidden;
+  border-radius: var(--og-radius-lg);
+  color: var(--og-color-text);
+  font-family: var(--og-font);
+
+  details + details {
+    border-top: 1px solid color-mix(in oklab, var(--og-color-text) 10%, transparent);
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.875rem var(--og-card-pad);
+    font-size: 0.9375rem;
+    font-weight: var(--og-font-weight-strong);
+    list-style: none;
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::after {
+      @include icon($icon-chevron);
+      flex: none;
+      color: var(--og-color-text-muted);
+      transition: transform var(--og-motion-duration) var(--og-easing);
+    }
+
+    &:hover {
+      background: color-mix(in oklab, var(--og-color-text) 4%, transparent);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--og-color-focus-ring);
+      outline-offset: -2px;
+    }
+  }
+
+  details[open] > summary::after {
+    transform: rotate(180deg);
+  }
+
+  // Smooth open/close where the browser supports animating details content.
+  details::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height var(--og-motion-duration) var(--og-easing),
+      content-visibility var(--og-motion-duration) allow-discrete;
+  }
+
+  details[open]::details-content {
+    height: auto;
+  }
+
+  &__content {
+    padding: 0 var(--og-card-pad) var(--og-card-pad);
+    color: var(--og-color-text-muted);
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+}
+
+:root {
+  interpolate-size: allow-keywords;
+}

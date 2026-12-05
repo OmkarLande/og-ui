@@ -1,0 +1,59 @@
+@use '../mixins' as *;
+
+// <div class="og-table-wrap">
+//   <table class="og-table">
+//     <thead><tr><th>Invoice</th><th class="og-table__num">Amount</th></tr></thead>
+//     <tbody><tr><td>#1001</td><td class="og-table__num">₹4,200</td></tr></tbody>
+//   </table>
+// </div>
+// The wrapper scrolls sideways on small screens. Density compact tightens rows.
+.og-table-wrap {
+  @include surface(raised);
+
+  width: 100%;
+  overflow-x: auto;
+  border-radius: var(--og-radius-lg);
+}
+
+.og-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--og-color-text);
+  font-family: var(--og-font);
+  font-size: 0.875rem;
+
+  th,
+  td {
+    padding: calc(var(--og-gap) * 0.75) var(--og-card-pad);
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  th {
+    color: var(--og-color-text-muted);
+    font-size: 0.75rem;
+    font-weight: var(--og-font-weight-strong);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    background: color-mix(in oklab, var(--og-color-text) 3%, transparent);
+  }
+
+  tbody tr {
+    border-top: 1px solid color-mix(in oklab, var(--og-color-text) 9%, transparent);
+    transition: background-color var(--og-motion-duration) var(--og-easing);
+
+    &:hover {
+      background: color-mix(in oklab, var(--og-color-text) 4%, transparent);
+    }
+  }
+
+  &__num {
+    font-family: var(--og-font-mono);
+    font-variant-numeric: tabular-nums;
+    text-align: right !important;
+  }
+
+  &--striped tbody tr:nth-child(even) {
+    background: color-mix(in oklab, var(--og-color-text) 3%, transparent);
+  }
+}

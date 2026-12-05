@@ -1,0 +1,52 @@
+// <span class="og-avatar"><img src="…" alt="Omkar" /></span>
+// <span class="og-avatar og-avatar--2" aria-label="Omkar">OM</span>   (initials, palette colour 1–6)
+// Sizes: --sm --lg. Group: <div class="og-avatar-group">…</div>
+.og-avatar {
+  --_s: 2.25rem;
+  --_c: var(--og-palette-1);
+
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--_s);
+  height: var(--_s);
+  overflow: hidden;
+  border: var(--og-border-width) solid var(--og-surface-raised-border);
+  border-radius: var(--og-radius-full);
+  background: color-mix(in oklab, var(--_c) 22%, var(--og-surface-raised-fill));
+  color: color-mix(in oklab, var(--_c) 55%, var(--og-color-text));
+  font-family: var(--og-font);
+  font-size: calc(var(--_s) * 0.38);
+  font-weight: var(--og-font-weight-strong);
+  line-height: 1;
+  user-select: none;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @for $i from 1 through 6 {
+    &--#{$i} {
+      --_c: var(--og-palette-#{$i});
+    }
+  }
+
+  &--sm {
+    --_s: 1.75rem;
+  }
+
+  &--lg {
+    --_s: 3rem;
+  }
+}
+
+.og-avatar-group {
+  display: inline-flex;
+
+  .og-avatar + .og-avatar {
+    margin-left: calc(var(--_s, 2.25rem) * -0.18);
+    box-shadow: 0 0 0 2px var(--og-color-bg);
+  }
+}

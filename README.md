@@ -36,6 +36,25 @@ contract. A new theme is one new file in `packages/tokens/src/themes/`; users ch
   translucency + a highlight. The token build warns when a theme breaks this.
 - Max two shadow layers per surface. Animations stick to `transform`, colours and opacity.
 
+## Components (V1)
+
+Actions and display: button, icon button, badge, avatar, card. Forms: input, textarea, select,
+checkbox, radio group, switch, slider. Overlays: dialog, drawer, popover, tooltip, dropdown menu.
+Feedback: toast, alert, progress, skeleton. Navigation and data: tabs, accordion, table, pagination.
+
+They're built on native elements (`<dialog>`, `<details>`, the popover API, real form inputs), so
+focus trapping, Esc, light dismiss and screen-reader semantics come from the browser. One small
+script adds the rest (menu and tab arrow keys, popover placement, slider fill, toasts):
+
+```js
+import { initOgUI, ogToast } from '@og-ui/core/og-ui.js';
+initOgUI();
+ogToast('Invoice sent', { variant: 'success' });
+```
+
+Every component's markup is documented at the top of its SCSS file in
+`packages/core/src/components/`, and the playground shows them all.
+
 ## Packages
 
 | Package | What |

@@ -1,0 +1,113 @@
+@use '../mixins' as *;
+
+// Created by og-ui.js:  ogToast('Saved', { variant: 'success', description: '…' })
+// Lives in a single aria-live region in the corner. Markup if you render it yourself:
+// <ol class="og-toast-region" aria-live="polite"><li class="og-toast og-toast--success">…</li></ol>
+.og-toast-region {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 2147483600;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: min(22rem, calc(100vw - 2rem));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none;
+}
+
+.og-toast {
+  @include surface(overlay);
+
+  --_c: var(--og-color-text-muted);
+
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
+  gap: 0.25rem 0.75rem;
+  padding: 0.875rem 1rem;
+  border-radius: var(--og-radius-md);
+  color: var(--og-color-text);
+  font-family: var(--og-font);
+  font-size: 0.875rem;
+  pointer-events: auto;
+  animation: og-toast-in var(--og-motion-duration) var(--og-easing);
+
+  &::before {
+    content: '';
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-top: 0.375rem;
+    border-radius: var(--og-radius-full);
+    background: var(--_c);
+  }
+
+  &__title {
+    font-weight: var(--og-font-weight-strong);
+  }
+
+  &__description {
+    grid-column: 2;
+    color: var(--og-color-text-muted);
+  }
+
+  &__close {
+    grid-row: 1;
+    grid-column: 3;
+    display: inline-grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 0;
+    border-radius: var(--og-radius-sm);
+    background: transparent;
+    color: var(--og-color-text-muted);
+    cursor: pointer;
+
+    &::after {
+      @include icon($icon-close, 0.875rem);
+    }
+
+    @include focus-ring;
+  }
+
+  &--success {
+    --_c: var(--og-color-success);
+  }
+
+  &--warning {
+    --_c: var(--og-color-warning);
+  }
+
+  &--danger {
+    --_c: var(--og-color-danger);
+  }
+
+  &--accent {
+    --_c: var(--og-color-accent);
+  }
+
+  &[data-leaving] {
+    opacity: 0;
+    transform: translateY(6px);
+    transition:
+      opacity var(--og-motion-duration) var(--og-easing),
+      transform var(--og-motion-duration) var(--og-easing);
+  }
+}
+
+@keyframes og-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .og-toast {
+    animation: none;
+  }
+}

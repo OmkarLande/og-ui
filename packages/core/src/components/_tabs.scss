@@ -1,0 +1,67 @@
+@use '../mixins' as *;
+
+// <div class="og-tabs" data-og-tabs>
+//   <div class="og-tabs__list" role="tablist" aria-label="Settings">
+//     <button class="og-tabs__tab" role="tab" aria-selected="true" aria-controls="t1" id="t1-tab">Profile</button>
+//     <button class="og-tabs__tab" role="tab" aria-selected="false" aria-controls="t2" id="t2-tab" tabindex="-1">Billing</button>
+//   </div>
+//   <div class="og-tabs__panel" role="tabpanel" id="t1" aria-labelledby="t1-tab">…</div>
+//   <div class="og-tabs__panel" role="tabpanel" id="t2" aria-labelledby="t2-tab" hidden>…</div>
+// </div>
+// og-ui.js wires clicks and arrow keys (WAI-ARIA tabs pattern, automatic activation).
+.og-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-gap);
+
+  &__list {
+    @include surface(inset);
+
+    display: inline-flex;
+    align-self: flex-start;
+    gap: 0.25rem;
+    max-width: 100%;
+    padding: 0.25rem;
+    overflow-x: auto;
+    border-radius: calc(var(--og-radius-control) + 0.25rem);
+  }
+
+  &__tab {
+    @include interactive-transition;
+    @include focus-ring;
+
+    height: calc(var(--og-control-h-md) - 0.5rem);
+    padding: 0 calc(var(--og-control-px) * 0.875);
+    border: var(--og-border-width) solid transparent;
+    border-radius: var(--og-radius-control);
+    background: transparent;
+    color: var(--og-color-text-muted);
+    font: inherit;
+    font-family: var(--og-font);
+    font-size: 0.875rem;
+    font-weight: var(--og-font-weight-strong);
+    white-space: nowrap;
+    cursor: pointer;
+
+    &:hover {
+      color: var(--og-color-text);
+    }
+
+    &[aria-selected='true'] {
+      @include surface(raised);
+      color: var(--og-color-text);
+    }
+  }
+
+  &__panel {
+    font-family: var(--og-font);
+    font-size: 0.875rem;
+    line-height: 1.6;
+
+    &:focus-visible {
+      outline: 2px solid var(--og-color-focus-ring);
+      outline-offset: 4px;
+      border-radius: var(--og-radius-sm);
+    }
+  }
+}

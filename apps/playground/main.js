@@ -2,6 +2,17 @@ import '@og-ui/tokens/themes.css';
 import '@og-ui/core/og-ui.css';
 import './playground.css';
 import { themes } from '@og-ui/tokens';
+import { initOgUI, ogToast } from '@og-ui/core/og-ui.js';
+
+initOgUI();
+document.getElementById('indet').indeterminate = true;
+document.querySelectorAll('[data-toast]').forEach((b) =>
+  b.addEventListener('click', () =>
+    b.dataset.toast === 'success'
+      ? ogToast('Invoice sent', { variant: 'success', description: 'Acme Ltd will get it in a minute.' })
+      : ogToast('Payment failed', { variant: 'danger', description: 'The card was declined. Try another one.' }),
+  ),
+);
 
 const html = document.documentElement;
 const $ = (s) => document.querySelector(s);

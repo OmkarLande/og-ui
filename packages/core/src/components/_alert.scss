@@ -1,0 +1,56 @@
+// <div class="og-alert og-alert--warning" role="status">
+//   <p class="og-alert__title">Payment pending</p>
+//   <p class="og-alert__description">We'll retry tomorrow.</p>
+// </div>
+// Variants: --accent --success --warning --danger. Use role="alert" only for urgent errors.
+.og-alert {
+  --_c: var(--og-color-text-muted);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.875rem 1rem 0.875rem 1.25rem;
+  overflow: hidden;
+  border: var(--og-border-width) solid color-mix(in oklab, var(--_c) 35%, transparent);
+  border-radius: var(--og-radius-md);
+  background: color-mix(in oklab, var(--_c) 10%, var(--og-surface-raised-fill));
+  color: var(--og-color-text);
+  font-family: var(--og-font);
+  font-size: 0.875rem;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 4px;
+    background: var(--_c);
+  }
+
+  &__title {
+    margin: 0;
+    font-weight: var(--og-font-weight-strong);
+  }
+
+  &__description {
+    margin: 0;
+    color: var(--og-color-text-muted);
+    line-height: 1.5;
+  }
+
+  &--accent {
+    --_c: var(--og-color-accent);
+  }
+
+  &--success {
+    --_c: var(--og-color-success);
+  }
+
+  &--warning {
+    --_c: var(--og-color-warning);
+  }
+
+  &--danger {
+    --_c: var(--og-color-danger);
+  }
+}

@@ -1,0 +1,71 @@
+// <input type="range" class="og-slider" min="0" max="100" value="40" aria-label="Volume" />
+// og-ui.js keeps --_value in sync so the filled part of the track follows the thumb.
+.og-slider {
+  --_value: 50%;
+  --_track: 0.375rem;
+  --_thumb: 1.125rem;
+
+  width: 100%;
+  height: var(--_thumb);
+  margin: 0;
+  background: transparent;
+  appearance: none;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--og-color-focus-ring);
+    outline-offset: 4px;
+    border-radius: var(--og-radius-full);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  // Track
+  &::-webkit-slider-runnable-track {
+    height: var(--_track);
+    border-radius: var(--og-radius-full);
+    background: linear-gradient(
+      to right,
+      var(--og-color-accent) var(--_value),
+      var(--og-surface-inset-fill) var(--_value)
+    );
+    box-shadow: var(--og-surface-inset-shadow);
+  }
+
+  &::-moz-range-track {
+    height: var(--_track);
+    border-radius: var(--og-radius-full);
+    background: var(--og-surface-inset-fill);
+    box-shadow: var(--og-surface-inset-shadow);
+  }
+
+  &::-moz-range-progress {
+    height: var(--_track);
+    border-radius: var(--og-radius-full);
+    background: var(--og-color-accent);
+  }
+
+  // Thumb
+  &::-webkit-slider-thumb {
+    width: var(--_thumb);
+    height: var(--_thumb);
+    margin-top: calc((var(--_track) - var(--_thumb)) / 2);
+    border: var(--og-border-width) solid var(--og-surface-raised-border);
+    border-radius: var(--og-radius-full);
+    background: var(--og-surface-raised-bg-solid);
+    box-shadow: var(--og-surface-raised-shadow);
+    appearance: none;
+  }
+
+  &::-moz-range-thumb {
+    width: var(--_thumb);
+    height: var(--_thumb);
+    border: var(--og-border-width) solid var(--og-surface-raised-border);
+    border-radius: var(--og-radius-full);
+    background: var(--og-surface-raised-bg-solid);
+    box-shadow: var(--og-surface-raised-shadow);
+  }
+}
