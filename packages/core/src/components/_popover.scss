@@ -6,7 +6,6 @@
 // next to its trigger; browsers with CSS anchor positioning get that for free later.
 .og-popover {
   @include surface(overlay);
-  @include enter;
 
   position: fixed;
   inset: auto;
@@ -18,6 +17,8 @@
   color: var(--og-color-text);
   font-family: var(--og-font);
   font-size: 0.875rem;
+
+  @include enter;
 }
 
 // Dropdown menu: a popover with role="menu".

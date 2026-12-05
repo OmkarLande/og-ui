@@ -4,9 +4,10 @@
 // <div class="og-surface og-surface--overlay">…</div>
 .og-surface {
   @include surface(raised);
-  @include effect-slot(raised);
 
   border-radius: var(--og-radius-lg);
+
+  @include effect-slot(raised);
 
   &--inset {
     @include surface(inset);

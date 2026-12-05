@@ -10,7 +10,6 @@
 // </article>
 .og-card {
   @include surface(raised);
-  @include effect-slot(raised);
 
   display: flex;
   flex-direction: column;
@@ -18,6 +17,8 @@
   padding: var(--og-card-pad);
   border-radius: var(--og-radius-lg);
   color: var(--og-color-text);
+
+  @include effect-slot(raised);
 
   &__header {
     display: flex;

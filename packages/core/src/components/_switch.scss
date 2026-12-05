@@ -3,7 +3,6 @@
 // <label class="og-check"><input type="checkbox" role="switch" class="og-switch" /> Notifications</label>
 .og-switch {
   @include surface(inset);
-  @include focus-ring;
 
   --_w: 2.5rem;
   --_h: 1.5rem;
@@ -18,6 +17,8 @@
   appearance: none;
   cursor: inherit;
   transition: background-color var(--og-motion-duration) var(--og-easing);
+
+  @include focus-ring;
 
   &::before {
     content: '';

@@ -15,7 +15,9 @@ export default defineTheme({
     tintStrength: '14%',
     fontWeightStrong: '600',
     pressTransform: 'scale(0.98)',
-    hoverTransform: 'translateY(-1px)',
+    // A 1px lift is barely visible but makes Chrome promote and re-raster each hovered
+    // button with its glow and 30px shadow: ~16 ms per hover at 2x CPU, ~10 ms without.
+    hoverTransform: 'none',
     duration: '200ms',
     easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)',
   },

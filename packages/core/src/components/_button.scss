@@ -4,10 +4,7 @@
 // Variants: --primary --ghost --danger   Sizes: --sm --lg   Shape: --icon
 .og-button {
   @include surface(raised);
-  @include effect-slot(raised);
-  @include focus-ring;
   @include interactive-transition;
-  @include disabled;
 
   --_h: var(--og-control-h-md);
   --_px: var(--og-control-px);
@@ -31,6 +28,11 @@
   cursor: pointer;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
+
+  // Mixins with nested rules go after the declarations, or Sass splits the rule in two.
+  @include effect-slot(raised);
+  @include focus-ring;
+  @include disabled;
 
   &:hover {
     background: color-mix(in oklab, var(--og-surface-raised-fill), var(--og-color-text) 5%);

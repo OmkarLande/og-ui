@@ -24,6 +24,14 @@
   min-height: 100%;
 }
 
+// og-ui.js sets this for one frame when data-og-theme or data-og-mode changes. Otherwise
+// every control starts colour transitions at once: slow on big pages, and the page fades.
+[data-og-switching] *,
+[data-og-switching] *::before,
+[data-og-switching] *::after {
+  transition: none !important;
+}
+
 [class^='og-'],
 [class*=' og-'],
 [class^='og-']::before,

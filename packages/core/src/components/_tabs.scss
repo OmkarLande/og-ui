@@ -29,7 +29,6 @@
 
   &__tab {
     @include interactive-transition;
-    @include focus-ring;
 
     height: calc(var(--og-control-h-md) - 0.5rem);
     padding: 0 calc(var(--og-control-px) * 0.875);
@@ -43,6 +42,8 @@
     font-weight: var(--og-font-weight-strong);
     white-space: nowrap;
     cursor: pointer;
+
+    @include focus-ring;
 
     &:hover {
       color: var(--og-color-text);

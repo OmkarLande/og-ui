@@ -32,6 +32,26 @@ export function initOgUI(root = document) {
   document.addEventListener('toggle', onToggle, true);
   window.addEventListener('resize', repositionOpenPopovers, { passive: true });
   window.addEventListener('scroll', repositionOpenPopovers, { passive: true, capture: true });
+  new MutationObserver(onThemeChange).observe(document.documentElement, {
+    attributes: true,
+    subtree: true,
+    attributeFilter: ['data-og-theme', 'data-og-mode'],
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Theme switches: no transitions for the frame the theme changes in
+
+let switching = 0;
+
+function onThemeChange() {
+  // Runs as a microtask, before the browser recalculates styles for the change.
+  const html = document.documentElement;
+  html.setAttribute('data-og-switching', '');
+  cancelAnimationFrame(switching);
+  switching = requestAnimationFrame(() => {
+    switching = requestAnimationFrame(() => html.removeAttribute('data-og-switching'));
+  });
 }
 
 // ---------------------------------------------------------------------------

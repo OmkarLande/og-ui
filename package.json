@@ -10,6 +10,7 @@
     "dev": "pnpm build && pnpm --filter @og-ui/playground dev",
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm build && pnpm --filter @og-ui/tokens contrast && pnpm --filter @og-ui/playground test",
+    "test:perf": "pnpm build && pnpm --filter @og-ui/playground test:perf",
     "clean": "pnpm -r exec rm -rf dist"
   }
 }

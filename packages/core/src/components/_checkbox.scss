@@ -22,7 +22,6 @@
 .og-radio {
   @include surface(inset);
   @include interactive-transition;
-  @include focus-ring;
 
   display: inline-grid;
   place-items: center;
@@ -33,6 +32,8 @@
   color: var(--og-color-accent-contrast);
   appearance: none;
   cursor: inherit;
+
+  @include focus-ring;
 
   &::before {
     content: '';
