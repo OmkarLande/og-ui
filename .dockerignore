@@ -1,0 +1,11 @@
+.git
+**/node_modules
+**/dist
+**/.next
+**/out
+**/test-results
+**/playwright-report
+**/.taste-skill
+**/shots
+packages/cli/registry
+apps/docs/public/r

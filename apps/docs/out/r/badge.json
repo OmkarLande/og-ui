@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "badge",
+  "type": "registry:component",
+  "title": "badge",
+  "description": "OG UI badge styles.",
+  "registryDependencies": [
+    "https://ui.ogom.in/r/og-ui.json"
+  ],
+  "files": [
+    {
+      "path": "og-ui/components/badge.css",
+      "type": "registry:file",
+      "target": "og-ui/components/badge.css",
+      "content": "/*! OG UI badge | MIT | https://ui.ogom.in */\n.og-badge {\n  --_c: var(--og-color-text-muted);\n  display: inline-flex;\n  align-items: center;\n  gap: 0.25rem;\n  height: 1.375rem;\n  padding: 0 0.5rem;\n  border: var(--og-border-width) solid color-mix(in oklab, var(--_c) 35%, transparent);\n  border-radius: var(--og-radius-full);\n  background: color-mix(in oklab, var(--_c) 14%, transparent);\n  color: color-mix(in oklab, var(--_c) 50%, var(--og-color-text));\n  font-family: var(--og-font);\n  font-size: 0.75rem;\n  font-weight: var(--og-font-weight-strong);\n  line-height: 1;\n  white-space: nowrap;\n}\n.og-badge--accent {\n  --_c: var(--og-color-accent);\n}\n.og-badge--success {\n  --_c: var(--og-color-success);\n}\n.og-badge--warning {\n  --_c: var(--og-color-warning);\n}\n.og-badge--danger {\n  --_c: var(--og-color-danger);\n}\n.og-badge--1 {\n  --_c: var(--og-palette-1);\n}\n.og-badge--2 {\n  --_c: var(--og-palette-2);\n}\n.og-badge--3 {\n  --_c: var(--og-palette-3);\n}\n.og-badge--4 {\n  --_c: var(--og-palette-4);\n}\n.og-badge--5 {\n  --_c: var(--og-palette-5);\n}\n.og-badge--6 {\n  --_c: var(--og-palette-6);\n}\n.og-badge--solid {\n  border-color: var(--og-color-accent-border);\n  background: var(--_c);\n  color: var(--og-color-bg);\n}\n.og-badge--solid.og-badge--accent {\n  color: var(--og-color-accent-contrast);\n}\n"
+    }
+  ]
+}

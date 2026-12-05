@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avatar",
+  "type": "registry:component",
+  "title": "avatar",
+  "description": "OG UI avatar styles.",
+  "registryDependencies": [
+    "https://ui.ogom.in/r/og-ui.json"
+  ],
+  "files": [
+    {
+      "path": "og-ui/components/avatar.css",
+      "type": "registry:file",
+      "target": "og-ui/components/avatar.css",
+      "content": "/*! OG UI avatar | MIT | https://ui.ogom.in */\n.og-avatar {\n  --_s: 2.25rem;\n  --_c: var(--og-palette-1);\n  display: inline-grid;\n  place-items: center;\n  flex: none;\n  width: var(--_s);\n  height: var(--_s);\n  overflow: hidden;\n  border: var(--og-border-width) solid var(--og-surface-raised-border);\n  border-radius: var(--og-radius-full);\n  background: color-mix(in oklab, var(--_c) 22%, var(--og-surface-raised-fill));\n  color: color-mix(in oklab, var(--_c) 50%, var(--og-color-text));\n  font-family: var(--og-font);\n  font-size: calc(var(--_s) * 0.38);\n  font-weight: var(--og-font-weight-strong);\n  line-height: 1;\n  user-select: none;\n}\n.og-avatar img {\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n}\n.og-avatar--1 {\n  --_c: var(--og-palette-1);\n}\n.og-avatar--2 {\n  --_c: var(--og-palette-2);\n}\n.og-avatar--3 {\n  --_c: var(--og-palette-3);\n}\n.og-avatar--4 {\n  --_c: var(--og-palette-4);\n}\n.og-avatar--5 {\n  --_c: var(--og-palette-5);\n}\n.og-avatar--6 {\n  --_c: var(--og-palette-6);\n}\n.og-avatar--sm {\n  --_s: 1.75rem;\n}\n.og-avatar--lg {\n  --_s: 3rem;\n}\n\n.og-avatar-group {\n  display: inline-flex;\n}\n.og-avatar-group .og-avatar + .og-avatar {\n  margin-left: calc(var(--_s, 2.25rem) * -0.18);\n  box-shadow: 0 0 0 2px var(--og-color-bg);\n}\n"
+    }
+  ]
+}

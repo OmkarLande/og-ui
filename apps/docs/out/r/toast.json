@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toast",
+  "type": "registry:component",
+  "title": "toast",
+  "description": "OG UI toast styles.",
+  "registryDependencies": [
+    "https://ui.ogom.in/r/og-ui.json"
+  ],
+  "files": [
+    {
+      "path": "og-ui/components/toast.css",
+      "type": "registry:file",
+      "target": "og-ui/components/toast.css",
+      "content": "/*! OG UI toast | MIT | https://ui.ogom.in */\n.og-toast-region {\n  position: fixed;\n  right: 1rem;\n  bottom: 1rem;\n  z-index: 2147483600;\n  display: flex;\n  flex-direction: column;\n  gap: 0.5rem;\n  width: min(22rem, 100vw - 2rem);\n  margin: 0;\n  padding: 0;\n  list-style: none;\n  pointer-events: none;\n}\n\n.og-toast {\n  background: var(--og-surface-overlay-fill);\n  border: var(--og-border-width) solid var(--og-surface-overlay-border);\n  box-shadow: var(--og-surface-overlay-shadow);\n  -webkit-backdrop-filter: var(--og-surface-overlay-filter);\n  backdrop-filter: var(--og-surface-overlay-filter);\n  --_c: var(--og-color-text-muted);\n  position: relative;\n  display: grid;\n  grid-template-columns: auto 1fr auto;\n  align-items: start;\n  gap: 0.25rem 0.75rem;\n  padding: 0.875rem 1rem;\n  border-radius: var(--og-radius-md);\n  color: var(--og-color-text);\n  font-family: var(--og-font);\n  font-size: 0.875rem;\n  pointer-events: auto;\n  animation: og-toast-in var(--og-motion-duration) var(--og-easing);\n}\n.og-toast::before {\n  content: \"\";\n  width: 0.5rem;\n  height: 0.5rem;\n  margin-top: 0.375rem;\n  border-radius: var(--og-radius-full);\n  background: var(--_c);\n}\n.og-toast__title {\n  font-weight: var(--og-font-weight-strong);\n}\n.og-toast__description {\n  grid-column: 2;\n  color: var(--og-color-text-muted);\n}\n.og-toast__close {\n  grid-row: 1;\n  grid-column: 3;\n  display: inline-grid;\n  place-items: center;\n  width: 1.5rem;\n  height: 1.5rem;\n  border: 0;\n  border-radius: var(--og-radius-sm);\n  background: transparent;\n  color: var(--og-color-text-muted);\n  cursor: pointer;\n}\n.og-toast__close::after {\n  content: \"\";\n  display: inline-block;\n  width: 0.875rem;\n  height: 0.875rem;\n  background: currentColor;\n  -webkit-mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 4l8 8M12 4l-8 8' stroke='black' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E\") center/contain no-repeat;\n  mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 4l8 8M12 4l-8 8' stroke='black' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E\") center/contain no-repeat;\n}\n.og-toast__close:focus-visible {\n  outline: 2px solid var(--og-color-focus-ring);\n  outline-offset: 2px;\n}\n.og-toast--success {\n  --_c: var(--og-color-success);\n}\n.og-toast--warning {\n  --_c: var(--og-color-warning);\n}\n.og-toast--danger {\n  --_c: var(--og-color-danger);\n}\n.og-toast--accent {\n  --_c: var(--og-color-accent);\n}\n.og-toast[data-leaving] {\n  opacity: 0;\n  transform: translateY(6px);\n  transition: opacity var(--og-motion-duration) var(--og-easing), transform var(--og-motion-duration) var(--og-easing);\n}\n\n@keyframes og-toast-in {\n  from {\n    opacity: 0;\n    transform: translateY(8px) scale(0.98);\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  .og-toast {\n    animation: none;\n  }\n}\n"
+    }
+  ]
+}

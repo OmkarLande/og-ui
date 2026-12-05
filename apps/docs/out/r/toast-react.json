@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toast-react",
+  "type": "registry:component",
+  "title": "toast (React)",
+  "description": "React component(s) from @og-ui/react's theme.tsx, copied into your project.",
+  "dependencies": [
+    "@og-ui/core"
+  ],
+  "registryDependencies": [
+    "https://ui.ogom.in/r/toast.json"
+  ],
+  "files": [
+    {
+      "path": "components/og/theme.tsx",
+      "type": "registry:file",
+      "target": "components/og/theme.tsx",
+      "content": "import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';\nimport { ogToast } from '@og-ui/core/og-ui.js';\nimport { useOgUI } from './util.js';\n\nexport type Mode = 'light' | 'dark' | 'auto';\nexport type Density = 'comfortable' | 'compact';\n\ninterface ThemeState {\n  theme: string;\n  mode: Mode;\n  density: Density;\n  setTheme: (theme: string) => void;\n  setMode: (mode: Mode) => void;\n  setDensity: (density: Density) => void;\n}\n\nconst ThemeContext = createContext<ThemeState | null>(null);\n\nexport interface ThemeProviderProps {\n  /** Built-in theme name (clean, glass, liquid-glass, neumorphism, clay, brutal, aurora) or your own. */\n  theme?: string;\n  mode?: Mode;\n  density?: Density;\n  children: ReactNode;\n}\n\n/**\n * Sets data-og-theme / data-og-mode / data-og-density on <html> and starts og-ui.js.\n * To avoid a flash on first load, put the same attributes on <html> in your layout too:\n * the provider then only changes them when you call setTheme / setMode / setDensity.\n */\nexport function ThemeProvider({ theme = 'clean', mode = 'auto', density = 'comfortable', children }: ThemeProviderProps) {\n  useOgUI();\n  const [t, setTheme] = useState(theme);\n  const [m, setMode] = useState(mode);\n  const [d, setDensity] = useState(density);\n\n  // Follow prop changes.\n  useEffect(() => setTheme(theme), [theme]);\n  useEffect(() => setMode(mode), [mode]);\n  useEffect(() => setDensity(density), [density]);\n\n  useEffect(() => {\n    const html = document.documentElement;\n    html.setAttribute('data-og-theme', t);\n    if (m === 'auto') html.removeAttribute('data-og-mode');\n    else html.setAttribute('data-og-mode', m);\n    html.setAttribute('data-og-density', d);\n  }, [t, m, d]);\n\n  const value = useMemo(() => ({ theme: t, mode: m, density: d, setTheme, setMode, setDensity }), [t, m, d]);\n  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;\n}\n\n/** Current theme, mode and density, with setters. Must be inside <ThemeProvider>. */\nexport function useTheme(): ThemeState {\n  const ctx = useContext(ThemeContext);\n  if (!ctx) throw new Error('useTheme must be used inside <ThemeProvider>');\n  return ctx;\n}\n\n/** Returns ogToast: toast('Saved', { variant: 'success', description: '…' }). Returns a dismiss function. */\nexport function useToast() {\n  useOgUI();\n  return ogToast;\n}\n"
+    },
+    {
+      "path": "components/og/util.ts",
+      "type": "registry:file",
+      "target": "components/og/util.ts",
+      "content": "import { useEffect } from 'react';\nimport { initOgUI } from '@og-ui/core/og-ui.js';\n\n/** Join class names, skipping falsy ones. */\nexport const cx = (...parts: (string | false | null | undefined)[]) => parts.filter(Boolean).join(' ');\n\n/**\n * Start og-ui.js (keyboard for menus and tabs, slider fill, popover placement, toasts).\n * Safe to call from every component: it only wires the document once, and only in the browser.\n */\nexport function useOgUI() {\n  useEffect(() => initOgUI(), []);\n}\n\n/** Pages to show, with gaps: 1 … 4 5 [6] 7 8 … 20 */\nexport function pageList(page: number, count: number, siblings = 1): (number | 'gap')[] {\n  const out: (number | 'gap')[] = [1];\n  const from = Math.max(2, page - siblings);\n  const to = Math.min(count - 1, page + siblings);\n  if (from > 2) out.push('gap');\n  for (let p = from; p <= to; p++) out.push(p);\n  if (to < count - 1) out.push('gap');\n  if (count > 1) out.push(count);\n  return out;\n}\n"
+    },
+    {
+      "path": "components/og/og-ui.d.ts",
+      "type": "registry:file",
+      "target": "components/og/og-ui.d.ts",
+      "content": "declare module '@og-ui/core/og-ui.js' {\n  export function initOgUI(root?: Document | Element): void;\n  export function ogToast(\n    title: string,\n    options?: {\n      description?: string;\n      variant?: 'success' | 'warning' | 'danger' | 'accent';\n      duration?: number;\n    },\n  ): () => void;\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "menu",
+  "type": "registry:component",
+  "title": "menu",
+  "description": "Alias: menu is styled by popover.",
+  "registryDependencies": [
+    "https://ui.ogom.in/r/popover.json"
+  ],
+  "files": []
+}

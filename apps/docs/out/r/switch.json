@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "switch",
+  "type": "registry:component",
+  "title": "switch",
+  "description": "OG UI switch styles.",
+  "registryDependencies": [
+    "https://ui.ogom.in/r/og-ui.json"
+  ],
+  "files": [
+    {
+      "path": "og-ui/components/switch.css",
+      "type": "registry:file",
+      "target": "og-ui/components/switch.css",
+      "content": "/*! OG UI switch | MIT | https://ui.ogom.in */\n.og-switch {\n  background: var(--og-surface-inset-fill);\n  border: var(--og-border-width) solid var(--og-surface-inset-border);\n  box-shadow: var(--og-surface-inset-shadow);\n  -webkit-backdrop-filter: var(--og-surface-inset-filter);\n  backdrop-filter: var(--og-surface-inset-filter);\n  --_w: 2.5rem;\n  --_h: 1.5rem;\n  --_pad: 3px;\n  position: relative;\n  flex: none;\n  width: var(--_w);\n  height: var(--_h);\n  margin: 0;\n  border-radius: var(--og-radius-full);\n  appearance: none;\n  cursor: inherit;\n  transition: background-color var(--og-motion-duration) var(--og-easing);\n}\n.og-switch:focus-visible {\n  outline: 2px solid var(--og-color-focus-ring);\n  outline-offset: 2px;\n}\n.og-switch::before {\n  content: \"\";\n  position: absolute;\n  top: var(--_pad);\n  left: var(--_pad);\n  width: calc(var(--_h) - var(--_pad) * 2 - var(--og-border-width) * 2);\n  aspect-ratio: 1;\n  border-radius: var(--og-radius-full);\n  background: var(--og-surface-raised-bg-solid);\n  box-shadow: var(--og-surface-raised-shadow);\n  transition: transform var(--og-motion-duration) var(--og-easing);\n}\n.og-switch:checked {\n  background: var(--og-color-accent);\n  border-color: var(--og-color-accent-border);\n  box-shadow: none;\n}\n.og-switch:checked::before {\n  transform: translateX(calc(var(--_w) - var(--_h)));\n}\n"
+    }
+  ]
+}

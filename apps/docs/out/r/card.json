@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card",
+  "type": "registry:component",
+  "title": "card",
+  "description": "OG UI card styles.",
+  "registryDependencies": [
+    "https://ui.ogom.in/r/og-ui.json"
+  ],
+  "files": [
+    {
+      "path": "og-ui/components/card.css",
+      "type": "registry:file",
+      "target": "og-ui/components/card.css",
+      "content": "/*! OG UI card | MIT | https://ui.ogom.in */\n.og-card {\n  background: var(--og-surface-raised-fill);\n  border: var(--og-border-width) solid var(--og-surface-raised-border);\n  box-shadow: var(--og-surface-raised-shadow);\n  -webkit-backdrop-filter: var(--og-surface-raised-filter);\n  backdrop-filter: var(--og-surface-raised-filter);\n  display: flex;\n  flex-direction: column;\n  gap: var(--og-gap);\n  padding: var(--og-card-pad);\n  border-radius: var(--og-radius-lg);\n  color: var(--og-color-text);\n  position: relative;\n  isolation: isolate;\n}\n.og-card::before {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  border-radius: inherit;\n  background: var(--og-surface-raised-highlight);\n  pointer-events: none;\n  z-index: -1;\n}\n.og-card__header {\n  display: flex;\n  flex-direction: column;\n  gap: 0.25rem;\n}\n.og-card__title {\n  margin: 0;\n  font-family: var(--og-font-display);\n  font-size: 1rem;\n  font-weight: var(--og-font-weight-strong);\n  line-height: 1.3;\n}\n.og-card__description {\n  margin: 0;\n  color: var(--og-color-text-muted);\n  font-size: 0.875rem;\n  line-height: 1.5;\n}\n.og-card__body {\n  font-size: 0.875rem;\n  line-height: 1.6;\n}\n.og-card__footer {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 0.5rem;\n}\n.og-card--tint-1 {\n  background: color-mix(in oklab, var(--og-palette-1) var(--og-tint-strength), var(--og-surface-raised-fill));\n  --og-color-text-muted: color-mix(in oklab, var(--og-color-on-tint) 72%, transparent);\n  color: var(--og-color-on-tint);\n}\n.og-card--tint-2 {\n  background: color-mix(in oklab, var(--og-palette-2) var(--og-tint-strength), var(--og-surface-raised-fill));\n  --og-color-text-muted: color-mix(in oklab, var(--og-color-on-tint) 72%, transparent);\n  color: var(--og-color-on-tint);\n}\n.og-card--tint-3 {\n  background: color-mix(in oklab, var(--og-palette-3) var(--og-tint-strength), var(--og-surface-raised-fill));\n  --og-color-text-muted: color-mix(in oklab, var(--og-color-on-tint) 72%, transparent);\n  color: var(--og-color-on-tint);\n}\n.og-card--tint-4 {\n  background: color-mix(in oklab, var(--og-palette-4) var(--og-tint-strength), var(--og-surface-raised-fill));\n  --og-color-text-muted: color-mix(in oklab, var(--og-color-on-tint) 72%, transparent);\n  color: var(--og-color-on-tint);\n}\n.og-card--tint-5 {\n  background: color-mix(in oklab, var(--og-palette-5) var(--og-tint-strength), var(--og-surface-raised-fill));\n  --og-color-text-muted: color-mix(in oklab, var(--og-color-on-tint) 72%, transparent);\n  color: var(--og-color-on-tint);\n}\n.og-card--tint-6 {\n  background: color-mix(in oklab, var(--og-palette-6) var(--og-tint-strength), var(--og-surface-raised-fill));\n  --og-color-text-muted: color-mix(in oklab, var(--og-color-on-tint) 72%, transparent);\n  color: var(--og-color-on-tint);\n}\n.og-card--floating {\n  background: var(--og-surface-overlay-fill);\n  border: var(--og-border-width) solid var(--og-surface-overlay-border);\n  box-shadow: var(--og-surface-overlay-shadow);\n  -webkit-backdrop-filter: var(--og-surface-overlay-filter);\n  backdrop-filter: var(--og-surface-overlay-filter);\n}\n.og-card--floating::before {\n  background: var(--og-surface-overlay-highlight);\n}\n"
+    }
+  ]
+}

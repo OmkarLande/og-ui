@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "surface",
+  "type": "registry:component",
+  "title": "surface",
+  "description": "OG UI surface styles.",
+  "registryDependencies": [
+    "https://ui.ogom.in/r/og-ui.json"
+  ],
+  "files": [
+    {
+      "path": "og-ui/components/surface.css",
+      "type": "registry:file",
+      "target": "og-ui/components/surface.css",
+      "content": "/*! OG UI surface | MIT | https://ui.ogom.in */\n.og-surface {\n  background: var(--og-surface-raised-fill);\n  border: var(--og-border-width) solid var(--og-surface-raised-border);\n  box-shadow: var(--og-surface-raised-shadow);\n  -webkit-backdrop-filter: var(--og-surface-raised-filter);\n  backdrop-filter: var(--og-surface-raised-filter);\n  border-radius: var(--og-radius-lg);\n  position: relative;\n  isolation: isolate;\n}\n.og-surface::before {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  border-radius: inherit;\n  background: var(--og-surface-raised-highlight);\n  pointer-events: none;\n  z-index: -1;\n}\n.og-surface--inset {\n  background: var(--og-surface-inset-fill);\n  border: var(--og-border-width) solid var(--og-surface-inset-border);\n  box-shadow: var(--og-surface-inset-shadow);\n  -webkit-backdrop-filter: var(--og-surface-inset-filter);\n  backdrop-filter: var(--og-surface-inset-filter);\n}\n.og-surface--inset::before {\n  background: var(--og-surface-inset-highlight);\n}\n.og-surface--overlay {\n  background: var(--og-surface-overlay-fill);\n  border: var(--og-border-width) solid var(--og-surface-overlay-border);\n  box-shadow: var(--og-surface-overlay-shadow);\n  -webkit-backdrop-filter: var(--og-surface-overlay-filter);\n  backdrop-filter: var(--og-surface-overlay-filter);\n}\n.og-surface--overlay::before {\n  background: var(--og-surface-overlay-highlight);\n}\n"
+    }
+  ]
+}

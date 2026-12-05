@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "popover",
+  "type": "registry:component",
+  "title": "popover",
+  "description": "OG UI popover styles.",
+  "registryDependencies": [
+    "https://ui.ogom.in/r/og-ui.json"
+  ],
+  "files": [
+    {
+      "path": "og-ui/components/popover.css",
+      "type": "registry:file",
+      "target": "og-ui/components/popover.css",
+      "content": "/*! OG UI popover | MIT | https://ui.ogom.in */\n.og-popover {\n  background: var(--og-surface-overlay-fill);\n  border: var(--og-border-width) solid var(--og-surface-overlay-border);\n  box-shadow: var(--og-surface-overlay-shadow);\n  -webkit-backdrop-filter: var(--og-surface-overlay-filter);\n  backdrop-filter: var(--og-surface-overlay-filter);\n  position: fixed;\n  inset: auto;\n  min-width: 12rem;\n  max-width: min(22rem, 100vw - 1rem);\n  margin: 0;\n  padding: 0.75rem;\n  border-radius: var(--og-radius-md);\n  color: var(--og-color-text);\n  font-family: var(--og-font);\n  font-size: 0.875rem;\n  transition: opacity var(--og-motion-duration) var(--og-easing), transform var(--og-motion-duration) var(--og-easing), overlay var(--og-motion-duration) allow-discrete, display var(--og-motion-duration) allow-discrete;\n  opacity: 0;\n  transform: translateY(4px) scale(0.98);\n}\n.og-popover:popover-open, .og-popover[open] {\n  opacity: 1;\n  transform: none;\n}\n@starting-style {\n  .og-popover:popover-open, .og-popover[open] {\n    opacity: 0;\n    transform: translateY(4px) scale(0.98);\n  }\n}\n\n.og-menu {\n  display: none;\n  min-width: 11rem;\n  padding: 0.25rem;\n}\n.og-menu:popover-open {\n  display: flex;\n  flex-direction: column;\n}\n.og-menu__item {\n  display: flex;\n  align-items: center;\n  gap: 0.5rem;\n  width: 100%;\n  padding: 0.5rem 0.625rem;\n  border: 0;\n  border-radius: calc(var(--og-radius-md) * 0.6);\n  background: transparent;\n  color: var(--og-color-text);\n  font: inherit;\n  text-align: left;\n  cursor: pointer;\n}\n.og-menu__item:hover, .og-menu__item:focus-visible {\n  background: color-mix(in oklab, var(--og-color-text) 8%, transparent);\n  outline: none;\n}\n.og-menu__item:focus-visible {\n  box-shadow: inset 0 0 0 2px var(--og-color-focus-ring);\n}\n.og-menu__item--danger {\n  color: var(--og-color-danger);\n}\n.og-menu__separator {\n  width: 100%;\n  margin: 0.25rem 0;\n  border: 0;\n  border-top: 1px solid color-mix(in oklab, var(--og-color-text) 12%, transparent);\n}\n"
+    }
+  ]
+}

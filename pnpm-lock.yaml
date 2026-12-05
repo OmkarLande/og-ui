@@ -185,6 +185,37 @@ importers:
 
   .: {}
 
+  apps/docs:
+    dependencies:
+      '@og-ui/core':
+        specifier: workspace:*
+        version: link:../../packages/core
+      '@og-ui/react':
+        specifier: workspace:*
+        version: link:../../packages/react
+      '@og-ui/tokens':
+        specifier: workspace:*
+        version: link:../../packages/tokens
+      next:
+        specifier: ^16.5.0
+        version: 16.5.0(@playwright/test@1.65.2)(@types/node@22.20.7)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2)
+      react:
+        specifier: ^19.3.1
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.3.1
+        version: 19.3.1(react@19.3.1)
+    devDependencies:
+      '@types/node':
+        specifier: ^22.20.7
+        version: 22.20.7
+      '@types/react':
+        specifier: ^19.3.3
+        version: 19.3.3
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+
   apps/next-example:
     dependencies:
       '@og-ui/core':

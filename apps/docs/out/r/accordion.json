@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "accordion",
+  "type": "registry:component",
+  "title": "accordion",
+  "description": "OG UI accordion styles.",
+  "registryDependencies": [
+    "https://ui.ogom.in/r/og-ui.json"
+  ],
+  "files": [
+    {
+      "path": "og-ui/components/accordion.css",
+      "type": "registry:file",
+      "target": "og-ui/components/accordion.css",
+      "content": "/*! OG UI accordion | MIT | https://ui.ogom.in */\n.og-accordion {\n  background: var(--og-surface-raised-fill);\n  border: var(--og-border-width) solid var(--og-surface-raised-border);\n  box-shadow: var(--og-surface-raised-shadow);\n  -webkit-backdrop-filter: var(--og-surface-raised-filter);\n  backdrop-filter: var(--og-surface-raised-filter);\n  overflow: hidden;\n  border-radius: var(--og-radius-lg);\n  color: var(--og-color-text);\n  font-family: var(--og-font);\n}\n.og-accordion details + details {\n  border-top: 1px solid color-mix(in oklab, var(--og-color-text) 10%, transparent);\n}\n.og-accordion summary {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 1rem;\n  padding: 0.875rem var(--og-card-pad);\n  font-size: 0.9375rem;\n  font-weight: var(--og-font-weight-strong);\n  list-style: none;\n  cursor: pointer;\n}\n.og-accordion summary::-webkit-details-marker {\n  display: none;\n}\n.og-accordion summary::after {\n  content: \"\";\n  display: inline-block;\n  width: 1rem;\n  height: 1rem;\n  background: currentColor;\n  -webkit-mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\") center/contain no-repeat;\n  mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\") center/contain no-repeat;\n  flex: none;\n  color: var(--og-color-text-muted);\n  transition: transform var(--og-motion-duration) var(--og-easing);\n}\n.og-accordion summary:hover {\n  background: color-mix(in oklab, var(--og-color-text) 4%, transparent);\n}\n.og-accordion summary:focus-visible {\n  outline: 2px solid var(--og-color-focus-ring);\n  outline-offset: -2px;\n}\n.og-accordion details[open] > summary::after {\n  transform: rotate(180deg);\n}\n.og-accordion details::details-content {\n  height: 0;\n  overflow: clip;\n  transition: height var(--og-motion-duration) var(--og-easing), content-visibility var(--og-motion-duration) allow-discrete;\n}\n.og-accordion details[open]::details-content {\n  height: auto;\n}\n.og-accordion__content {\n  padding: 0 var(--og-card-pad) var(--og-card-pad);\n  color: var(--og-color-text-muted);\n  font-size: 0.875rem;\n  line-height: 1.6;\n}\n\n:root {\n  interpolate-size: allow-keywords;\n}\n"
+    }
+  ]
+}

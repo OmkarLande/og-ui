@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "slider",
+  "type": "registry:component",
+  "title": "slider",
+  "description": "OG UI slider styles.",
+  "registryDependencies": [
+    "https://ui.ogom.in/r/og-ui.json"
+  ],
+  "files": [
+    {
+      "path": "og-ui/components/slider.css",
+      "type": "registry:file",
+      "target": "og-ui/components/slider.css",
+      "content": "/*! OG UI slider | MIT | https://ui.ogom.in */\n.og-slider {\n  --_value: 50%;\n  --_track: 0.375rem;\n  --_thumb: 1.125rem;\n  width: 100%;\n  height: var(--_thumb);\n  margin: 0;\n  background: transparent;\n  appearance: none;\n  cursor: pointer;\n}\n.og-slider:focus-visible {\n  outline: 2px solid var(--og-color-focus-ring);\n  outline-offset: 4px;\n  border-radius: var(--og-radius-full);\n}\n.og-slider:disabled {\n  opacity: 0.5;\n  cursor: not-allowed;\n}\n.og-slider::-webkit-slider-runnable-track {\n  height: var(--_track);\n  border-radius: var(--og-radius-full);\n  background: linear-gradient(to right, var(--og-color-accent) var(--_value), var(--og-surface-inset-fill) var(--_value));\n  box-shadow: var(--og-surface-inset-shadow);\n}\n.og-slider::-moz-range-track {\n  height: var(--_track);\n  border-radius: var(--og-radius-full);\n  background: var(--og-surface-inset-fill);\n  box-shadow: var(--og-surface-inset-shadow);\n}\n.og-slider::-moz-range-progress {\n  height: var(--_track);\n  border-radius: var(--og-radius-full);\n  background: var(--og-color-accent);\n}\n.og-slider::-webkit-slider-thumb {\n  width: var(--_thumb);\n  height: var(--_thumb);\n  margin-top: calc((var(--_track) - var(--_thumb)) / 2);\n  border: var(--og-border-width) solid var(--og-surface-raised-border);\n  border-radius: var(--og-radius-full);\n  background: var(--og-surface-raised-bg-solid);\n  box-shadow: var(--og-surface-raised-shadow);\n  appearance: none;\n}\n.og-slider::-moz-range-thumb {\n  width: var(--_thumb);\n  height: var(--_thumb);\n  border: var(--og-border-width) solid var(--og-surface-raised-border);\n  border-radius: var(--og-radius-full);\n  background: var(--og-surface-raised-bg-solid);\n  box-shadow: var(--og-surface-raised-shadow);\n}\n"
+    }
+  ]
+}

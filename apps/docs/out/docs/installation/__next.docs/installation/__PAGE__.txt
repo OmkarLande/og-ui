@@ -1,0 +1,52 @@
+1:"$Sreact.fragment"
+2:"/_next/static/chunks/2j6gjuia3532l.js"
+3:"PreviewThemeProvider"
+4:I[57084,["$2"],"$3"]
+5:I[81509,["$2"],""]
+6:I[31262,["$2"],"default"]
+7:I[67117,["$2"],"default"]
+8:I[686,["$2"],"OgInit"]
+c:"/_next/static/chunks/1gk-wvevewh2a.js"
+d:I[67061,["$2","$c"],"Sidebar"]
+13:"/_next/static/chunks/3iqmlnkqzngw4.js"
+14:I[46967,["$2","$c","$13"],"CodeBlock"]
+27:"ViewportBoundary"
+28:I[35456,["$2"],"$27"]
+29:"MetadataBoundary"
+2a:I[35456,["$2"],"$29"]
+2b:"$Sreact.suspense"
+:HL["/_next/static/chunks/02urz6omm_u4w.css","style"]
+a:X
+11:X
+11:C
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"d-article","children":[["$","p",null,{"className":"d-eyebrow","children":"Get started"}],["$","h1",null,{"children":"Installation"}],[["$","p","0",{"children":[["$","$1","0",{"children":"OG UI is CSS classes that read a theme contract, plus a 3 KB script for the few behaviours HTML can't do alone. Pick one way in."}]]}],["$","h2","1",{"id":"copy-the-files-into-your-project-recommended","children":"Copy the files into your project (recommended)"}],["$","p","2",{"children":[["$","$1","0",{"children":"The CLI copies themes and components into your project, so you own the code, like shadcn/ui."}]]}],["$","$L14","3",{"code":"npx @og-ui/cli init                 # default theme + base styles + og-ui/index.css\nnpx @og-ui/cli add button dialog    # component CSS\nnpx @og-ui/cli add tabs --react     # plus the React source\nnpx @og-ui/cli theme glass          # another theme; switch with data-og-theme=\"glass\"","lang":"bash"}],["$","p","4",{"children":[["$","$1","0",{"children":"Then import "}],["$","code","1",{"children":"og-ui/index.css"}],["$","$1","2",{"children":" once, in your root layout or main file. The CLI keeps files you have changed unless you pass "}],["$","code","3",{"children":"--overwrite"}],"$L15"]}],"$L16","$L17","$L18","$L19","$L1a","$L1b","$L1c","$L1d","$L1e","$L1f","$L20","$L21","$L22","$L23"]]}],["$L24"],"$L25"]}],"p":"$@26","v":null,"s":"$a"}}]]
+f:[["children",{"s":"installation","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@10","v":"$11","s":"$a"},"c":"$Q12"}]]
+b:[["children",{"s":"docs","h":96,"d":{"r":["$","$1","c",{"children":[[["$","script","script-0",{"src":"/_next/static/chunks/1gk-wvevewh2a.js","async":true}]],["$","div",null,{"className":"d-wrap d-docs","children":[["$","$Ld",null,{}],["$","main",null,{"className":"d-content","children":["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]}]]}]]}],"p":"$@e","v":null,"s":"$a"},"c":"$Qf"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/02urz6omm_u4w.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/2j6gjuia3532l.js","async":true}]],["$","html",null,{"lang":"en","className":"HlhAKG_variable PYUYoW_variable","children":["$","body",null,{"className":"d-body","children":[["$","a",null,{"className":"d-skip","href":"#main","children":"Skip to content"}],["$","$L4",null,{"children":[["$","header",null,{"className":"d-header","children":["$","div",null,{"className":"d-wrap d-header__row","children":[["$","$L5",null,{"href":"/","className":"d-logo","children":[["$","span",null,{"className":"d-logo__mark","aria-hidden":"true"}],"OG UI"]}],["$","nav",null,{"className":"d-nav","aria-label":"Main","children":[["$","$L5",null,{"href":"/docs/installation/","children":"Install"}],["$","$L5",null,{"href":"/docs/components/button/","children":"Components"}],["$","$L5",null,{"href":"/docs/theming/","children":"Theming"}],["$","a",null,{"href":"/llms.txt","children":"llms.txt"}]]}]]}]}],["$","div",null,{"id":"main","children":["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]}],["$","footer",null,{"className":"d-footer","children":["$","div",null,{"className":"d-wrap d-footer__row","children":[["$","span",null,{"children":"OG UI · MIT licence · built by Omkar Lande"}],["$","span",null,{"children":[["$","a",null,{"href":"/llms.txt","children":"llms.txt"}]," · ",["$","a",null,{"href":"/llms-full.txt","children":"llms-full.txt"}]," ·"," ",["$","a",null,{"href":"/r/index.json","children":"registry"}]]}]]}]}]]}],["$","$L8",null,{}]]}]}]]}],"p":"$@9","v":null,"s":"$a"},"c":"$Qb"},"h":{"r":["$","$1","h",{"children":[null,["$","$L28",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L2a",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$2b",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Installation · OG UI"}],["$","meta","1",{"name":"description","content":"Install OG UI with its CLI, the shadcn CLI, npm or the React package."}],["$","link","2",{"rel":"alternate","type":"text/plain","href":"https://ui.ogom.in/llms.txt"}],["$","meta","3",{"property":"og:title","content":"Installation · OG UI"}],["$","meta","4",{"property":"og:description","content":"Install OG UI with its CLI, the shadcn CLI, npm or the React package."}],["$","meta","5",{"property":"og:site_name","content":"OG UI"}],["$","meta","6",{"property":"og:type","content":"website"}],["$","meta","7",{"name":"twitter:card","content":"summary"}],["$","meta","8",{"name":"twitter:title","content":"Installation · OG UI"}],["$","meta","9",{"name":"twitter:description","content":"Install OG UI with its CLI, the shadcn CLI, npm or the React package."}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@2c","v":null,"s":"$a"}},"u":"$@2d","b":"cEhxegjk9T8bkhkCTegCJ"}
+2e:I[35456,["$2"],"OutletBoundary"]
+15:["$","$1","4",{"children":"."}]
+16:["$","h2","5",{"id":"or-with-the-shadcn-cli","children":"Or with the shadcn CLI"}]
+17:["$","p","6",{"children":[["$","$1","0",{"children":"Every item is in shadcn's registry format, so the shadcn CLI installs it too:"}]]}]
+18:["$","$L14","7",{"code":"npx shadcn add https://ui.ogom.in/r/og-ui.json\nnpx shadcn add https://ui.ogom.in/r/button.json","lang":"bash"}]
+19:["$","h2","8",{"id":"or-from-npm","children":"Or from npm"}]
+1a:["$","$L14","9",{"code":"npm i @og-ui/tokens @og-ui/core","lang":"bash"}]
+1b:["$","$L14","10",{"code":"import '@og-ui/tokens/themes.css';   // all seven themes\nimport '@og-ui/core/og-ui.css';      // every component\nimport { initOgUI } from '@og-ui/core/og-ui.js';\ninitOgUI();                          // keyboard for menus and tabs, sliders, toasts","lang":"js"}]
+1c:["$","h2","11",{"id":"react","children":"React"}]
+1d:["$","$L14","12",{"code":"npm i @og-ui/react @og-ui/core @og-ui/tokens","lang":"bash"}]
+1e:["$","$L14","13",{"code":"// app/layout.tsx (Next.js app router)\nimport '@og-ui/tokens/themes.css';\nimport '@og-ui/core/og-ui.css';\nimport { ThemeProvider } from '@og-ui/react';\n\nexport default function RootLayout({ children }) {\n  return (\n    <html lang=\"en\" data-og-theme=\"clean\">\n      <body><ThemeProvider theme=\"clean\">{children}</ThemeProvider></body>\n    </html>\n  );\n}","lang":"tsx"}]
+1f:["$","p","14",{"children":[["$","$1","0",{"children":"The components are thin, typed wrappers over the same classes. They forward refs, pass native props through and are safe to render on the server."}]]}]
+20:["$","h2","15",{"id":"pick-a-theme-and-mode","children":"Pick a theme and mode"}]
+21:["$","p","16",{"children":[["$","$1","0",{"children":"Set attributes on "}],["$","code","1",{"children":"<html>"}],["$","$1","2",{"children":" (or any element, to theme one section):"}]]}]
+22:["$","$L14","17",{"code":"<html data-og-theme=\"glass\" data-og-mode=\"dark\" data-og-density=\"compact\">","lang":"html"}]
+23:["$","ul","18",{"children":[["$","li","0",{"children":[["$","$1","0",{"children":""}],["$","code","1",{"children":"data-og-theme"}],["$","$1","2",{"children":": clean (default), glass, liquid-glass, neumorphism, clay, brutal, aurora"}]]}],["$","li","1",{"children":[["$","$1","0",{"children":""}],["$","code","1",{"children":"data-og-mode"}],["$","$1","2",{"children":": light, dark, or leave it out to follow the system"}]]}],["$","li","2",{"children":[["$","$1","0",{"children":""}],["$","code","1",{"children":"data-og-density"}],["$","$1","2",{"children":": comfortable (default) or compact"}]]}],["$","li","3",{"children":[["$","$1","0",{"children":""}],["$","code","1",{"children":"--og-accent"}],["$","$1","2",{"children":": any colour re-tints every theme, e.g. "}],["$","code","3",{"children":"style=\"--og-accent: #0ea5e9\""}],["$","$1","4",{"children":""}]]}]]}]
+24:["$","script","script-0",{"src":"/_next/static/chunks/3iqmlnkqzngw4.js","async":true}]
+25:["$","$L2e",null,{"children":["$","$2b",null,{"name":"Next.MetadataOutlet","children":"$@2f"}]}]
+a:300
+2f:null
+2d:true
+a:C
+10:"$undefined"
+e:"$undefined"
+9:"$undefined"
+2c:"$undefined"
+26:"$undefined"
