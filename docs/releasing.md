@@ -52,10 +52,9 @@ already staged are skipped.
 
 ### 1. Veronica: pass secrets to build stages
 
-`veronica.yml` lists `secrets: [NPM_TOKEN]`. Veronica only understands that key with the change on
-the `feat/stage-secrets` branch of the veronica repo (secrets are passed to `on: veronica` stages
-and masked as `****` in logs). Review it, merge it and redeploy Veronica first. Until then the
-pipeline stops with `unknown key "secrets"`.
+`veronica.yml` lists `secrets: [NPM_TOKEN]`: Veronica passes those project env vars to
+`on: veronica` stages and masks them as `****` in logs. That needs Veronica at commit `2893518` or
+later (deployed 2026-12-05). An older Veronica stops with `unknown key "secrets"`.
 
 ### 2. The repository
 
@@ -91,8 +90,10 @@ In the Veronica dashboard (or with its MCP tools), create an **image** project:
 | Auto deploy | on (deploys on push) |
 | Env | `NPM_TOKEN` = the staging token (stored encrypted) |
 
-Point `ui.ogom.in` at the Veronica server in DNS: an `A` record to `187.127.130.175`, the same
-server as `donna.ogom.in` (it didn't resolve yet on 2026-12-05). Then start the first build.
+Point `ui.ogom.in` at **Veronica's own server** in DNS: an `A` record to `201.18.203.49`, the same
+as `veronica.ogom.in`. Veronica's Caddy only routes image-mode projects that run on its own server,
+so the project stays on the default server ("local"), not on vps1 (`187.127.130.175`, where
+the compose apps like donna live). Then start the first build.
 
 ### 5. The first release
 
@@ -127,7 +128,8 @@ Keep the Playwright image tag equal to the `@playwright/test` version in `apps/p
 
 | Message | Fix |
 |---|---|
-| `unknown key "secrets"` | Veronica doesn't have the stage-secrets change yet (setup step 1). |
+| `unknown key "secrets"` | Veronica is older than commit `2893518` (setup step 1). |
+| `ui.ogom.in` doesn't load | Check its `A` record is `201.18.203.49` (Veronica's server), not vps1. |
 | `secret NPM_TOKEN is listed in veronica.yml but not set` | Add `NPM_TOKEN` to the project's env in Veronica. |
 | `staged publishing needs npm >= 11.15` | The stage upgrades npm itself; check that the registry is reachable from Veronica. |
 | `Nothing to stage` | Expected when no version changed. Run `pnpm version-packages` to release. |
