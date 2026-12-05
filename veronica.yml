@@ -1,0 +1,26 @@
+# Veronica pipeline for OG UI (veronica.ogom.in): image-mode project "og-ui", branch master.
+#   Checkout → Install → Check → Build (docs image) → Deploy + Health (ui.ogom.in) → Stage publish
+# Stage publish only stages @og-ui/* versions that aren't on npm yet (after `pnpm version-packages`);
+# you approve each one on npmjs.com with 2FA. Steps: docs/releasing.md.
+#
+# `secrets` needs Veronica with the stage-secrets change (branch feat/stage-secrets).
+secrets: [NPM_TOKEN]
+dockerfile: apps/docs/Dockerfile
+context: .
+port: 80
+stages:
+  - name: Install
+    # Node plus the browsers the Playwright tests need; keep in step with @playwright/test.
+    image: mcr.microsoft.com/playwright:v1.65.2-noble
+    run: npm i -g pnpm@12.26.0 && pnpm install --frozen-lockfile
+    timeout: 15m
+  - name: Check
+    image: mcr.microsoft.com/playwright:v1.65.2-noble
+    run: npm i -g pnpm@12.26.0 && pnpm check
+    timeout: 30m
+  - build
+  - deploy
+  - name: Stage publish
+    image: node:24
+    run: npm i -g npm@^11.15.0 pnpm@12.26.0 && pnpm release:stage
+    timeout: 15m
