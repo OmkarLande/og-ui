@@ -1,0 +1,23 @@
+{
+  "name": "@og-ui/mcp",
+  "version": "0.0.1",
+  "description": "MCP server for OG UI: agents list and read components and themes and add them to a project.",
+  "license": "MIT",
+  "author": "Omkar",
+  "homepage": "https://ui.ogom.in",
+  "type": "module",
+  "bin": { "og-ui-mcp": "./src/index.js" },
+  "exports": { ".": "./src/server.js" },
+  "files": ["src"],
+  "publishConfig": { "access": "public" },
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node --check src/server.js && node --check src/index.js",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@og-ui/cli": "workspace:^",
+    "zod": "^4.6.7"
+  }
+}

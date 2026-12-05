@@ -4,7 +4,7 @@
 // Host the folder at REGISTRY_URL and `npx shadcn add <REGISTRY_URL>/<name>.json` works too.
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const REGISTRY_URL = process.env.OGUI_REGISTRY_URL ?? 'https://ui.ogom.in/r';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -13,6 +13,12 @@ const core = join(pkgs, 'core', 'dist');
 const tokens = join(pkgs, 'tokens', 'dist');
 const reactSrc = join(pkgs, 'react', 'src');
 const out = join(root, 'registry');
+
+// The docs site's component content (markup variants, keyboard notes, React usage) goes into
+// each item's `meta`, so the CLI, the MCP server and the docs share one source.
+// Node strips the types from this .ts file on import.
+const { components: docs } = await import(pathToFileURL(join(pkgs, '..', 'apps', 'docs', 'lib', 'components.ts')).href);
+const docFor = (slug) => docs.find((d) => d.slug === slug);
 
 const read = (...p) => readFileSync(join(...p), 'utf8');
 const url = (name) => `${REGISTRY_URL}/${name}.json`;
@@ -34,11 +40,38 @@ item('og-ui', {
 
 // Themes: scoped, so several can sit next to the default. Switch with data-og-theme on <html>.
 const { themes } = JSON.parse(read(tokens, 'themes.json'));
+const kebab = (s) => s.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`);
+/** The CSS variables a theme sets in one mode, as tokens/scripts/build.ts names them. */
+function tokenVars(t, mode) {
+  const m = t.modes[mode];
+  const vars = {};
+  for (const [k, v] of Object.entries(m.color)) if (k !== 'palette') vars[`--og-color-${kebab(k)}`] = v;
+  m.color.palette.forEach((c, i) => (vars[`--og-palette-${i + 1}`] = c));
+  vars['--og-effect-glow'] = m.effect.glow;
+  for (const s of ['raised', 'inset', 'overlay'])
+    for (const [k, v] of Object.entries(m.surface[s])) vars[`--og-surface-${s}-${kebab(k)}`] = v;
+  for (const [k, v] of Object.entries(t.feel.radius)) vars[`--og-radius-${k}`] = v;
+  Object.assign(vars, {
+    '--og-border-width': t.feel.borderWidth,
+    '--og-font': t.feel.fontFamily,
+    '--og-font-display': t.feel.fontFamilyDisplay,
+    '--og-font-mono': t.feel.fontFamilyMono,
+    '--og-font-weight-strong': t.feel.fontWeightStrong,
+    '--og-tint-strength': t.feel.tintStrength,
+    '--og-press': t.feel.pressTransform,
+    '--og-hover': t.feel.hoverTransform,
+    '--og-duration': t.feel.duration,
+    '--og-easing': t.feel.easing,
+  });
+  return vars;
+}
+
 for (const t of themes) {
   item(`theme-${t.name}`, {
     type: 'registry:style',
     title: t.label,
     description: `${t.description} Use with data-og-theme="${t.name}".`,
+    meta: { theme: t.name, tokens: { light: tokenVars(t, 'light'), dark: tokenVars(t, 'dark') } },
     registryDependencies: [url('og-ui')],
     files: [file(`og-ui/themes/${t.name}.css`, read(tokens, 'themes', `${t.name}.scoped.css`), `og-ui/themes/${t.name}.css`)],
   });
@@ -49,10 +82,22 @@ const cssNames = readdirSync(join(core, 'components'))
   .filter((f) => f.endsWith('.css'))
   .map((f) => f.slice(0, -4));
 for (const name of cssNames) {
+  const code = read(core, 'components', `${name}.css`);
+  const doc = docFor(name);
   item(name, {
     type: 'registry:component',
-    title: name,
-    description: `OG UI ${name} styles.`,
+    title: doc?.title ?? name,
+    description: doc?.summary ?? `OG UI ${name} styles.`,
+    meta: {
+      classes: [...new Set([...code.matchAll(/\.(og-[a-z0-9_-]+)/g)].map((m) => m[1]))],
+      ...(doc && {
+        group: doc.group,
+        markup: doc.variants.map((v) => ({ label: v.label, html: v.html.replaceAll('{id}', name) })),
+        react: doc.react,
+        keyboard: doc.keyboard,
+        notes: doc.notes ?? [],
+      }),
+    },
     registryDependencies: [url('og-ui')],
     files: [file(`og-ui/components/${name}.css`, read(core, 'components', `${name}.css`), `og-ui/components/${name}.css`)],
   });
@@ -99,7 +144,12 @@ writeFileSync(
       $schema: 'https://ui.shadcn.com/schema/registry.json',
       name: 'og-ui',
       homepage: 'https://ui.ogom.in',
-      items: items.map(({ $schema, files, ...rest }) => ({ ...rest, files: files.map(({ content, ...f }) => f) })),
+      // Lean index: no file contents, and only the group from meta.
+      items: items.map(({ $schema, files, meta, ...rest }) => ({
+        ...rest,
+        ...(meta?.group && { meta: { group: meta.group } }),
+        files: files.map(({ content, ...f }) => f),
+      })),
     },
     null,
     2,

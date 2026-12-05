@@ -7,7 +7,10 @@
   "homepage": "https://ui.ogom.in",
   "type": "module",
   "bin": { "ogui": "./bin/ogui.js" },
-  "files": ["bin", "registry"],
+  "files": ["bin", "lib", "registry"],
+  "exports": {
+    "./lib/registry.js": "./lib/registry.js"
+  },
   "publishConfig": { "access": "public" },
   "engines": { "node": ">=20" },
   "scripts": {

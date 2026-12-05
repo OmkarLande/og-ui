@@ -37,6 +37,7 @@ ${groups
 ## Optional
 
 - [Registry index](${SITE}/r/index.json): shadcn-compatible items; install one with npx shadcn add ${SITE}/r/<name>.json
+- MCP server: run \`npx -y @og-ui/mcp\` (tools: list_components, get_component, list_themes, get_theme_tokens, add_component)
 `;
 }
 

@@ -63,8 +63,20 @@ Every component's markup is documented at the top of its SCSS file in
 | `@og-ui/core` | Framework-free components in SCSS, compiled to `og-ui.css` and `components/<name>.css` |
 | `@og-ui/react` | Thin typed React wrappers over the CSS classes, plus `ThemeProvider` and `useToast` |
 | `@og-ui/cli` | `npx @og-ui/cli init`, `ogui add button dialog [--react]`, `ogui theme glass`: copies files from a shadcn-compatible registry (`npx shadcn add https://ui.ogom.in/r/button.json` works too) |
+| `@og-ui/mcp` | MCP server for coding agents: `list_components`, `get_component`, `list_themes`, `get_theme_tokens`, `add_component` |
+| `skills/og-ui` | Agent skill (`SKILL.md`) that teaches coding agents the classes and the theme contract |
+| `apps/docs` | The docs site (ui.ogom.in): static export with `/llms.txt`, Docker image for the VPS |
 | `apps/playground` | Live theme switcher and a stress test with up to 3,000 components |
 | `apps/next-example` | Next.js app router using `@og-ui/react` |
+
+## For coding agents
+
+```bash
+claude mcp add og-ui -- npx -y @og-ui/mcp   # or any MCP client: command "npx", args ["-y", "@og-ui/mcp"]
+npx skills add <github-user>/og-ui           # installs skills/og-ui/SKILL.md once this repo is on GitHub
+```
+
+Agents can also read https://ui.ogom.in/llms.txt and https://ui.ogom.in/llms-full.txt.
 
 ## Develop
 

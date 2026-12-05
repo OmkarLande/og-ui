@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { themes } from '@og-ui/tokens';
 import { AllThemes } from '../components/all-themes';
 import { CodeBlock } from '../components/code-block';
 import { Preview } from '../components/preview';
@@ -112,8 +111,8 @@ export default function Home() {
           <div>
             <h2>Readable by coding agents</h2>
             <p className="d-lead">
-              Every component is in a shadcn-compatible registry, and the whole documentation is one text file an agent can read
-              before it writes UI.
+              Every component is in a shadcn-compatible registry, an MCP server and an agent skill let assistants look up and add
+              components, and the whole documentation is one text file an agent can read before it writes UI.
             </p>
           </div>
           <ul className="d-facts">
@@ -126,7 +125,12 @@ export default function Home() {
             <li>
               <a href="/r/index.json">/r/index.json</a> registry for <code>npx shadcn add</code>
             </li>
-            <li>{themes.length} themes, light and dark, contrast-checked at build time</li>
+            <li>
+              <code>npx -y @og-ui/mcp</code> MCP server: look up and add components
+            </li>
+            <li>
+              <code>skills/og-ui</code> agent skill for the classes and the theme contract
+            </li>
           </ul>
         </div>
       </section>
