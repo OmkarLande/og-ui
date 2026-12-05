@@ -78,22 +78,42 @@ pnpm build && NPM_TOKEN=<token> pnpm release:stage --dry-run
 
 ### 4. The Veronica project
 
-In the Veronica dashboard (or with its MCP tools), create an **image** project:
+The docs run on **vps1** (`187.127.130.175`) next to the other apps, as a **compose** project.
+Install, Check and Stage publish run on Veronica's server; Build and Deploy run on vps1.
 
-| Setting | Value |
-|---|---|
-| Name | `og-ui` |
-| Repo URL | `https://github.com/OmkarLande/og-ui` |
-| Branch | `master` |
-| Dockerfile / context / port | `apps/docs/Dockerfile`, `.`, `80` (also set in `veronica.yml`) |
-| Domain | `ui.ogom.in` |
-| Auto deploy | on (deploys on push) |
-| Env | `NPM_TOKEN` = the staging token (stored encrypted) |
+1. Check the repo out on vps1, as the `deploy` user (git there has GitHub credentials):
 
-Point `ui.ogom.in` at **Veronica's own server** in DNS: an `A` record to `201.18.203.49`, the same
-as `veronica.ogom.in`. Veronica's Caddy only routes image-mode projects that run on its own server,
-so the project stays on the default server ("local"), not on vps1 (`187.127.130.175`, where
-the compose apps like donna live). Then start the first build.
+   ```bash
+   git clone https://github.com/OmkarLande/og-ui.git /home/deploy/og-ui
+   ```
+
+2. Create the project in the Veronica dashboard (or with its MCP tools):
+
+   | Setting | Value |
+   |---|---|
+   | Name | `og-ui` |
+   | Mode / server | compose, `vps1` |
+   | Remote dir | `/home/deploy/og-ui` |
+   | Compose file | `deploy/docker-compose.yml` (container `og-ui-docs` on `stack_default`) |
+   | Repo URL | `https://github.com/OmkarLande/og-ui` (Veronica clones it too, for the test stages) |
+   | Branch | `master` |
+   | Auto deploy | on (deploys on push) |
+   | Env | `NPM_TOKEN` = the staging token (stored encrypted) |
+
+3. Route the domain in vps1's shared Caddy (`/opt/stack/Caddyfile`), then reload Caddy:
+
+   ```
+   ui.ogom.in {
+       encode zstd gzip
+       reverse_proxy og-ui-docs:80
+   }
+   ```
+
+   ```bash
+   docker exec stack-caddy-1 caddy reload --config /etc/caddy/Caddyfile
+   ```
+
+4. DNS: an `A` record for `ui.ogom.in` to `187.127.130.175`. Then start the first build.
 
 ### 5. The first release
 
@@ -107,8 +127,8 @@ package to `0.1.0`: run step 2 of "Day to day" once the setup above is done.
 |---|---|---|
 | Install | `mcr.microsoft.com/playwright:v1.65.2-noble` | `pnpm install --frozen-lockfile` |
 | Check | same | `pnpm check`: build, WCAG contrast check, axe + keyboard tests, CLI/MCP/React tests, typecheck |
-| Build | `apps/docs/Dockerfile` | the docs as a static nginx image |
-| Deploy + Health | | swaps `ui.ogom.in` to the new container |
+| Build | `deploy/docker-compose.yml` on vps1 | the docs as a static nginx image (`apps/docs/Dockerfile`) |
+| Deploy + Health | | `docker compose up -d` on vps1; Caddy keeps routing `ui.ogom.in` to `og-ui-docs` |
 | Stage publish | `node:24` (npm upgraded to 11.15+) | `pnpm release:stage`: `changeset publish-plan` → `changeset pack` → `npm stage publish <tarball>` per package |
 
 `scripts/release/stage-publish.mjs` writes the token to a temporary npmrc outside the checkout and
@@ -119,7 +139,8 @@ Keep the Playwright image tag equal to the `@playwright/test` version in `apps/p
 
 ## Rolling back
 
-- **Docs:** Veronica keeps the previous images; roll back from the project page.
+- **Docs:** roll back to an earlier healthy commit from the project page in Veronica. A failed
+  compose deploy restores the previous commit by itself.
 - **A staged version you don't want:** `npm stage reject <stage-id>`.
 - **A published version:** publish a fixed patch (add a changeset, `pnpm version-packages`); use
   `npm deprecate @og-ui/<pkg>@<version> "<why>"` for the bad one. Avoid `npm unpublish`.
@@ -129,7 +150,7 @@ Keep the Playwright image tag equal to the `@playwright/test` version in `apps/p
 | Message | Fix |
 |---|---|
 | `unknown key "secrets"` | Veronica is older than commit `2893518` (setup step 1). |
-| `ui.ogom.in` doesn't load | Check its `A` record is `201.18.203.49` (Veronica's server), not vps1. |
+| `ui.ogom.in` doesn't load | Check the `A` record is `187.127.130.175` (vps1), the `ui.ogom.in` block is in `/opt/stack/Caddyfile`, and `og-ui-docs` is running on `stack_default`. |
 | `warning: secret NPM_TOKEN is listed … but not set` and `these versions were NOT staged` | Add `NPM_TOKEN` in Veronica: project → edit settings → Environment variables (`NPM_TOKEN=…`), then run the pipeline again. The docs still deploy without it. |
 | `staged publishing needs npm >= 11.15` | The stage upgrades npm itself; check that the registry is reachable from Veronica. |
 | `Nothing to stage` | Expected when no version changed. Run `pnpm version-packages` to release. |

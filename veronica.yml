@@ -1,14 +1,10 @@
-# Veronica pipeline for OG UI (veronica.ogom.in): image-mode project "og-ui", branch master.
-#   Checkout → Install → Check → Build (docs image) → Deploy + Health (ui.ogom.in) → Stage publish
-# Stage publish only stages @og-ui/* versions that aren't on npm yet (after `pnpm version-packages`);
-# you approve each one on npmjs.com with 2FA. Steps: docs/releasing.md.
-#
-# `secrets` needs Veronica at commit 2893518 or later. The project runs on Veronica's own server
-# ("local"), so ui.ogom.in points at 201.18.203.49.
+# Veronica pipeline for OG UI (veronica.ogom.in): compose project "og-ui" on vps1, branch master.
+#   Checkout → Install → Check → Build + Deploy + Health (deploy/docker-compose.yml) → Stage publish
+# Install, Check and Stage publish run on Veronica's server; the docs container runs on vps1, where
+# the shared Caddy routes ui.ogom.in to it. Stage publish only stages @og-ui/* versions that aren't
+# on npm yet (after `pnpm version-packages`); you approve each on npmjs.com with 2FA.
+# Steps: docs/releasing.md. `secrets` needs Veronica at commit 2893518 or later.
 secrets: [NPM_TOKEN]
-dockerfile: apps/docs/Dockerfile
-context: .
-port: 80
 stages:
   - name: Install
     # Node plus the browsers the Playwright tests need; keep in step with @playwright/test.
