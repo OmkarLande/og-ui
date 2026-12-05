@@ -63,9 +63,11 @@ try {
     // A re-run before you approve shouldn't stage the same version twice.
     if (!dryRun) {
       try {
-        const staged = capture('npm', ['stage', 'list', pkg.name, '--json'], { env });
-        if (staged.includes(`"${pkg.version}"`)) {
-          console.log(`  = ${spec} is already staged, waiting for approval`);
+        // [{ id, packageName, version, status: "validating" | ... }]; a rejected one can be staged again.
+        const staged = JSON.parse(capture('npm', ['stage', 'list', pkg.name, '--json'], { env }));
+        const waiting = staged.find((s) => s.version === pkg.version && !/reject/i.test(s.status ?? ''));
+        if (waiting) {
+          console.log(`  = ${spec} is already staged (${waiting.id}, ${waiting.status}), waiting for approval`);
           continue;
         }
       } catch {
