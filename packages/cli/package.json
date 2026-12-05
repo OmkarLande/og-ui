@@ -7,10 +7,16 @@
   "homepage": "https://ui.ogom.in",
   "type": "module",
   "bin": { "ogui": "./bin/ogui.js" },
-  "files": ["bin"],
+  "files": ["bin", "registry"],
   "publishConfig": { "access": "public" },
   "engines": { "node": ">=20" },
   "scripts": {
-    "build": "node --check bin/ogui.js"
+    "build": "node --check bin/ogui.js && node scripts/build-registry.mjs",
+    "test": "node --test test/"
+  },
+  "devDependencies": {
+    "@og-ui/core": "workspace:*",
+    "@og-ui/react": "workspace:*",
+    "@og-ui/tokens": "workspace:*"
   }
 }

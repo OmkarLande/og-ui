@@ -6,5 +6,6 @@ dist/
 .env*
 .npmrc
 .next/
+packages/cli/registry/
 test-results/
 playwright-report/

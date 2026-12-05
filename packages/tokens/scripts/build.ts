@@ -181,6 +181,11 @@ writeFileSync(join(dist, 'themes.css'), all);
 for (const t of themes) {
   const css = header(t.label) + themeCss(t, { isDefault: true, standalone: true }) + '\n' + derivedCss();
   writeFileSync(join(dist, 'themes', `${t.name}.css`), css);
+  // Extra theme next to a default one: only [data-og-theme="<name>"], never :root.
+  writeFileSync(
+    join(dist, 'themes', `${t.name}.scoped.css`),
+    header(`${t.label} (scoped)`) + themeCss(t, { isDefault: false, standalone: false }),
+  );
 }
 
 writeFileSync(

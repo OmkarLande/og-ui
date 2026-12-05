@@ -61,8 +61,10 @@ Every component's markup is documented at the top of its SCSS file in
 |---|---|
 | `@og-ui/tokens` | Theme contract + themes, compiled to CSS variables (`themes.css`, `themes/<name>.css`) and JSON |
 | `@og-ui/core` | Framework-free components in SCSS, compiled to `og-ui.css` and `components/<name>.css` |
-| `@og-ui/cli` | The `ogui` command: `ogui add button card`, `ogui theme glass` |
+| `@og-ui/react` | Thin typed React wrappers over the CSS classes, plus `ThemeProvider` and `useToast` |
+| `@og-ui/cli` | `npx @og-ui/cli init`, `ogui add button dialog [--react]`, `ogui theme glass`: copies files from a shadcn-compatible registry (`npx shadcn add https://ui.ogom.in/r/button.json` works too) |
 | `apps/playground` | Live theme switcher and a stress test with up to 3,000 components |
+| `apps/next-example` | Next.js app router using `@og-ui/react` |
 
 ## Develop
 

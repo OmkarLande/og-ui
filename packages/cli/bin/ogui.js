@@ -1,95 +1,172 @@
 #!/usr/bin/env node
-// ogui: copy OG UI components into a project, shadcn-style.
-// Early version: copies CSS from an installed @og-ui/core. A hosted registry
-// (ui.ogom.in/r/<name>.json) and the MCP server will read the same component list later.
-import { copyFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
-import { createRequire } from 'node:module';
+// ogui: copy OG UI themes and components into a project, shadcn-style.
+// Reads the registry bundled with this package (built from packages/core, tokens and react).
+// The same JSON hosted at https://ui.ogom.in/r/<name>.json also works with `npx shadcn add`.
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const [, , command, ...args] = process.argv;
-const require = createRequire(join(process.cwd(), 'package.json'));
+const registryDir = join(dirname(fileURLToPath(import.meta.url)), '..', 'registry');
+const [, , command, ...rest] = process.argv;
 
-function findPackageDist(pkg) {
-  try {
-    return join(dirname(require.resolve(`${pkg}/package.json`)), 'dist');
-  } catch {
-    return null;
-  }
-}
+const flags = new Set(rest.filter((a) => a.startsWith('--') && !['--dir', '--react-dir', '--theme'].includes(a)));
+const valueOf = (name, fallback) => {
+  const i = rest.indexOf(name);
+  return i >= 0 && rest[i + 1] ? rest[i + 1] : fallback;
+};
+const valueArgs = new Set(['--dir', '--react-dir', '--theme'].map((n) => valueOf(n)).filter(Boolean));
+const names = rest.filter((a) => !a.startsWith('--') && !valueArgs.has(a));
+
+const cssDir = valueOf('--dir', 'og-ui');
+const reactDir = valueOf('--react-dir', 'components/og');
 
 function help() {
   console.log(`ogui: OG UI command line (https://ui.ogom.in)
 
 Usage
-  ogui add <component...> [--dir <path>]   Copy component CSS into your project (default dir: og-ui)
-  ogui add --all                            Copy every component
-  ogui list                                 List available components
-  ogui theme <name> [--dir <path>]          Copy a single theme's CSS
+  ogui init [--theme <name>]          Write the default theme, base styles and og-ui/index.css
+  ogui add <component...> [--react]   Copy component CSS (and React source with --react)
+  ogui add --all [--react]            Copy every component
+  ogui theme <name>                   Add a theme; switch with data-og-theme="<name>" on <html>
+  ogui list                           List components and themes
 
-Needs @og-ui/core and @og-ui/tokens installed:
-  npm i @og-ui/core @og-ui/tokens`);
+Options
+  --dir <path>         Where CSS goes (default og-ui)
+  --react-dir <path>   Where React files go (default components/og)
+  --overwrite          Replace files you have changed
+
+Then import og-ui/index.css once in your app.`);
 }
 
-function option(name, fallback) {
-  const i = args.indexOf(name);
-  return i >= 0 && args[i + 1] ? args[i + 1] : fallback;
+const index = () => JSON.parse(readFileSync(join(registryDir, 'index.json'), 'utf8')).items;
+const load = (name) => {
+  const path = join(registryDir, `${name}.json`);
+  if (!existsSync(path)) return null;
+  return JSON.parse(readFileSync(path, 'utf8'));
+};
+// Registry dependencies are URLs (for shadcn); here they resolve to the bundled item.
+const nameOf = (dep) => dep.split('/').pop().replace(/\.json$/, '');
+
+/** Map a registry target onto the user's folders. */
+function targetPath(target) {
+  if (target.startsWith('og-ui/')) return join(cssDir, target.slice('og-ui/'.length));
+  if (target.startsWith('components/og/')) return join(reactDir, target.slice('components/og/'.length));
+  return target;
 }
 
-function requireDist(pkg) {
-  const dist = findPackageDist(pkg);
-  if (!dist || !existsSync(dist)) {
-    console.error(`Couldn't find ${pkg} in this project. Install it first: npm i ${pkg}`);
-    process.exit(1);
+const done = new Set();
+const npmDeps = new Set();
+
+function install(name) {
+  if (done.has(name)) return true;
+  const item = load(name);
+  if (!item) {
+    console.error(`  ✗ ${name}: not in the registry (run \`ogui list\`)`);
+    return false;
   }
-  return dist;
+  done.add(name);
+  for (const dep of item.registryDependencies ?? []) install(nameOf(dep));
+  for (const dep of item.dependencies ?? []) npmDeps.add(dep);
+  for (const f of item.files) {
+    const path = targetPath(f.target);
+    const shown = relative(process.cwd(), path) || path;
+    if (existsSync(path)) {
+      const same = readFileSync(path, 'utf8') === f.content;
+      if (same) continue;
+      if (!flags.has('--overwrite')) {
+        console.log(`  ! ${shown} exists and differs; kept yours (use --overwrite to replace)`);
+        continue;
+      }
+    }
+    mkdirSync(dirname(path), { recursive: true });
+    writeFileSync(path, f.content);
+    console.log(`  ✓ ${shown}`);
+  }
+  return true;
 }
 
-function list() {
-  const dist = requireDist('@og-ui/core');
-  return readdirSync(join(dist, 'components'))
-    .filter((f) => f.endsWith('.css'))
-    .map((f) => f.slice(0, -4));
+/** og-ui/index.css imports everything installed, in cascade order. */
+function writeIndex() {
+  if (!existsSync(cssDir)) return;
+  const list = (sub) =>
+    existsSync(join(cssDir, sub))
+      ? readdirSync(join(cssDir, sub))
+          .filter((f) => f.endsWith('.css'))
+          .sort()
+          .map((f) => `${sub}/${f}`)
+      : [];
+  const files = [
+    ...['theme.css'].filter((f) => existsSync(join(cssDir, f))),
+    ...list('themes'), // scoped themes after the default so data-og-theme wins
+    ...['base.css'].filter((f) => existsSync(join(cssDir, f))),
+    ...list('components'),
+  ];
+  const css = `/* Generated by ogui. Import this file once. */\n${files.map((f) => `@import './${f}';`).join('\n')}\n`;
+  writeFileSync(join(cssDir, 'index.css'), css);
+  console.log(`  ✓ ${join(cssDir, 'index.css')} (${files.length} imports)`);
+}
+
+function finish() {
+  writeIndex();
+  if (npmDeps.size) console.log(`\nThe React files need: npm i ${[...npmDeps].join(' ')}`);
 }
 
 switch (command) {
-  case 'list': {
-    console.log(list().join('\n'));
+  case 'init': {
+    install('og-ui');
+    const theme = valueOf('--theme');
+    if (theme && theme !== 'clean') {
+      if (!install(`theme-${theme}`)) process.exit(1);
+      console.log(`\nSet <html data-og-theme="${theme}"> to use it.`);
+    }
+    finish();
+    console.log('\nImport og-ui/index.css once, e.g. in your root layout or main.js.');
     break;
   }
   case 'add': {
-    const available = list();
-    const wanted = args.includes('--all') ? available : args.filter((a) => !a.startsWith('--') && a !== option('--dir'));
-    if (wanted.length === 0) {
-      console.error('Name at least one component, e.g. `ogui add button card`. Run `ogui list` to see them.');
+    const all = index();
+    const css = all.filter((i) => i.type === 'registry:component' && !i.name.endsWith('-react')).map((i) => i.name);
+    const wanted = flags.has('--all') ? css : names;
+    if (!wanted.length) {
+      console.error('Name at least one component, e.g. `ogui add button dialog`. Run `ogui list` to see them.');
       process.exit(1);
     }
-    const out = option('--dir', 'og-ui');
-    mkdirSync(out, { recursive: true });
-    const dist = requireDist('@og-ui/core');
+    let ok = true;
     for (const name of wanted) {
-      if (!available.includes(name)) {
-        console.error(`  ✗ ${name}: no such component`);
+      if (!flags.has('--react')) {
+        ok = install(name) && ok;
         continue;
       }
-      const target = join(out, `${name}.css`);
-      copyFileSync(join(dist, 'components', `${name}.css`), target);
-      console.log(`  ✓ ${name} → ${relative(process.cwd(), target)}`);
+      if (load(`${name}-react`)) ok = install(`${name}-react`) && ok;
+      else ok = install(name) && ok; // CSS-only components (surface) still install
     }
+    finish();
+    if (!ok) process.exit(1);
     break;
   }
   case 'theme': {
-    const name = args[0];
-    const dist = requireDist('@og-ui/tokens');
-    const file = join(dist, 'themes', `${name}.css`);
-    if (!name || !existsSync(file)) {
-      const names = readdirSync(join(dist, 'themes')).filter((f) => f.endsWith('.css')).map((f) => f.slice(0, -4));
-      console.error(`Pick a theme: ${names.join(', ')}`);
+    const name = names[0];
+    if (!name || !load(`theme-${name}`)) {
+      const themes = index().filter((i) => i.name.startsWith('theme-') && i.name !== 'theme-provider-react');
+      console.error(`Pick a theme: ${themes.map((i) => i.name.slice(6)).join(', ')}`);
       process.exit(1);
     }
-    const out = option('--dir', 'og-ui');
-    mkdirSync(out, { recursive: true });
-    copyFileSync(file, join(out, `theme-${name}.css`));
-    console.log(`  ✓ theme ${name} → ${join(out, `theme-${name}.css`)}`);
+    install(`theme-${name}`);
+    finish();
+    console.log(`\nSwitch to it with <html data-og-theme="${name}">.`);
+    break;
+  }
+  case 'list': {
+    const all = index();
+    const react = new Set(all.filter((i) => i.name.endsWith('-react')).map((i) => i.name.slice(0, -6)));
+    console.log('Components (* has a React version):');
+    for (const i of all.filter((i) => i.type === 'registry:component' && !i.name.endsWith('-react'))) {
+      console.log(`  ${i.name}${react.has(i.name) ? ' *' : ''}`);
+    }
+    console.log('Themes:');
+    for (const i of all.filter((i) => i.name.startsWith('theme-') && !i.name.endsWith('-react'))) {
+      console.log(`  ${i.name.slice(6)}`);
+    }
     break;
   }
   default:

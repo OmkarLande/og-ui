@@ -235,7 +235,17 @@ importers:
         specifier: ^6.0.0
         version: 6.4.6(@types/node@22.20.7)(sass@1.108.2)(tsx@4.23.15)
 
-  packages/cli: {}
+  packages/cli:
+    devDependencies:
+      '@og-ui/core':
+        specifier: workspace:*
+        version: link:../core
+      '@og-ui/react':
+        specifier: workspace:*
+        version: link:../react
+      '@og-ui/tokens':
+        specifier: workspace:*
+        version: link:../tokens
 
   packages/core:
     devDependencies:
