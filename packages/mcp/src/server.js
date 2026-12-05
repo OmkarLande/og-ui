@@ -1,5 +1,6 @@
 // OG UI MCP server: lets coding agents look up components and themes and add them to a project.
 // Reads the same registry as the `ogui` CLI (bundled in @og-ui/cli).
+import { createRequire } from 'node:module';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
 import { createInstaller, loadItem, readIndex } from '@og-ui/cli/lib/registry.js';
@@ -23,7 +24,8 @@ function resolveComponent(name) {
 }
 
 export function createServer() {
-  const server = new McpServer({ name: 'og-ui', version: '0.0.1' });
+  const { version } = createRequire(import.meta.url)('../package.json');
+  const server = new McpServer({ name: 'og-ui', version });
 
   server.registerTool(
     'list_components',

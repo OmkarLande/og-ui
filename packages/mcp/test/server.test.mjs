@@ -18,6 +18,11 @@ const call = async (name, args = {}) => {
   return { res, data: res.isError ? null : JSON.parse(res.content[0].text) };
 };
 
+test('reports the package version', () => {
+  const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+  assert.equal(client.getServerVersion().version, pkg.version);
+});
+
 test('lists the five tools', async () => {
   const { tools } = await client.listTools();
   assert.deepEqual(tools.map((t) => t.name).sort(), ['add_component', 'get_component', 'get_theme_tokens', 'list_components', 'list_themes']);
