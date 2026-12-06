@@ -1,0 +1,146 @@
+/* deal: hero collage · nav-split · close-word · footer-statement · rhythm surface-pairs · buttons arrow ·
+   mark stack · ground sand · palette forest-pale-lime · type instrument · radius sharp ·
+   effect grain-gradient (hero frame) · moment counter-rolls (#themes) */
+/* The palette (:root) is inline in layout.tsx, after the kit stylesheets, so it wins over system.css. */
+
+/* Live OG UI inside the page: each themed frame paints its own theme's ground. */
+.og-live {
+  background: var(--og-color-bg);
+  background-image: var(--og-color-bg-image);
+  background-size: var(--og-color-bg-size);
+  color: var(--og-color-text);
+  font-family: var(--og-font);
+}
+
+/* Hero window: an app window holding the live invoices screen. */
+.hw {
+  overflow: hidden;
+  border: 1px solid rgb(15 31 16 / 0.12);
+  border-radius: 12px;
+  box-shadow: 0 24px 48px -24px rgb(15 31 16 / 0.45);
+}
+.hw__bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--og-color-divider);
+  background: var(--og-surface-raised-fill);
+  font-size: 13px;
+  color: var(--og-color-text-muted);
+}
+.hw__dots { display: flex; gap: 6px; }
+.hw__dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--og-color-divider); }
+.hw__body { padding: 24px var(--ly-cut-room, 48px) 32px 24px; }
+.hw-screen { display: grid; gap: 16px; }
+.hw-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.hw-who { display: inline-flex; align-items: center; gap: 8px; }
+.hw-note {
+  left: 32px;
+  bottom: 32px;
+  width: 300px;
+  gap: 10px;
+  box-shadow: 0 16px 40px -16px rgb(15 31 16 / 0.5);
+}
+.hw-note__line { display: flex; gap: 8px; align-items: baseline; margin: 0; font-size: 14px; line-height: 1.4; }
+.hw-note__line i { font-style: normal; color: var(--og-color-success); }
+.hw-note__row { display: flex; justify-content: space-between; align-items: center; }
+
+/* App frame (sections-library.md, app-frame): the component list beside the open component. */
+.app { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--p-surface); border: 1px solid rgb(255 255 255 / 0.12); border-radius: var(--r-lg); overflow: hidden; }
+.app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.app > .app__pane + .app__pane { border-left: 1px solid rgb(255 255 255 / 0.12); }
+.app-list__head { display: flex; justify-content: space-between; align-items: center; height: 52px; padding: 0 20px; border-bottom: 1px solid rgb(255 255 255 / 0.12); font-size: 14px; color: var(--p-muted); }
+.app-list { margin: 0; padding: 8px; list-style: none; }
+.app-list a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 10px 12px; border-radius: 6px; }
+.app-list a:hover { background: rgb(255 255 255 / 0.06); }
+.app-list b { font-weight: 500; font-size: 15px; }
+.app-list small { grid-column: 1; font-size: 13px; color: var(--p-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.app-list .chip { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-size: 13px; color: var(--p-muted); }
+.app-list .chip--new { color: var(--p-accent); }
+.app__pane--open { display: flex; flex-direction: column; }
+.app-open__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 52px; padding: 8px 16px; border-bottom: 1px solid var(--og-color-divider); }
+.app-open__bar .og-button { height: 30px; }
+.app-open__stage { flex: 1; padding: 24px; }
+.app-open__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+.set-form, .set-side { display: grid; gap: 16px; align-content: start; }
+.set-usage { display: grid; gap: 8px; padding-top: 16px; border-top: 1px solid var(--og-color-divider); }
+@media (min-width: 1024px) and (max-width: 1279px) { .app { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+@media (max-width: 1023px) {
+  .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .app > .app__pane--list { max-height: 252px; }
+  .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid rgb(255 255 255 / 0.12); }
+  .app-open__grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 639px) {
+  .app { grid-template-rows: minmax(0, 1fr); }
+  .app > .app__pane--list { display: none; }
+  .app > .app__pane + .app__pane { border-top: 0; }
+}
+
+/* Seven themes: one tile per theme, the same markup in each. */
+.themes { margin-top: var(--s-7); }
+.theme-tile { display: grid; gap: var(--s-3); }
+.theme-tile__name { font-size: 14px; color: var(--muted); }
+.theme-tile__frame { display: grid; place-items: center; height: 120px; border-radius: var(--r-md); overflow: hidden; }
+.strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; align-items: center; padding: 16px; }
+.figures { margin-top: var(--s-7); }
+.figures .t-small { margin-top: var(--s-2); }
+
+/* Motion components: each panel is a themed frame holding the live component. */
+#motion .section-head--split { margin-bottom: var(--s-7); }
+#motion .panel { --p-h: 200px; }
+.mo-stage { display: grid; place-items: center; height: 100%; padding: 24px; }
+.mo-stage--stack { gap: 16px; }
+.mo-stage .og-card { width: 100%; max-width: 360px; }
+.mo-stage .og-marquee { width: 100%; }
+.mo-big { font-size: 36px; font-weight: 600; letter-spacing: -0.02em; }
+#motion[data-paused] .og-marquee__track { animation-play-state: paused; }
+#motion[data-paused] .og-beam::after { animation-play-state: paused; }
+.mo-pause { margin-top: var(--s-6); }
+
+/* Install steps: code in the panel. */
+#install .panel { --p-h: 200px; }
+.code-panel { height: 100%; padding: 24px; background: #efe9dc; font-family: var(--font-mono); font-size: 14px; line-height: 1.7; color: var(--p-inv-ink); white-space: pre; overflow: hidden; }
+.code-panel .c-mute { color: var(--p-inv-muted); }
+.frameworks { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4) var(--s-6); margin-top: var(--s-6); color: var(--muted); }
+.frameworks span { display: inline-flex; align-items: center; gap: var(--s-3); color: var(--ink); }
+.frameworks img { width: 24px; height: 24px; }
+
+/* Agents: the hub diagram in the split frame. */
+#agents .frame { aspect-ratio: 5 / 4; }
+.facts { display: grid; gap: var(--s-3); margin-top: var(--s-6); }
+.facts code { font-family: var(--font-mono); font-size: 15px; color: var(--accent); }
+
+/* Below the desktop some sections take two screens (layout-v4.md: the one page rule on a section). */
+@media (min-width: 1024px) and (max-width: 1279px) { #install, #faq { --h: 2; } }
+@media (min-width: 640px) and (max-width: 1023px) {
+  #install { --h: 2; }
+  .theme-tile__frame { height: 112px; }
+  .themes > .theme-tile, .figures > div { grid-column: span 3; }
+}
+@media (max-width: 639px) {
+  .themes > .theme-tile { grid-column: span 6; }
+  .figures > div { grid-column: span 6; }
+  .theme-tile__frame { height: 96px; }
+  .strip { gap: 6px; padding: 8px; }
+  #motion, #install { --hm: 2; }
+  #motion .panel { --p-h: 200px; }
+  #install .panel { --p-h: 312px; }
+}
+.mo-pair { width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; }
+
+.app { grid-template-rows: minmax(0, 1fr); }
+.app-open__bar [aria-pressed='true'] { background: color-mix(in oklab, var(--og-color-accent) 20%, transparent); color: var(--og-color-text); }
+.app-open__pick { display: none; }
+.mo-mini { width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 72px; }
+.close--word .close__word { line-height: 1.1; padding-top: 0.06em; }
+@media (max-width: 639px) {
+  .mo-big { font-size: 28px; }
+  .app-open__bar .og-button { display: none; }
+  .app-open__pick { display: flex; width: 100%; gap: 8px; align-items: center; }
+  .app-open__pick .og-select { flex: 1; }
+  .app-open__pick select, .app-open__pick .og-button { min-height: 44px; }
+  .app-open__pick .og-button { display: inline-flex; }
+}

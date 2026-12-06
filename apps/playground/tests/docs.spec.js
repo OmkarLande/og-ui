@@ -6,7 +6,7 @@ import { existsSync } from 'node:fs';
 import { extname, join } from 'node:path';
 
 const root = join(process.cwd(), '..', 'docs', 'out');
-const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.txt': 'text/plain', '.json': 'application/json', '.woff2': 'font/woff2' };
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.txt': 'text/plain', '.json': 'application/json', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
 let server;
 
 // Needs a built site: pnpm --filter @og-ui/docs build
@@ -32,10 +32,15 @@ test('docs: theme switch, dialog in a preview, toast, llms files, registry', asy
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
 
+  // Home: the app frame's theme picker re-themes its live pane.
   await page.goto('http://localhost:3200/');
-  await page.getByRole('button', { name: 'Neubrutalism' }).first().click();
-  await expect(page.locator('.d-preview--stage')).toHaveAttribute('data-og-theme', 'brutal');
+  await page.locator('#components').getByRole('button', { name: 'Neubrutalism' }).click();
+  await expect(page.locator('.app__pane--open')).toHaveAttribute('data-og-theme', 'brutal');
+  expect((await request.get('http://localhost:3200/favicon.svg')).ok()).toBe(true);
 
+  // Docs: the theme picked on one page is remembered on the next.
+  await page.goto('http://localhost:3200/docs/components/button/');
+  await page.getByRole('button', { name: 'Neubrutalism' }).first().click();
   await page.goto('http://localhost:3200/docs/components/dialog/');
   await expect(page.locator('.d-preview').first()).toHaveAttribute('data-og-theme', 'brutal'); // remembered
   const opener = page.locator('.d-example').first().getByRole('button', { name: 'Delete project' });
@@ -53,6 +58,7 @@ test('docs: theme switch, dialog in a preview, toast, llms files, registry', asy
 
   // Ctrl+K search: open, filter, arrow, Enter navigates; "/" opens it too.
   await page.goto('http://localhost:3200/docs/installation/');
+  await page.waitForLoadState('networkidle'); // the shortcut is wired on hydration
   await page.keyboard.press('Control+k');
   await expect(page.locator('.d-search__input')).toBeFocused();
   await page.keyboard.type('tab');
