@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { AllThemes } from '../../../../../components/all-themes';
 import { CodeBlock } from '../../../../../components/code-block';
-import { Preview } from '../../../../../components/preview';
+import { ExampleCard } from '../../../../../components/example-card';
 import { ThemeBar } from '../../../../../components/theme-bar';
 import { bySlug, components, withIds } from '../../../../../lib/components';
 import { slugify } from '../../../../../lib/markdown';
@@ -32,8 +32,11 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
       {doc.variants.map((v) => (
         <section key={v.label} className="d-example">
           <h2 id={slugify(v.label)}>{v.label}</h2>
-          <Preview html={v.html} />
-          <CodeBlock code={withIds(v.html, doc.slug)} lang="html" />
+          <ExampleCard
+            html={v.html}
+            code={withIds(v.html, doc.slug)}
+            previewClassName={doc.slug === 'tooltip' ? 'd-preview--tooltip' : undefined}
+          />
         </section>
       ))}
 
@@ -44,7 +47,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
 
       <section className="d-example">
         <h2 id="every-theme">In every theme</h2>
-        <AllThemes html={doc.variants[0]!.html} />
+        <AllThemes html={doc.variants[0]!.html} tileHtml={doc.tileHtml} layout={doc.tileLayout} />
       </section>
 
       <section className="d-example">

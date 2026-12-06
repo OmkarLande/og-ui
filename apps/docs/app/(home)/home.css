@@ -3,6 +3,17 @@
    effect grain-gradient (hero frame) · moment counter-rolls (#themes) */
 /* The palette (:root) is inline in layout.tsx, after the kit stylesheets, so it wins over system.css. */
 
+/* Theme fonts loaded via next/font/google */
+[data-og-theme='clay'] {
+  --og-font: var(--d-font-nunito), Nunito, ui-rounded, ui-sans-serif, system-ui, sans-serif;
+  --og-font-display: var(--d-font-nunito), Nunito, ui-rounded, ui-sans-serif, system-ui, sans-serif;
+}
+
+[data-og-theme='brutal'] {
+  --og-font: var(--d-font-grotesk), "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --og-font-display: var(--d-font-grotesk), "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+}
+
 /* Live OG UI inside the page: each themed frame paints its own theme's ground. */
 .og-live {
   background: var(--og-color-bg);
@@ -129,12 +140,12 @@
   #motion .panel { --p-h: 200px; }
   #install .panel { --p-h: 312px; }
 }
-.mo-pair { width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; }
+.og-bento.mo-pair { width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; }
 
 .app { grid-template-rows: minmax(0, 1fr); }
 .app-open__bar [aria-pressed='true'] { background: color-mix(in oklab, var(--og-color-accent) 20%, transparent); color: var(--og-color-text); }
 .app-open__pick { display: none; }
-.mo-mini { width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 72px; }
+.og-bento.mo-mini { width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 72px; }
 .close--word .close__word { line-height: 1.1; padding-top: 0.06em; }
 @media (max-width: 639px) {
   .mo-big { font-size: 28px; }

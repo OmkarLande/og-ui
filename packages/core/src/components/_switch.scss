@@ -14,6 +14,9 @@
   height: var(--_h);
   margin: 0;
   border-radius: var(--og-radius-full);
+  // Off track: tint the inset fill toward muted text so the thumb (raised solid) stands out
+  // in light and dark; the plain inset fill matches the thumb in clean, glass and dark modes.
+  background: color-mix(in oklab, var(--og-color-text-muted) 38%, var(--og-surface-inset-fill));
   appearance: none;
   cursor: inherit;
   transition: background-color var(--og-motion-duration) var(--og-easing);

@@ -11,6 +11,7 @@
   border-bottom-width: calc(var(--og-border-width) + 1px);
   border-radius: var(--og-radius-sm);
   background: var(--og-surface-inset-fill);
+  box-shadow: var(--og-surface-raised-shadow);
   color: var(--og-color-text);
   font-family: var(--og-font-mono);
   font-size: 0.75em;

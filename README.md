@@ -9,7 +9,7 @@ Neumorphism, Claymorphism, Neubrutalism and Aurora by changing one attribute: no
 </html>
 ```
 
-Docs (soon): https://ui.ogom.in
+Docs: https://ui.ogom.in
 
 ## How it works
 
@@ -96,4 +96,4 @@ Veronica builds and runs `npm stage publish`; a maintainer approves each release
 
 ## License
 
-MIT © Omkar
+MIT © OmkarLande

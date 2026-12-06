@@ -9,6 +9,7 @@
 
   position: fixed;
   inset: auto;
+  isolation: isolate;
   min-width: 12rem;
   max-width: min(22rem, calc(100vw - 1rem));
   margin: 0;
@@ -19,6 +20,16 @@
   font-size: 0.875rem;
 
   @include enter;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--og-surface-overlay-highlight);
+    pointer-events: none;
+    z-index: -1;
+  }
 }
 
 // Dropdown menu: a popover with role="menu".

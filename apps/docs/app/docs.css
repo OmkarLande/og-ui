@@ -50,9 +50,20 @@ html:root {
   font-size: 0.875em;
 }
 
+/* Theme fonts loaded via next/font/google */
+[data-og-theme='clay'] {
+  --og-font: var(--d-font-nunito), Nunito, ui-rounded, ui-sans-serif, system-ui, sans-serif;
+  --og-font-display: var(--d-font-nunito), Nunito, ui-rounded, ui-sans-serif, system-ui, sans-serif;
+}
+
+[data-og-theme='brutal'] {
+  --og-font: var(--d-font-grotesk), "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --og-font-display: var(--d-font-grotesk), "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+}
+
 .d-wrap {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1320px;
   margin-inline: auto;
   padding-inline: 24px;
 }
@@ -366,10 +377,64 @@ html:root {
 
 .d-themebar {
   display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  margin-bottom: 0.875rem;
+}
+
+.d-themebar__row {
+  display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.5rem;
-  margin-bottom: 0.875rem;
+}
+
+.d-themebar__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid color-mix(in oklab, var(--d-border) 60%, transparent);
+}
+
+.d-themebar__group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.d-themebar__label {
+  color: var(--d-muted);
+  font: 500 0.75rem/1 var(--d-font-mono), monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.d-swatches {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.d-accent-dot {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 150ms var(--d-ease), box-shadow 150ms;
+}
+
+.d-accent-dot:hover {
+  transform: scale(1.1);
+}
+
+.d-accent-dot[aria-pressed='true'] {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 2px var(--d-bg), 0 0 0 4px var(--d-amber);
 }
 
 .d-pills {
@@ -390,6 +455,12 @@ html:root {
   transition: transform 150ms var(--d-ease), background-color 150ms, color 150ms, border-color 150ms;
 }
 
+.d-pill--xs {
+  min-height: 28px;
+  padding: 0 0.625rem;
+  font-size: 0.75rem;
+}
+
 .d-pill:hover {
   transform: translateY(-1px);
   color: var(--d-text);
@@ -405,45 +476,161 @@ html:root {
   color: var(--d-amber-ink);
 }
 
-/* Previews ------------------------------------------------------------------ */
+/* Previews & Example Card --------------------------------------------------- */
+
+.d-example-card {
+  margin: 0 0 1.5rem;
+  border: 1px solid var(--d-border);
+  border-radius: 16px;
+  background: var(--d-code);
+  overflow: hidden;
+}
+
+.d-example-card__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.45rem 0.625rem 0.45rem 0.875rem;
+  border-bottom: 1px solid var(--d-border);
+  background: var(--d-raised);
+}
+
+.d-example-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.d-example-card__theme {
+  color: var(--d-muted);
+  font: 500 0.75rem/1 var(--d-font-mono), monospace;
+}
+
+.d-example-card__code pre {
+  margin: 0;
+  padding: 1.125rem 1.25rem;
+  overflow-x: auto;
+  color: #e9e1d2;
+  font-size: 0.8125rem;
+  line-height: 1.7;
+}
 
 .d-preview {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
-  min-height: 180px;
-  padding: 2rem;
-  border: 1px solid var(--d-border);
-  border-radius: 16px 16px 0 0;
+  gap: 0.875rem;
+  min-height: 200px;
+  padding: 2.25rem;
+  border: 0;
+  border-radius: 0;
   overflow: hidden;
 }
 
+.d-preview--tooltip {
+  min-height: 220px;
+  overflow: visible;
+}
+
 .d-preview--tile {
-  min-height: 112px;
-  padding: 1.25rem;
-  border-radius: 12px;
+  min-height: 132px;
+  padding: 1.5rem;
+  border: 1px solid var(--d-border);
+  border-radius: 14px;
 }
 
 .d-preview--stage {
   display: block;
   min-height: 0;
   padding: clamp(0.75rem, 2vw, 1.5rem);
+  border: 1px solid var(--d-border);
   border-radius: 20px;
   box-shadow: 0 40px 120px -40px color-mix(in oklab, var(--d-amber) 35%, transparent);
 }
 
 .d-grid-themes {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 1rem;
+  gap: 1.25rem;
+}
+
+.d-grid-themes--grid {
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+
+.d-grid-themes--wide {
+  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+}
+
+.d-grid-themes--full {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.d-theme-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.d-theme-tile__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.d-theme-tile__btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.125rem;
+  padding: 0.25rem 0.375rem;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 150ms;
+}
+
+.d-theme-tile__btn:hover {
+  background: color-mix(in oklab, var(--d-raised) 80%, transparent);
 }
 
 .d-theme-tile__name {
-  margin: 0 0 0.5rem;
+  margin: 0;
+  color: var(--d-text);
+  font: 600 0.875rem/1.3 var(--d-font-sans), sans-serif;
+}
+
+.d-theme-tile__btn[aria-pressed='true'] .d-theme-tile__name {
+  color: var(--d-amber);
+}
+
+.d-theme-tile__desc {
   color: var(--d-muted);
-  font: 500 0.8125rem/1.4 var(--d-font-mono), monospace;
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
+/* Static inline toast list inside documentation previews and theme tiles */
+.d-toast-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 24rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.d-toast-preview .og-toast {
+  width: 100%;
+  animation: none;
 }
 
 /* The hero's live app */
@@ -670,7 +857,7 @@ html:root {
 }
 
 .d-article {
-  max-width: 860px;
+  max-width: 1000px;
 }
 
 .d-article > p,
@@ -826,6 +1013,11 @@ html:root {
 
   .d-preview {
     padding: 1.25rem;
+  }
+
+  .d-grid-themes--grid,
+  .d-grid-themes--wide {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .d-btn {

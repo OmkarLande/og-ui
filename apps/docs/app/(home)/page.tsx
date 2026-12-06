@@ -30,10 +30,10 @@ const invoices = `
   <div class="og-table-wrap"><table class="og-table">
     <thead><tr><th>Client</th><th>Status</th><th class="og-table__num">Amount</th></tr></thead>
     <tbody>
-      <tr><td><span class="hw-who"><span class="og-avatar og-avatar--sm og-avatar--1">PS</span>Pellwick Studio</span></td><td><span class="og-badge og-badge--warning">Pending</span></td><td class="og-table__num">₹4,200</td></tr>
-      <tr><td><span class="hw-who"><span class="og-avatar og-avatar--sm og-avatar--3">TC</span>Tarrow & Co</span></td><td><span class="og-badge og-badge--success">Paid</span></td><td class="og-table__num">₹12,800</td></tr>
-      <tr><td><span class="hw-who"><span class="og-avatar og-avatar--sm og-avatar--2">BL</span>Brindle Labs</span></td><td><span class="og-badge og-badge--danger">Overdue</span></td><td class="og-table__num">₹2,150</td></tr>
-      <tr><td><span class="hw-who"><span class="og-avatar og-avatar--sm og-avatar--4">QU</span>Quillon</span></td><td><span class="og-badge og-badge--accent">Draft</span></td><td class="og-table__num">₹62,000</td></tr>
+      <tr><td><span class="hw-who"><span class="og-avatar og-avatar--sm"><img src="/images/avatar-1.jpg" alt="Pellwick Studio" /></span>Pellwick Studio</span></td><td><span class="og-badge og-badge--warning">Pending</span></td><td class="og-table__num">₹4,200</td></tr>
+      <tr><td><span class="hw-who"><span class="og-avatar og-avatar--sm"><img src="/images/avatar-2.jpg" alt="Tarrow & Co" /></span>Tarrow & Co</span></td><td><span class="og-badge og-badge--success">Paid</span></td><td class="og-table__num">₹12,800</td></tr>
+      <tr><td><span class="hw-who"><span class="og-avatar og-avatar--sm"><img src="/images/avatar-3.jpg" alt="Brindle Labs" /></span>Brindle Labs</span></td><td><span class="og-badge og-badge--danger">Overdue</span></td><td class="og-table__num">₹2,150</td></tr>
+      <tr><td><span class="hw-who"><span class="og-avatar og-avatar--sm"><img src="/images/avatar-4.jpg" alt="Quillon" /></span>Quillon</span></td><td><span class="og-badge og-badge--accent">Draft</span></td><td class="og-table__num">₹62,000</td></tr>
       <tr><td><span class="hw-who"><span class="og-avatar og-avatar--sm og-avatar--5">MA</span>Marsdon</span></td><td><span class="og-badge og-badge--success">Paid</span></td><td class="og-table__num">₹8,450</td></tr>
     </tbody>
   </table></div>

@@ -46,6 +46,14 @@
     line-height: 1.6;
   }
 
+  &__media {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: max(var(--og-radius-sm), calc(var(--og-radius-lg) - 6px));
+  }
+
   &__footer {
     display: flex;
     flex-wrap: wrap;

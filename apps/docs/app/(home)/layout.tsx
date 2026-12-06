@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import Script from 'next/script';
-import { DM_Mono, Instrument_Sans } from 'next/font/google';
+import { DM_Mono, Instrument_Sans, Nunito, Space_Grotesk } from 'next/font/google';
 import '@og-ui/tokens/themes.css';
 import '@og-ui/core/og-ui.css';
 import './home.css';
@@ -11,6 +11,8 @@ import './home.css';
 // are full page loads, so neither side's styles leak into the other.
 const sans = Instrument_Sans({ subsets: ['latin'], axes: ['wdth'], variable: '--font-instrument', display: 'swap', adjustFontFallback: false });
 const mono = DM_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-dm-mono', display: 'swap', adjustFontFallback: false });
+const nunito = Nunito({ subsets: ['latin'], weight: ['500', '600', '700'], variable: '--d-font-nunito', display: 'swap' });
+const grotesk = Space_Grotesk({ subsets: ['latin'], weight: ['500', '700'], variable: '--d-font-grotesk', display: 'swap' });
 
 const title = 'OG UI: UI components for web apps, in seven design themes';
 const description =
@@ -63,7 +65,7 @@ export default function HomeLayout({ children }: { children: ReactNode }) {
       data-radius="sharp"
       data-buttons="arrow"
       data-ground="sand"
-      className={`${sans.variable} ${mono.variable}`}
+      className={`${sans.variable} ${mono.variable} ${nunito.variable} ${grotesk.variable}`}
       suppressHydrationWarning
     >
       <head>

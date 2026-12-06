@@ -35,6 +35,7 @@
 
   &[aria-invalid='true'] {
     border-color: var(--og-color-danger);
+    box-shadow: var(--og-surface-inset-shadow), 0 0 0 2px var(--og-color-danger);
     outline-color: var(--og-color-danger);
   }
 

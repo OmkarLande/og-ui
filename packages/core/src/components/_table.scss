@@ -13,6 +13,8 @@
   width: 100%;
   overflow-x: auto;
   border-radius: var(--og-radius-lg);
+
+  @include effect-slot(raised);
 }
 
 .og-table {

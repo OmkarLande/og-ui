@@ -6,7 +6,7 @@ import { existsSync } from 'node:fs';
 import { extname, join } from 'node:path';
 
 const root = join(process.cwd(), '..', 'docs', 'out');
-const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.txt': 'text/plain', '.json': 'application/json', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.txt': 'text/plain', '.json': 'application/json', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp' };
 let server;
 
 // Needs a built site: pnpm --filter @og-ui/docs build
@@ -54,7 +54,28 @@ test('docs: theme switch, dialog in a preview, toast, llms files, registry', asy
 
   await page.goto('http://localhost:3200/docs/components/toast/');
   await page.locator('.d-example').first().getByRole('button', { name: 'Success toast' }).click();
-  await expect(page.locator('.og-toast')).toContainText('Invoice sent');
+  await expect(page.locator('.og-toast-region .og-toast').last()).toContainText('Invoice sent');
+
+  // Theme & mode propagate to popped toasts when triggered from a themed preview.
+  await page.getByRole('button', { name: 'Claymorphism' }).first().click();
+  await page.getByRole('button', { name: 'Dark', exact: true }).first().click();
+  await page.locator('.d-example').first().getByRole('button', { name: 'Success toast' }).click();
+  const clayToast = page.locator('.og-toast-region .og-toast').last();
+  await expect(clayToast).toHaveAttribute('data-og-theme', 'clay');
+  await expect(clayToast).toHaveAttribute('data-og-mode', 'dark');
+
+  // Bento & Table at desktop width: every image loads and tiles do not horizontally clip.
+  await page.setViewportSize({ width: 1440, height: 900 });
+  for (const slug of ['bento', 'table']) {
+    await page.goto(`http://localhost:3200/docs/components/${slug}/`);
+    await page.waitForLoadState('networkidle');
+    const brokenImgs = await page.locator('img').evaluateAll((imgs) =>
+      imgs.filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.getAttribute('src')),
+    );
+    expect(brokenImgs, `${slug} broken images`).toEqual([]);
+    const hasHorizontalOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+    expect(hasHorizontalOverflow, `${slug} page horizontal overflow`).toBe(false);
+  }
 
   // Ctrl+K search: open, filter, arrow, Enter navigates; "/" opens it too.
   await page.goto('http://localhost:3200/docs/installation/');

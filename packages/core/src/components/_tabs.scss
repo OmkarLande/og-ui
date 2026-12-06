@@ -52,6 +52,8 @@
     &[aria-selected='true'] {
       @include surface(raised);
       color: var(--og-color-text);
+
+      @include effect-slot(raised);
     }
   }
 

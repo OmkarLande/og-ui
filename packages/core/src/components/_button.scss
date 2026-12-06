@@ -52,6 +52,10 @@
     box-shadow: var(--og-effect-glow), var(--og-surface-raised-shadow);
     color: var(--og-color-accent-contrast);
 
+    &::before {
+      opacity: 0.36;
+    }
+
     &:hover {
       background: color-mix(in oklab, var(--og-color-accent), var(--og-color-text) 12%);
     }
@@ -62,6 +66,10 @@
     border-color: var(--og-color-accent-border);
     // Page colour on danger reads well in both modes (dark ink on light red, white on deep red).
     color: var(--og-color-bg);
+
+    &::before {
+      opacity: 0.36;
+    }
 
     &:hover {
       background: color-mix(in oklab, var(--og-color-danger), #000 12%);

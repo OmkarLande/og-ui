@@ -9,6 +9,12 @@ export function ogToast(
     variant?: 'success' | 'warning' | 'danger' | 'accent';
     /** Milliseconds; 0 keeps it until closed. Default 4000. */
     duration?: number;
+    /** Optional theme override for the toast element (inherits scoped [data-og-theme] automatically). */
+    theme?: string;
+    /** Optional mode override for the toast element (inherits scoped [data-og-mode] automatically). */
+    mode?: 'light' | 'dark' | 'auto';
+    /** Optional triggering element used to resolve scoped theme/mode/density. */
+    source?: Element | null;
   },
 ): () => void;
 

@@ -1,17 +1,17 @@
 import { defineTheme } from '../contract.js';
-import { accent, accentContrast, accentGlow, fonts, noGlow, palettes, status, divider, scrim } from '../shared.js';
+import { accent, accentContrast, fonts, noGlow, palettes, status, divider, scrim } from '../shared.js';
 
 /**
- * Glassmorphism 2.0. Performance rule: only overlays blur. Raised and inset surfaces
- * fake frosted glass with translucency plus a highlight, so a page with hundreds of
- * cards and buttons stays smooth.
+ * Glassmorphism 2.0: warm sunset frosted satin acrylic.
+ * Performance rule: only overlays blur. Raised and inset surfaces fake frosted acrylic
+ * with milky translucency, hairline inner edge, and an even top frost gradient.
  */
 export default defineTheme({
   name: 'glass',
   label: 'Glassmorphism 2.0',
-  description: 'Frosted translucent panels over colour, with light edges and layered depth.',
+  description: 'Warm frosted satin acrylic panels over sunset hues with architectural crisp edges.',
   feel: {
-    radius: { sm: '10px', md: '14px', lg: '24px', full: '9999px', control: '14px' },
+    radius: { sm: '8px', md: '12px', lg: '18px', full: '9999px', control: '10px' },
     borderWidth: '1px',
     fontFamily: fonts.sans,
     fontFamilyDisplay: fonts.sans,
@@ -26,9 +26,9 @@ export default defineTheme({
   modes: {
     light: {
       color: {
-        bg: '#f3eee9',
+        bg: '#f5ebe4',
         bgImage:
-          'radial-gradient(at 15% 10%, #fdba74 0, transparent 45%), radial-gradient(at 85% 12%, #f9a8d4 0, transparent 40%), radial-gradient(at 65% 92%, #6ee7b7 0, transparent 45%), radial-gradient(at 8% 88%, #a5b4fc 0, transparent 40%)',
+          'radial-gradient(58% 52% at 14% 14%, #fdba74 0, transparent 52%), radial-gradient(55% 48% at 86% 18%, #f9a8d4 0, transparent 48%), radial-gradient(60% 52% at 50% 94%, #fcd34d 0, transparent 52%), linear-gradient(160deg, #fff1e6 0%, #f5e6e8 100%)',
         bgSize: 'auto',
         text: '#0f172a',
         onTint: '#0f172a',
@@ -45,28 +45,29 @@ export default defineTheme({
       effect: { glow: noGlow },
       surface: {
         raised: {
-          bg: 'rgba(255, 255, 255, 0.45)',
-          bgSolid: '#f8fafc',
-          border: 'rgba(255, 255, 255, 0.75)',
-          shadow: '0 8px 24px -8px rgba(15, 23, 42, 0.18)',
+          bg: 'rgba(255, 252, 250, 0.62)',
+          bgSolid: '#fbf7f4',
+          border: 'rgba(255, 255, 255, 0.86)',
+          shadow: '0 10px 28px -10px rgba(68, 36, 24, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9)',
           backdrop: 'none',
-          highlight: 'linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 55%)',
+          highlight:
+            'linear-gradient(180deg, rgba(255, 255, 255, 0.58) 0%, rgba(255, 255, 255, 0.08) 50%, rgba(255, 237, 213, 0.08) 100%)',
         },
         inset: {
-          bg: 'rgba(255, 255, 255, 0.35)',
-          bgSolid: '#f1f5f9',
-          border: 'rgba(255, 255, 255, 0.6)',
-          shadow: 'inset 0 1px 2px rgba(15, 23, 42, 0.1)',
+          bg: 'rgba(255, 250, 245, 0.48)',
+          bgSolid: '#f4ece6',
+          border: 'rgba(255, 255, 255, 0.7)',
+          shadow: 'inset 0 1px 3px rgba(68, 36, 24, 0.12)',
           backdrop: 'none',
           highlight: 'none',
         },
         overlay: {
-          bg: 'rgba(255, 255, 255, 0.55)',
+          bg: 'rgba(255, 252, 250, 0.76)',
           bgSolid: '#ffffff',
-          border: 'rgba(255, 255, 255, 0.85)',
-          shadow: '0 24px 48px -16px rgba(15, 23, 42, 0.3)',
-          backdrop: 'blur(20px) saturate(160%)',
-          highlight: 'linear-gradient(180deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0) 40%)',
+          border: 'rgba(255, 255, 255, 0.92)',
+          shadow: '0 24px 48px -16px rgba(68, 36, 24, 0.28)',
+          backdrop: 'blur(20px) saturate(150%)',
+          highlight: 'linear-gradient(180deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0) 42%)',
         },
       },
     },
@@ -74,7 +75,7 @@ export default defineTheme({
       color: {
         bg: '#0b1020',
         bgImage:
-          'radial-gradient(at 18% 12%, #4338ca 0, transparent 45%), radial-gradient(at 85% 8%, #be185d 0, transparent 40%), radial-gradient(at 70% 92%, #0e7490 0, transparent 45%)',
+          'radial-gradient(55% 48% at 18% 12%, rgba(217, 70, 239, 0.30) 0, transparent 52%), radial-gradient(52% 46% at 86% 18%, rgba(249, 115, 22, 0.24) 0, transparent 48%), radial-gradient(58% 50% at 55% 95%, rgba(99, 102, 241, 0.32) 0, transparent 52%)',
         bgSize: 'auto',
         text: '#e2e8f0',
         onTint: '#e2e8f0',
@@ -91,12 +92,12 @@ export default defineTheme({
       effect: { glow: noGlow },
       surface: {
         raised: {
-          bg: 'rgba(255, 255, 255, 0.08)',
-          bgSolid: '#1e2538',
-          border: 'rgba(255, 255, 255, 0.16)',
-          shadow: '0 8px 24px -8px rgba(0, 0, 0, 0.5)',
+          bg: 'rgba(255, 248, 255, 0.10)',
+          bgSolid: '#1d2236',
+          border: 'rgba(255, 245, 250, 0.20)',
+          shadow: '0 10px 28px -10px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.16)',
           backdrop: 'none',
-          highlight: 'linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0) 55%)',
+          highlight: 'linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.02) 48%, transparent 100%)',
         },
         inset: {
           bg: 'rgba(0, 0, 0, 0.22)',
@@ -107,9 +108,9 @@ export default defineTheme({
           highlight: 'none',
         },
         overlay: {
-          bg: 'rgba(20, 26, 45, 0.55)',
-          bgSolid: '#1a2136',
-          border: 'rgba(255, 255, 255, 0.18)',
+          bg: 'rgba(24, 28, 48, 0.72)',
+          bgSolid: '#1a2036',
+          border: 'rgba(255, 245, 250, 0.22)',
           shadow: '0 24px 48px -16px rgba(0, 0, 0, 0.6)',
           backdrop: 'blur(20px) saturate(160%)',
           highlight: 'linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0) 40%)',

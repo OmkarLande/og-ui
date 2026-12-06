@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "Thin, typed React components over the OG UI CSS classes. No styling of their own.",
   "license": "MIT",
-  "author": "Omkar",
+  "author": "OmkarLande",
   "homepage": "https://ui.ogom.in",
   "type": "module",
   "sideEffects": false,

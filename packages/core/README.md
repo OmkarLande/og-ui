@@ -1,0 +1,79 @@
+# @og-ui/core
+
+Framework-free UI components in SCSS/CSS plus a ~3 KB behaviour script for [OG UI](https://ui.ogom.in). Every component reads `--og-*` variables from `@og-ui/tokens`, so one markup works across all seven themes.
+
+## Install
+
+```bash
+npm install @og-ui/core @og-ui/tokens
+```
+
+## Quick start
+
+```js
+import '@og-ui/tokens/themes.css';
+import '@og-ui/core/og-ui.css';
+import { initOgUI, ogToast } from '@og-ui/core/og-ui.js';
+
+initOgUI();
+ogToast('Invoice sent', { variant: 'success', description: 'Acme Ltd will get it in a minute.' });
+```
+
+Or in plain HTML via CDN:
+
+```html
+<!doctype html>
+<html lang="en" data-og-theme="glass">
+  <head>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@og-ui/tokens/dist/themes.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@og-ui/core/dist/og-ui.css" />
+  </head>
+  <body>
+    <button class="og-button og-button--primary">Save changes</button>
+    <script type="module">
+      import { initOgUI } from 'https://cdn.jsdelivr.net/npm/@og-ui/core/dist/og-ui.js';
+      initOgUI();
+    </script>
+  </body>
+</html>
+```
+
+Works seamlessly with **HTML, React, Vue, Angular, Svelte, and Astro**.
+
+## Exports
+
+| Export | Description |
+|---|---|
+| `@og-ui/core/og-ui.css` | Base styles + all component styles (expanded) |
+| `@og-ui/core/og-ui.min.css` | Minified stylesheet |
+| `@og-ui/core/base.css` | Page background, backdrop (`grid`, `dots`, `grain`, `photo`), box-sizing |
+| `@og-ui/core/components/<name>.css` | Individual component stylesheet |
+| `@og-ui/core/scss/*` | Raw SCSS source files |
+| `@og-ui/core/og-ui.js` | Behaviour script (`initOgUI`, `ogToast`, `parseTicker`) + TypeScript declarations |
+
+## Components (27)
+
+- **Actions & display:** `button`, `badge`, `avatar`, `card`, `surface`, `kbd`
+- **Forms:** `input`, `select`, `checkbox` (includes radio), `switch`, `slider`
+- **Overlays:** `dialog` (includes drawer), `popover` (includes dropdown menu), `tooltip`
+- **Feedback:** `toast`, `alert`, `progress`, `skeleton`
+- **Navigation & data:** `tabs`, `accordion`, `table`, `pagination`
+- **Motion & layout:** `marquee`, `ticker`, `spotlight`, `beam`, `bento`
+
+## Behaviours (`og-ui.js`)
+
+- `initOgUI(root?)`: Wires `data-og-open` / `data-og-close` dialogs & drawers, popover placement, WAI-ARIA menu & tab keyboard navigation, range slider track fill, spotlight pointer tracking, intersection-observed tickers, and pause toggles (`data-og-pause`).
+- `ogToast(title, { description?, variant?, duration?, theme?, mode?, source? })`: Shows an accessible notification in a polite `aria-live` region (or `role="alert"` for `danger`) and returns a dismiss function.
+
+## Documentation
+
+- [Component Docs](https://ui.ogom.in/docs/components/button/)
+- [Installation Guide](https://ui.ogom.in/docs/installation/)
+
+## Author
+
+OmkarLande
+
+## License
+
+MIT © OmkarLande

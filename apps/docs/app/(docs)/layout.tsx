@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import Link from 'next/link';
-import { DM_Mono, Instrument_Sans } from 'next/font/google';
+import { DM_Mono, Instrument_Sans, Nunito, Space_Grotesk } from 'next/font/google';
 import '@og-ui/tokens/themes.css';
 import '@og-ui/core/og-ui.css';
 import '../docs.css';
@@ -11,6 +11,8 @@ import { Search } from '../../components/search';
 
 const sans = Instrument_Sans({ subsets: ['latin'], variable: '--d-font-sans', display: 'swap' });
 const mono = DM_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--d-font-mono', display: 'swap' });
+const nunito = Nunito({ subsets: ['latin'], weight: ['500', '600', '700'], variable: '--d-font-nunito', display: 'swap' });
+const grotesk = Space_Grotesk({ subsets: ['latin'], weight: ['500', '700'], variable: '--d-font-grotesk', display: 'swap' });
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://ui.ogom.in'),
@@ -27,12 +29,14 @@ export const viewport: Viewport = { themeColor: '#0f1f10' };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
-      <body className="d-body">
+    <html lang="en" className={`${sans.variable} ${mono.variable} ${nunito.variable} ${grotesk.variable}`} suppressHydrationWarning>
+      {/* Browser extensions add attributes to <html>/<body> before React hydrates. */}
+      <body className="d-body" suppressHydrationWarning>
         <a className="d-skip" href="#main">
           Skip to content
         </a>
         <PreviewThemeProvider>
+          <OgInit />
           <header className="d-header">
             <div className="d-wrap d-header__row">
               <a href="/" className="d-logo">
@@ -61,7 +65,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             </div>
           </footer>
         </PreviewThemeProvider>
-        <OgInit />
       </body>
     </html>
   );

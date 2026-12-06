@@ -1,20 +1,20 @@
 import { defineTheme } from '../contract.js';
-import { accent, accentContrast, accentGlow, fonts, noGlow, palettes, status, divider, scrim } from '../shared.js';
+import { accent, accentContrast, fonts, noGlow, palettes, status, divider, scrim } from '../shared.js';
 
-/** Claymorphism: puffy, rounded, toy-like shapes with an inner sheen and a soft drop shadow. */
+/** Claymorphism: puffy, rounded, toy-like polymer clay shapes with an inner bevel, soft outer lift, and glossy sheen. */
 export default defineTheme({
   name: 'clay',
   label: 'Claymorphism',
   description: 'Puffy, rounded, toy-like shapes with a soft inner sheen and playful bounce.',
   feel: {
-    radius: { sm: '14px', md: '22px', lg: '32px', full: '9999px', control: '22px' },
+    radius: { sm: '12px', md: '18px', lg: '26px', full: '9999px', control: '18px' },
     borderWidth: '0px',
     fontFamily: fonts.rounded,
     fontFamilyDisplay: fonts.rounded,
     fontFamilyMono: fonts.mono,
-    tintStrength: '30%',
+    tintStrength: '28%',
     fontWeightStrong: '700',
-    pressTransform: 'scale(0.96)',
+    pressTransform: 'scale(0.95)',
     hoverTransform: 'translateY(-2px)',
     duration: '220ms',
     easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)',
@@ -22,12 +22,13 @@ export default defineTheme({
   modes: {
     light: {
       color: {
-        bg: '#f3eefc',
-        bgImage: 'none',
+        bg: '#e7e0f7',
+        bgImage:
+          'radial-gradient(60% 50% at 15% 12%, rgba(255, 255, 255, 0.7) 0, transparent 55%), radial-gradient(55% 45% at 88% 88%, rgba(167, 139, 250, 0.35) 0, transparent 55%)',
         bgSize: 'auto',
-        text: '#2e2450',
-        onTint: '#2e2450',
-        textMuted: '#6c6290',
+        text: '#231942',
+        onTint: '#231942',
+        textMuted: '#514476',
         divider,
         scrim,
         accent: accent('#7c3aed'),
@@ -40,41 +41,42 @@ export default defineTheme({
       effect: { glow: noGlow },
       surface: {
         raised: {
-          bg: 'color-mix(in oklab, var(--og-accent, #7c3aed) 9%, #ffffff)',
-          bgSolid: 'color-mix(in oklab, var(--og-accent, #7c3aed) 9%, #ffffff)',
+          bg: 'color-mix(in oklab, var(--og-accent, #7c3aed) 14%, #ffffff)',
+          bgSolid: 'color-mix(in oklab, var(--og-accent, #7c3aed) 14%, #ffffff)',
           border: 'transparent',
-          shadow: 'inset -6px -6px 12px rgba(124, 58, 237, 0.12), 0 12px 24px -8px rgba(76, 45, 150, 0.28)',
+          shadow: '0 12px 22px -6px rgba(72, 35, 150, 0.30), inset -6px -8px 14px rgba(82, 42, 168, 0.26)',
           backdrop: 'none',
           highlight:
-            'radial-gradient(80% 60% at 30% 12%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 60%)',
+            'radial-gradient(95% 65% at 22% 8%, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.34) 38%, rgba(82, 42, 168, 0.06) 100%)',
         },
         inset: {
-          bg: '#ece5fa',
-          bgSolid: '#ece5fa',
+          bg: '#dcd2f2',
+          bgSolid: '#dcd2f2',
           border: 'transparent',
-          shadow: 'inset 4px 4px 10px rgba(76, 45, 150, 0.16)',
+          shadow: 'inset 5px 5px 10px rgba(72, 35, 150, 0.24), inset -4px -4px 8px rgba(255, 255, 255, 0.78)',
           backdrop: 'none',
           highlight: 'none',
         },
         overlay: {
-          bg: 'color-mix(in oklab, var(--og-accent, #7c3aed) 9%, #ffffff)',
-          bgSolid: 'color-mix(in oklab, var(--og-accent, #7c3aed) 9%, #ffffff)',
+          bg: 'color-mix(in oklab, var(--og-accent, #7c3aed) 13%, #ffffff)',
+          bgSolid: 'color-mix(in oklab, var(--og-accent, #7c3aed) 13%, #ffffff)',
           border: 'transparent',
-          shadow: 'inset -8px -8px 16px rgba(124, 58, 237, 0.12), 0 24px 48px -12px rgba(76, 45, 150, 0.35)',
+          shadow: '0 24px 48px -10px rgba(62, 28, 138, 0.38), inset -8px -10px 18px rgba(82, 42, 168, 0.28)',
           backdrop: 'none',
           highlight:
-            'radial-gradient(80% 50% at 30% 8%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 60%)',
+            'radial-gradient(95% 65% at 22% 8%, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.34) 38%, rgba(82, 42, 168, 0.06) 100%)',
         },
       },
     },
     dark: {
       color: {
-        bg: '#1e1a2e',
-        bgImage: 'none',
+        bg: '#19152a',
+        bgImage:
+          'radial-gradient(55% 45% at 18% 14%, rgba(139, 92, 246, 0.2) 0, transparent 55%), radial-gradient(50% 45% at 86% 86%, rgba(99, 102, 241, 0.14) 0, transparent 55%)',
         bgSize: 'auto',
-        text: '#efeaff',
-        onTint: '#efeaff',
-        textMuted: '#aba3cb',
+        text: '#f3efff',
+        onTint: '#f3efff',
+        textMuted: '#b5add6',
         divider,
         scrim,
         accent: accent('#a78bfa'),
@@ -87,30 +89,30 @@ export default defineTheme({
       effect: { glow: noGlow },
       surface: {
         raised: {
-          bg: 'color-mix(in oklab, var(--og-accent, #a78bfa) 14%, #29233d)',
-          bgSolid: 'color-mix(in oklab, var(--og-accent, #a78bfa) 14%, #29233d)',
+          bg: 'color-mix(in oklab, var(--og-accent, #a78bfa) 18%, #282142)',
+          bgSolid: 'color-mix(in oklab, var(--og-accent, #a78bfa) 18%, #282142)',
           border: 'transparent',
-          shadow: 'inset -6px -6px 12px rgba(0, 0, 0, 0.25), 0 12px 24px -8px rgba(0, 0, 0, 0.55)',
+          shadow: '0 12px 24px -6px rgba(4, 2, 14, 0.68), inset -6px -8px 14px rgba(6, 3, 18, 0.56)',
           backdrop: 'none',
           highlight:
-            'radial-gradient(80% 60% at 30% 12%, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0) 60%)',
+            'radial-gradient(95% 65% at 22% 8%, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.06) 38%, rgba(0, 0, 0, 0.16) 100%)',
         },
         inset: {
-          bg: '#241f37',
-          bgSolid: '#241f37',
+          bg: '#201a36',
+          bgSolid: '#201a36',
           border: 'transparent',
-          shadow: 'inset 4px 4px 10px rgba(0, 0, 0, 0.35)',
+          shadow: 'inset 5px 5px 12px rgba(5, 2, 16, 0.62), inset -4px -4px 10px rgba(196, 181, 253, 0.15)',
           backdrop: 'none',
           highlight: 'none',
         },
         overlay: {
-          bg: 'color-mix(in oklab, var(--og-accent, #a78bfa) 14%, #29233d)',
-          bgSolid: 'color-mix(in oklab, var(--og-accent, #a78bfa) 14%, #29233d)',
+          bg: 'color-mix(in oklab, var(--og-accent, #a78bfa) 18%, #2b2347)',
+          bgSolid: 'color-mix(in oklab, var(--og-accent, #a78bfa) 18%, #2b2347)',
           border: 'transparent',
-          shadow: 'inset -8px -8px 16px rgba(0, 0, 0, 0.25), 0 24px 48px -12px rgba(0, 0, 0, 0.6)',
+          shadow: '0 26px 52px -10px rgba(3, 1, 12, 0.8), inset -8px -10px 18px rgba(6, 3, 18, 0.6)',
           backdrop: 'none',
           highlight:
-            'radial-gradient(80% 50% at 30% 8%, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0) 60%)',
+            'radial-gradient(95% 65% at 22% 8%, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.06) 38%, rgba(0, 0, 0, 0.16) 100%)',
         },
       },
     },

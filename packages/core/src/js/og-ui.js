@@ -17,6 +17,11 @@
  */
 
 let started = false;
+let lastInteraction = null;
+
+function rememberInteraction(event) {
+  if (event.target instanceof Element) lastInteraction = event.target;
+}
 
 /** Start listening. Safe to call more than once. */
 export function initOgUI(root = document) {
@@ -27,6 +32,9 @@ export function initOgUI(root = document) {
   // Screen readers only announce changes to a live region that already existed.
   toastRegion();
 
+  document.addEventListener('pointerdown', rememberInteraction, true);
+  document.addEventListener('click', rememberInteraction, true);
+  document.addEventListener('keydown', rememberInteraction, true);
   document.addEventListener('click', onClick);
   document.addEventListener('keydown', onKeydown);
   document.addEventListener('focusout', onTooltipLeave);
@@ -341,15 +349,41 @@ function toastRegion() {
 /**
  * Show a notification.
  * @param {string} title
- * @param {{ description?: string, variant?: 'success'|'warning'|'danger'|'accent', duration?: number }} [options]
+ * @param {{ description?: string, variant?: 'success'|'warning'|'danger'|'accent', duration?: number, theme?: string, mode?: 'light'|'dark'|'auto', source?: Element | null }} [options]
  *   duration in ms; 0 keeps it until closed. Default 4000.
  * @returns {() => void} call to dismiss early
  */
 export function ogToast(title, options = {}) {
-  const { description, variant, duration = 4000 } = options;
+  const { description, variant, duration = 4000, theme, mode, source } = options;
   const toast = document.createElement('li');
   toast.className = `og-toast${variant ? ` og-toast--${variant}` : ''}`;
   if (variant === 'danger') toast.setAttribute('role', 'alert');
+
+  const origin = source ?? lastInteraction ?? document.activeElement;
+  const rootEl = document.documentElement;
+  const themeHost = origin instanceof Element ? origin.closest('[data-og-theme]') : null;
+  const modeHost = origin instanceof Element ? origin.closest('[data-og-mode]') : null;
+  const densityHost = origin instanceof Element ? origin.closest('[data-og-density]') : null;
+  const scopedTheme = themeHost && themeHost !== rootEl ? themeHost.getAttribute('data-og-theme') : null;
+  const scopedMode = modeHost && modeHost !== rootEl ? modeHost.getAttribute('data-og-mode') : null;
+
+  const resolvedTheme = theme ?? scopedTheme;
+  const resolvedMode = mode && mode !== 'auto' ? mode : scopedMode;
+  if (resolvedTheme) toast.setAttribute('data-og-theme', resolvedTheme);
+  if (resolvedMode) toast.setAttribute('data-og-mode', resolvedMode);
+  if (densityHost && densityHost !== rootEl) {
+    const d = densityHost.getAttribute('data-og-density');
+    if (d) toast.setAttribute('data-og-density', d);
+  }
+  if (origin instanceof Element) {
+    const accentHost = origin.closest('[style*="--og-accent"]');
+    if (accentHost && accentHost !== rootEl) {
+      const accent = accentHost.style.getPropertyValue('--og-accent');
+      const contrast = accentHost.style.getPropertyValue('--og-accent-contrast');
+      if (accent) toast.style.setProperty('--og-accent', accent);
+      if (contrast) toast.style.setProperty('--og-accent-contrast', contrast);
+    }
+  }
 
   const titleEl = document.createElement('div');
   titleEl.className = 'og-toast__title';

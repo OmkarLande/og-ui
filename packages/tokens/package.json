@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "OG UI theme contract and built-in themes, compiled to CSS variables and JSON.",
   "license": "MIT",
-  "author": "Omkar",
+  "author": "OmkarLande",
   "homepage": "https://ui.ogom.in",
   "type": "module",
   "sideEffects": ["*.css"],

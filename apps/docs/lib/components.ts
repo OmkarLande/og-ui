@@ -1,5 +1,6 @@
 // One entry per component. The docs pages, the all-themes grid and /llms-full.txt all render
 // from this file. `{id}` in HTML is replaced with a unique id per rendered copy.
+// Keep this file pure TypeScript (no React/Next imports): packages/cli/scripts/build-registry.mjs imports it in Node.
 
 export interface Variant {
   label: string;
@@ -18,6 +19,10 @@ export interface ComponentDoc {
   notes?: string[];
   /** CLI name when it differs from the slug. */
   install?: string;
+  /** Layout density for the "In every theme" comparison grid. */
+  tileLayout?: 'grid' | 'wide' | 'full';
+  /** Optional compact HTML snippet for the "In every theme" grid. */
+  tileHtml?: string;
 }
 
 export const components: ComponentDoc[] = [
@@ -27,6 +32,7 @@ export const components: ComponentDoc[] = [
     title: 'Button',
     group: 'Actions & display',
     summary: 'Actions. Default, primary, ghost and danger, in three sizes, plus a square icon button.',
+    tileLayout: 'grid',
     variants: [
       {
         label: 'Variants',
@@ -64,6 +70,7 @@ export const components: ComponentDoc[] = [
     title: 'Badge',
     group: 'Actions & display',
     summary: 'Short status labels and tags, in status colours or the theme’s six palette colours.',
+    tileLayout: 'grid',
     variants: [
       {
         label: 'Status',
@@ -96,62 +103,108 @@ export const components: ComponentDoc[] = [
     title: 'Avatar',
     group: 'Actions & display',
     summary: 'A photo or initials in a palette colour, in three sizes, and a stacked group.',
+    tileLayout: 'grid',
     variants: [
       {
-        label: 'Initials and sizes',
+        label: 'Photos and sizes',
+        html: `<span class="og-avatar og-avatar--sm"><img src="/images/avatar-1.jpg" alt="Asha Rao" /></span>
+<span class="og-avatar"><img src="/images/avatar-2.jpg" alt="Omkar Lande" /></span>
+<span class="og-avatar og-avatar--lg"><img src="/images/avatar-3.jpg" alt="Lena Park" /></span>`,
+      },
+      {
+        label: 'Initials fallback',
         html: `<span class="og-avatar og-avatar--sm og-avatar--1" role="img" aria-label="Asha Rao">AR</span>
 <span class="og-avatar og-avatar--2" role="img" aria-label="Omkar Lande">OL</span>
 <span class="og-avatar og-avatar--lg og-avatar--3" role="img" aria-label="Dev Mehta">DM</span>`,
       },
       {
-        label: 'Group',
+        label: 'Stacked group',
         html: `<div class="og-avatar-group">
-  <span class="og-avatar og-avatar--4" role="img" aria-label="Kiran Shah">KS</span>
-  <span class="og-avatar og-avatar--5" role="img" aria-label="Lena Park">LP</span>
-  <span class="og-avatar og-avatar--6" role="img" aria-label="Sam Ito">SI</span>
+  <span class="og-avatar"><img src="/images/avatar-1.jpg" alt="Asha Rao" /></span>
+  <span class="og-avatar"><img src="/images/avatar-2.jpg" alt="Omkar Lande" /></span>
+  <span class="og-avatar"><img src="/images/avatar-3.jpg" alt="Lena Park" /></span>
+  <span class="og-avatar"><img src="/images/avatar-4.jpg" alt="Sam Ito" /></span>
+  <span class="og-avatar og-avatar--5" role="img" aria-label="8 more teammates">+8</span>
 </div>`,
       },
     ],
     react: `import { Avatar } from '@og-ui/react';
 
-<Avatar name="Omkar Lande" color={2} />
-<Avatar name="Asha Rao" src="/asha.jpg" size="lg" />`,
+<Avatar name="Omkar Lande" src="/images/avatar-2.jpg" />
+<Avatar name="Asha Rao" src="/images/avatar-1.jpg" size="lg" />
+<Avatar name="Dev Mehta" color={3} />`,
     keyboard: ['Not focusable. Initials avatars carry role="img" and the full name as aria-label; photos use alt.'],
   },
   {
     slug: 'card',
     title: 'Card',
     group: 'Actions & display',
-    summary: 'The raised surface for grouped content, with header, body and footer slots and six palette tints.',
+    summary: 'The raised surface for grouped content, with media, header, body and footer slots and six palette tints.',
+    tileLayout: 'wide',
     variants: [
       {
-        label: 'Card',
+        label: 'Editorial media card',
+        html: `<article class="og-card" style="max-width: 24rem">
+  <img class="og-card__media" src="/images/hero-mountain.jpg" alt="Nordic alpine ridge under twilight aurora" />
+  <header class="og-card__header">
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem">
+      <span class="og-badge og-badge--accent">Case study</span>
+      <span style="font-size: 0.75rem; color: var(--og-color-text-muted)">5 min read</span>
+    </div>
+    <h3 class="og-card__title">Designing multi-surface tokens</h3>
+    <p class="og-card__description">How one semantic contract powers seven distinct visual languages without rewriting markup.</p>
+  </header>
+  <footer class="og-card__footer" style="justify-content: space-between">
+    <span style="display: inline-flex; align-items: center; gap: 0.5rem">
+      <span class="og-avatar og-avatar--sm"><img src="/images/avatar-1.jpg" alt="Asha Rao" /></span>
+      <span style="font-size: 0.8125rem; font-weight: var(--og-font-weight-strong)">Asha Rao</span>
+    </span>
+    <button class="og-button og-button--primary og-button--sm">Read story</button>
+  </footer>
+</article>`,
+      },
+      {
+        label: 'Invoice card',
         html: `<article class="og-card" style="max-width: 22rem">
   <header class="og-card__header">
     <h3 class="og-card__title">Invoice #1042</h3>
     <p class="og-card__description">Acme Ltd · due in 12 days</p>
   </header>
-  <div class="og-card__body">₹4,200 for design work in November.</div>
-  <footer class="og-card__footer">
+  <div class="og-card__body">₹4,200 for design systems work in November.</div>
+  <footer class="og-card__footer" style="justify-content: space-between">
     <span class="og-badge og-badge--warning">Pending</span>
-    <button class="og-button og-button--primary og-button--sm">Send</button>
+    <button class="og-button og-button--primary og-button--sm">Send invoice</button>
   </footer>
 </article>`,
       },
       {
         label: 'Tints',
-        html: `<article class="og-card og-card--tint-1" style="max-width: 14rem"><h3 class="og-card__title">Roadmap</h3><p class="og-card__description">12 open items</p></article>
-<article class="og-card og-card--tint-3" style="max-width: 14rem"><h3 class="og-card__title">Revenue</h3><p class="og-card__description">Up 8% this month</p></article>`,
+        html: `<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1rem; width: 100%">
+  <article class="og-card og-card--tint-1"><h3 class="og-card__title">Roadmap</h3><p class="og-card__description">12 open items</p></article>
+  <article class="og-card og-card--tint-3"><h3 class="og-card__title">Revenue</h3><p class="og-card__description">Up 18% this month</p></article>
+  <article class="og-card og-card--tint-5"><h3 class="og-card__title">Uptime</h3><p class="og-card__description">99.98% across EU</p></article>
+</div>`,
       },
     ],
-    react: `import { Card, Button } from '@og-ui/react';
+    tileHtml: `<article class="og-card" style="width: 100%">
+  <img class="og-card__media" src="/images/hero-mountain.jpg" alt="Nordic alpine ridge under twilight aurora" />
+  <header class="og-card__header">
+    <h3 class="og-card__title">Nordic Field Report</h3>
+    <p class="og-card__description">Multi-surface tokens across seven themes.</p>
+  </header>
+  <footer class="og-card__footer" style="justify-content: space-between">
+    <span class="og-badge og-badge--accent">Featured</span>
+    <button class="og-button og-button--primary og-button--sm">Explore</button>
+  </footer>
+</article>`,
+    react: `import { Card, Button, Badge } from '@og-ui/react';
 
 <Card
-  title="Invoice #1042"
-  description="Acme Ltd · due in 12 days"
-  footer={<Button variant="primary" size="sm">Send</Button>}
+  title="Designing multi-surface tokens"
+  description="One semantic contract, seven visual languages."
+  footer={<Button variant="primary" size="sm">Read story</Button>}
 >
-  ₹4,200 for design work in November.
+  <img className="og-card__media" src="/images/hero-mountain.jpg" alt="Alpine ridge" />
 </Card>`,
     keyboard: ['Not focusable itself; Tab moves through the controls inside.'],
   },
@@ -160,6 +213,7 @@ export const components: ComponentDoc[] = [
     title: 'Surface',
     group: 'Actions & display',
     summary: 'The three materials every theme defines: raised, inset and overlay. Build your own components on them.',
+    tileLayout: 'grid',
     variants: [
       {
         label: 'Materials',
@@ -172,12 +226,12 @@ export const components: ComponentDoc[] = [
 <div className="og-surface og-surface--inset">…</div>`,
     keyboard: ['Presentational only.'],
   },
-
   {
     slug: 'kbd',
     title: 'Kbd',
     group: 'Actions & display',
     summary: 'Keyboard keys for shortcuts in help text, menus and command palettes.',
+    tileLayout: 'grid',
     variants: [
       {
         label: 'Shortcut',
@@ -196,31 +250,34 @@ export const components: ComponentDoc[] = [
     title: 'Input',
     group: 'Forms',
     summary: 'Text fields and textareas with a visible label, hint and invalid state.',
+    tileLayout: 'wide',
     variants: [
       {
         label: 'Field',
-        html: `<label class="og-field" style="max-width: 20rem">
-  <span class="og-label">Email</span>
-  <input class="og-input" type="email" placeholder="you@example.com" />
-  <span class="og-hint">We never share it.</span>
+        html: `<label class="og-field" style="width: 100%; max-width: 22rem">
+  <span class="og-label">Work email</span>
+  <input class="og-input" type="email" placeholder="omkar@ogom.in" />
+  <span class="og-hint">We never share your email with third parties.</span>
 </label>`,
       },
       {
         label: 'Invalid and multiline',
-        html: `<label class="og-field" style="max-width: 20rem">
-  <span class="og-label">Company</span>
-  <input class="og-input" aria-invalid="true" aria-describedby="{id}-err" value="?" />
-  <span class="og-hint" id="{id}-err">Enter your company name.</span>
-</label>
-<label class="og-field" style="max-width: 20rem">
-  <span class="og-label">Notes</span>
-  <textarea class="og-input og-input--multiline" placeholder="Anything we should know?"></textarea>
-</label>`,
+        html: `<div style="display: grid; gap: 1rem; width: 100%; max-width: 22rem">
+  <label class="og-field">
+    <span class="og-label">Company</span>
+    <input class="og-input" aria-invalid="true" aria-describedby="{id}-err" value="?" />
+    <span class="og-hint" id="{id}-err">Enter your company name.</span>
+  </label>
+  <label class="og-field">
+    <span class="og-label">Project brief</span>
+    <textarea class="og-input og-input--multiline" placeholder="Describe your design system goals…"></textarea>
+  </label>
+</div>`,
       },
     ],
     react: `import { Input } from '@og-ui/react';
 
-<Input label="Email" type="email" hint="We never share it." />
+<Input label="Work email" type="email" hint="We never share it." />
 <Input label="Company" invalid aria-describedby="company-err" />`,
     keyboard: ['Native input: Tab to focus, typing as usual.'],
     notes: ['Link the error text with aria-describedby so screen readers read it with the field.'],
@@ -230,10 +287,11 @@ export const components: ComponentDoc[] = [
     title: 'Select',
     group: 'Forms',
     summary: 'A styled native <select>: keyboard, mobile pickers and screen readers work for free.',
+    tileLayout: 'grid',
     variants: [
       {
         label: 'Select',
-        html: `<label class="og-field" style="max-width: 16rem">
+        html: `<label class="og-field" style="width: 100%; max-width: 16rem">
   <span class="og-label">Plan</span>
   <span class="og-select"><select><option>Free</option><option selected>Pro</option><option>Team</option></select></span>
 </label>`,
@@ -252,12 +310,15 @@ export const components: ComponentDoc[] = [
     title: 'Checkbox and radio',
     group: 'Forms',
     summary: 'Native checkboxes and radios, restyled, including the indeterminate state and radio groups.',
+    tileLayout: 'grid',
     variants: [
       {
         label: 'Checkboxes',
-        html: `<label class="og-check"><input type="checkbox" class="og-checkbox" checked /> Email me receipts</label>
-<label class="og-check"><input type="checkbox" class="og-checkbox" /> Weekly summary</label>
-<label class="og-check"><input type="checkbox" class="og-checkbox" disabled /> Disabled</label>`,
+        html: `<div style="display: grid; gap: 0.625rem">
+  <label class="og-check"><input type="checkbox" class="og-checkbox" checked /> Email me receipts</label>
+  <label class="og-check"><input type="checkbox" class="og-checkbox" /> Weekly summary</label>
+  <label class="og-check"><input type="checkbox" class="og-checkbox" disabled /> Disabled</label>
+</div>`,
       },
       {
         label: 'Radio group',
@@ -280,11 +341,14 @@ export const components: ComponentDoc[] = [
     title: 'Switch',
     group: 'Forms',
     summary: 'An on/off setting that applies at once: a checkbox with role="switch".',
+    tileLayout: 'grid',
     variants: [
       {
         label: 'Switch',
-        html: `<label class="og-check"><input type="checkbox" role="switch" class="og-switch" checked /> Notifications</label>
-<label class="og-check"><input type="checkbox" role="switch" class="og-switch" /> Dark sidebar</label>`,
+        html: `<div style="display: grid; gap: 0.75rem">
+  <label class="og-check"><input type="checkbox" role="switch" class="og-switch" checked /> Notifications</label>
+  <label class="og-check"><input type="checkbox" role="switch" class="og-switch" /> Dark sidebar</label>
+</div>`,
       },
     ],
     react: `import { Switch } from '@og-ui/react';
@@ -297,13 +361,20 @@ export const components: ComponentDoc[] = [
     title: 'Slider',
     group: 'Forms',
     summary: 'A native range input whose filled track follows the thumb.',
+    tileLayout: 'wide',
     variants: [
       {
         label: 'Slider',
-        html: `<label class="og-field" style="max-width: 20rem">
-  <span class="og-label">Volume</span>
-  <input type="range" class="og-slider" min="0" max="100" value="62" />
-</label>`,
+        html: `<div style="display: grid; gap: 1rem; width: 100%; max-width: 22rem">
+  <label class="og-field">
+    <span class="og-label">Volume</span>
+    <input type="range" class="og-slider" min="0" max="100" value="62" />
+  </label>
+  <label class="og-field">
+    <span class="og-label">Surface blur intensity</span>
+    <input type="range" class="og-slider" min="0" max="100" value="35" />
+  </label>
+</div>`,
       },
     ],
     react: `import { Slider } from '@og-ui/react';
@@ -319,6 +390,7 @@ export const components: ComponentDoc[] = [
     title: 'Dialog and drawer',
     group: 'Overlays',
     summary: 'Modal <dialog>: the browser traps focus, handles Esc and returns focus to the trigger. Drawers slide from an edge.',
+    tileLayout: 'grid',
     variants: [
       {
         label: 'Dialog',
@@ -338,6 +410,30 @@ export const components: ComponentDoc[] = [
 </dialog>`,
       },
       {
+        label: 'Profile dialog',
+        html: `<button class="og-button og-button--primary" data-og-open="{id}-profile">Edit profile</button>
+<dialog class="og-dialog" id="{id}-profile" aria-labelledby="{id}-pt">
+  <header class="og-dialog__header">
+    <div style="display: flex; align-items: center; gap: 0.75rem">
+      <span class="og-avatar"><img src="/images/avatar-2.jpg" alt="Omkar Lande" /></span>
+      <div>
+        <h2 class="og-dialog__title" id="{id}-pt">Edit profile</h2>
+        <p class="og-dialog__description">Update your public name and workspace role.</p>
+      </div>
+    </div>
+    <button class="og-dialog__close" data-og-close aria-label="Close"></button>
+  </header>
+  <div class="og-dialog__body" style="display: grid; gap: 0.875rem">
+    <label class="og-field"><span class="og-label">Display name</span><input class="og-input" value="Omkar Lande" /></label>
+    <label class="og-field"><span class="og-label">Role</span><input class="og-input" value="Design Engineer" /></label>
+  </div>
+  <footer class="og-dialog__footer">
+    <button class="og-button og-button--ghost" data-og-close>Cancel</button>
+    <button class="og-button og-button--primary" data-og-close="save">Save profile</button>
+  </footer>
+</dialog>`,
+      },
+      {
         label: 'Drawer',
         html: `<button class="og-button" data-og-open="{id}">Filters</button>
 <dialog class="og-dialog og-drawer" id="{id}" aria-labelledby="{id}-t">
@@ -345,9 +441,10 @@ export const components: ComponentDoc[] = [
     <h2 class="og-dialog__title" id="{id}-t">Filters</h2>
     <button class="og-dialog__close" data-og-close aria-label="Close"></button>
   </header>
-  <div class="og-dialog__body">
+  <div class="og-dialog__body" style="display: grid; gap: 0.75rem">
     <label class="og-check"><input type="checkbox" class="og-checkbox" checked /> Paid</label>
     <label class="og-check"><input type="checkbox" class="og-checkbox" /> Overdue</label>
+    <label class="og-check"><input type="checkbox" class="og-checkbox" /> Draft</label>
   </div>
 </dialog>`,
       },
@@ -378,23 +475,33 @@ const [open, setOpen] = useState(false);
     title: 'Popover and menu',
     group: 'Overlays',
     summary: 'Native popover API (light dismiss, Esc, top layer), placed next to its trigger. A menu is a popover with role="menu".',
+    tileLayout: 'grid',
     variants: [
       {
         label: 'Popover',
         html: `<button class="og-button" popovertarget="{id}">Share</button>
 <div popover id="{id}" class="og-popover">
-  <strong>Share this project</strong>
-  <p>Anyone with the link can view it.</p>
+  <div style="display: grid; gap: 0.75rem">
+    <div style="display: flex; align-items: center; gap: 0.625rem">
+      <span class="og-avatar og-avatar--sm"><img src="/images/avatar-3.jpg" alt="Lena Park" /></span>
+      <div>
+        <strong style="display: block; font-size: 0.875rem">Share this project</strong>
+        <span style="font-size: 0.75rem; color: var(--og-color-text-muted)">Anyone with the link can view</span>
+      </div>
+    </div>
+    <input class="og-input" readonly value="https://ui.ogom.in/r/bento" aria-label="Share link" />
+    <button class="og-button og-button--primary og-button--sm og-button--block">Copy invite link</button>
+  </div>
 </div>`,
       },
       {
         label: 'Menu',
         html: `<button class="og-button" popovertarget="{id}" aria-haspopup="menu">Actions ▾</button>
 <div popover id="{id}" class="og-popover og-menu" role="menu" aria-label="Project actions">
-  <button class="og-menu__item" role="menuitem">Rename</button>
-  <button class="og-menu__item" role="menuitem">Duplicate</button>
+  <button class="og-menu__item" role="menuitem"><span style="flex: 1">Rename</span><kbd class="og-kbd">R</kbd></button>
+  <button class="og-menu__item" role="menuitem"><span style="flex: 1">Duplicate</span><kbd class="og-kbd">⌘D</kbd></button>
   <hr class="og-menu__separator" />
-  <button class="og-menu__item og-menu__item--danger" role="menuitem">Delete</button>
+  <button class="og-menu__item og-menu__item--danger" role="menuitem"><span style="flex: 1">Delete</span><kbd class="og-kbd">⌫</kbd></button>
 </div>`,
       },
     ],
@@ -420,6 +527,7 @@ const [open, setOpen] = useState(false);
     title: 'Tooltip',
     group: 'Overlays',
     summary: 'A CSS-only label on hover and keyboard focus. Esc hides it.',
+    tileLayout: 'grid',
     variants: [
       {
         label: 'Tooltip',
@@ -440,14 +548,39 @@ const [open, setOpen] = useState(false);
     slug: 'toast',
     title: 'Toast',
     group: 'Feedback',
-    summary: 'Notifications in one polite live region; errors use role="alert". They pause while hovered or focused.',
+    summary: 'Notifications in one polite live region; errors use role="alert". They inherit the active theme and pause while hovered or focused.',
+    tileLayout: 'wide',
     variants: [
       {
         label: 'Trigger a toast',
-        html: `<button class="og-button" onclick="window.ogToast?.('Invoice sent', { variant: 'success', description: 'Acme Ltd will get it in a minute.' })">Success toast</button>
-<button class="og-button" onclick="window.ogToast?.('Payment failed', { variant: 'danger', description: 'The card was declined.' })">Error toast</button>`,
+        html: `<button class="og-button og-button--primary" onclick="window.ogToast?.('Invoice sent', { variant: 'success', description: 'Acme Ltd will get it in a minute.' })">Success toast</button>
+<button class="og-button" onclick="window.ogToast?.('Card expires soon', { variant: 'warning', description: 'Update your billing card before Friday.' })">Warning toast</button>
+<button class="og-button" onclick="window.ogToast?.('Theme switched', { variant: 'accent', description: 'All tokens updated in 1 attribute.' })">Accent toast</button>
+<button class="og-button og-button--danger" onclick="window.ogToast?.('Payment failed', { variant: 'danger', description: 'The card was declined.' })">Error toast</button>`,
+      },
+      {
+        label: 'Inline preview',
+        html: `<ol class="d-toast-preview">
+  <li class="og-toast og-toast--success">
+    <div class="og-toast__title">Invoice sent</div>
+    <div class="og-toast__description">Acme Ltd will receive it in a minute.</div>
+    <button class="og-toast__close" type="button" aria-label="Dismiss"></button>
+  </li>
+  <li class="og-toast og-toast--accent">
+    <div class="og-toast__title">Deployment ready</div>
+    <div class="og-toast__description">ui.ogom.in published with 7 themes.</div>
+    <button class="og-toast__close" type="button" aria-label="Dismiss"></button>
+  </li>
+</ol>`,
       },
     ],
+    tileHtml: `<ol class="d-toast-preview">
+  <li class="og-toast og-toast--success">
+    <div class="og-toast__title">Invoice sent</div>
+    <div class="og-toast__description">Acme Ltd will get it in a minute.</div>
+    <button class="og-toast__close" type="button" aria-label="Dismiss"></button>
+  </li>
+</ol>`,
     react: `import { useToast } from '@og-ui/react';
 
 const toast = useToast();
@@ -462,15 +595,23 @@ toast('Invoice sent', { variant: 'success', description: 'Acme Ltd will get it i
     slug: 'alert',
     title: 'Alert',
     group: 'Feedback',
-    summary: 'Inline messages in four tones.',
+    summary: 'Inline messages in four tones that adapt to every theme’s surface, border, shadow and highlight.',
+    tileLayout: 'wide',
     variants: [
       {
         label: 'Tones',
-        html: `<div class="og-alert og-alert--success" role="status"><p class="og-alert__title">Payment received</p><p class="og-alert__description">₹4,200 from Acme Ltd landed in your account.</p></div>
-<div class="og-alert og-alert--warning" role="status"><p class="og-alert__title">Card expires soon</p><p class="og-alert__description">Update it before 1 January.</p></div>
-<div class="og-alert og-alert--danger" role="alert"><p class="og-alert__title">Sync failed</p><p class="og-alert__description">We’ll retry in 5 minutes.</p></div>`,
+        html: `<div style="display: grid; gap: 0.75rem; width: 100%; max-width: 34rem">
+  <div class="og-alert og-alert--accent" role="status"><p class="og-alert__title">Design tokens synced</p><p class="og-alert__description">7 themes and 392 WCAG AA contrast pairs verified.</p></div>
+  <div class="og-alert og-alert--success" role="status"><p class="og-alert__title">Payment received</p><p class="og-alert__description">₹4,200 from Acme Ltd landed in your account.</p></div>
+  <div class="og-alert og-alert--warning" role="status"><p class="og-alert__title">Card expires soon</p><p class="og-alert__description">Update it before 1 January.</p></div>
+  <div class="og-alert og-alert--danger" role="alert"><p class="og-alert__title">Sync failed</p><p class="og-alert__description">We’ll retry in 5 minutes.</p></div>
+</div>`,
       },
     ],
+    tileHtml: `<div style="display: grid; gap: 0.625rem; width: 100%">
+  <div class="og-alert og-alert--success" role="status"><p class="og-alert__title">Payment received</p><p class="og-alert__description">₹4,200 from Acme Ltd landed.</p></div>
+  <div class="og-alert og-alert--warning" role="status"><p class="og-alert__title">Card expires soon</p><p class="og-alert__description">Update it before 1 January.</p></div>
+</div>`,
     react: `import { Alert } from '@og-ui/react';
 
 <Alert variant="warning" title="Card expires soon">Update it before 1 January.</Alert>`,
@@ -481,16 +622,28 @@ toast('Invoice sent', { variant: 'success', description: 'Acme Ltd will get it i
     title: 'Progress',
     group: 'Feedback',
     summary: 'A native <progress>; leave out value for an indeterminate bar.',
+    tileLayout: 'wide',
     variants: [
       {
         label: 'Determinate and indeterminate',
-        html: `<progress class="og-progress" value="40" max="100" aria-label="Upload"></progress>
-<progress class="og-progress" aria-label="Loading"></progress>`,
+        html: `<div style="display: grid; gap: 1rem; width: 100%; max-width: 24rem">
+  <div style="display: grid; gap: 0.375rem">
+    <div style="display: flex; justify-content: space-between; font-size: 0.8125rem">
+      <span class="og-label">Asset upload</span>
+      <span style="color: var(--og-color-text-muted)">64%</span>
+    </div>
+    <progress class="og-progress" value="64" max="100" aria-label="Asset upload"></progress>
+  </div>
+  <div style="display: grid; gap: 0.375rem">
+    <span class="og-label">Compiling theme registry…</span>
+    <progress class="og-progress" aria-label="Loading"></progress>
+  </div>
+</div>`,
       },
     ],
     react: `import { Progress } from '@og-ui/react';
 
-<Progress value={40} aria-label="Upload" />`,
+<Progress value={64} aria-label="Upload" />`,
     keyboard: ['Not focusable. Give it an aria-label.'],
   },
   {
@@ -498,14 +651,18 @@ toast('Invoice sent', { variant: 'success', description: 'Acme Ltd will get it i
     title: 'Skeleton',
     group: 'Feedback',
     summary: 'Placeholders while content loads.',
+    tileLayout: 'wide',
     variants: [
       {
-        label: 'Shapes',
-        html: `<div aria-busy="true" style="display: flex; gap: 0.75rem; align-items: center; width: 100%; max-width: 22rem">
-  <div class="og-skeleton og-skeleton--circle" style="width: 2.5rem; height: 2.5rem"></div>
-  <div style="flex: 1; display: grid; gap: 0.5rem">
-    <div class="og-skeleton og-skeleton--text" style="width: 70%"></div>
-    <div class="og-skeleton og-skeleton--text" style="width: 45%"></div>
+        label: 'Card and profile placeholders',
+        html: `<div aria-busy="true" class="og-card" style="width: 100%; max-width: 24rem">
+  <div class="og-skeleton" style="width: 100%; height: 8rem; border-radius: var(--og-radius-md)"></div>
+  <div style="display: flex; gap: 0.75rem; align-items: center">
+    <div class="og-skeleton og-skeleton--circle" style="width: 2.5rem; height: 2.5rem"></div>
+    <div style="flex: 1; display: grid; gap: 0.5rem">
+      <div class="og-skeleton og-skeleton--text" style="width: 68%"></div>
+      <div class="og-skeleton og-skeleton--text" style="width: 42%"></div>
+    </div>
   </div>
 </div>`,
       },
@@ -523,18 +680,27 @@ toast('Invoice sent', { variant: 'success', description: 'Acme Ltd will get it i
     title: 'Tabs',
     group: 'Navigation & data',
     summary: 'WAI-ARIA tabs with automatic activation and roving focus.',
+    tileLayout: 'wide',
     variants: [
       {
         label: 'Tabs',
-        html: `<div class="og-tabs" data-og-tabs style="width: 100%; max-width: 28rem">
+        html: `<div class="og-tabs" data-og-tabs style="width: 100%; max-width: 30rem">
   <div class="og-tabs__list" role="tablist" aria-label="Settings">
     <button class="og-tabs__tab" role="tab" aria-selected="true" aria-controls="{id}-1" id="{id}-1t">Profile</button>
     <button class="og-tabs__tab" role="tab" aria-selected="false" aria-controls="{id}-2" id="{id}-2t" tabindex="-1">Billing</button>
     <button class="og-tabs__tab" role="tab" aria-selected="false" aria-controls="{id}-3" id="{id}-3t" tabindex="-1">Team</button>
   </div>
-  <div class="og-tabs__panel" role="tabpanel" id="{id}-1" aria-labelledby="{id}-1t" tabindex="0">Name, photo and timezone.</div>
-  <div class="og-tabs__panel" role="tabpanel" id="{id}-2" aria-labelledby="{id}-2t" tabindex="0" hidden>Plan, payment method and invoices.</div>
-  <div class="og-tabs__panel" role="tabpanel" id="{id}-3" aria-labelledby="{id}-3t" tabindex="0" hidden>Invite people and manage roles.</div>
+  <div class="og-tabs__panel og-card" role="tabpanel" id="{id}-1" aria-labelledby="{id}-1t" tabindex="0">
+    <div style="display: flex; align-items: center; gap: 0.75rem">
+      <span class="og-avatar"><img src="/images/avatar-2.jpg" alt="Omkar Lande" /></span>
+      <div>
+        <strong style="display: block">Omkar Lande</strong>
+        <span style="color: var(--og-color-text-muted); font-size: 0.8125rem">Creator of OG UI · IST (UTC+5:30)</span>
+      </div>
+    </div>
+  </div>
+  <div class="og-tabs__panel og-card" role="tabpanel" id="{id}-2" aria-labelledby="{id}-2t" tabindex="0" hidden>Plan: Team (10 seats) · Next invoice ₹2,400 on 1 Jan.</div>
+  <div class="og-tabs__panel og-card" role="tabpanel" id="{id}-3" aria-labelledby="{id}-3t" tabindex="0" hidden>4 active collaborators across Design & Engineering.</div>
 </div>`,
       },
     ],
@@ -560,11 +726,12 @@ toast('Invoice sent', { variant: 'success', description: 'Acme Ltd will get it i
     title: 'Accordion',
     group: 'Navigation & data',
     summary: 'Native <details>: works without JavaScript. The same name keeps one item open.',
+    tileLayout: 'wide',
     variants: [
       {
         label: 'One open at a time',
-        html: `<div class="og-accordion" style="width: 100%; max-width: 28rem">
-  <details name="{id}" open><summary>What is OG UI?</summary><div class="og-accordion__content">One component library with seven design themes.</div></details>
+        html: `<div class="og-accordion" style="width: 100%; max-width: 30rem">
+  <details name="{id}" open><summary>What is OG UI?</summary><div class="og-accordion__content">One component library with seven design themes, zero CSS rewrites.</div></details>
   <details name="{id}"><summary>Does it need React?</summary><div class="og-accordion__content">No. It’s CSS classes plus a 3 KB script; React wrappers are optional.</div></details>
   <details name="{id}"><summary>Is it accessible?</summary><div class="og-accordion__content">Every theme is contrast-checked and every component keyboard-tested.</div></details>
 </div>`,
@@ -583,16 +750,50 @@ toast('Invoice sent', { variant: 'success', description: 'Acme Ltd will get it i
     title: 'Table',
     group: 'Navigation & data',
     summary: 'Data tables that scroll sideways on small screens; compact density tightens rows.',
+    tileLayout: 'full',
     variants: [
       {
-        label: 'Table',
+        label: 'Invoices & clients',
         html: `<div class="og-table-wrap" style="width: 100%">
   <table class="og-table">
-    <thead><tr><th>Invoice</th><th>Client</th><th>Status</th><th class="og-table__num">Amount</th></tr></thead>
+    <thead>
+      <tr>
+        <th>Invoice</th>
+        <th>Client</th>
+        <th>Plan</th>
+        <th>Status</th>
+        <th class="og-table__num">Amount</th>
+      </tr>
+    </thead>
     <tbody>
-      <tr><td>#1042</td><td>Acme Ltd</td><td><span class="og-badge og-badge--warning">Pending</span></td><td class="og-table__num">₹4,200</td></tr>
-      <tr><td>#1041</td><td>Northwind</td><td><span class="og-badge og-badge--success">Paid</span></td><td class="og-table__num">₹12,800</td></tr>
-      <tr><td>#1040</td><td>Globex</td><td><span class="og-badge og-badge--danger">Overdue</span></td><td class="og-table__num">₹2,150</td></tr>
+      <tr>
+        <td>#1042</td>
+        <td><span style="display: inline-flex; align-items: center; gap: 0.5rem"><span class="og-avatar og-avatar--sm"><img src="/images/avatar-1.jpg" alt="Asha Rao" /></span>Acme Ltd</span></td>
+        <td>Team</td>
+        <td><span class="og-badge og-badge--warning">Pending</span></td>
+        <td class="og-table__num">₹4,200</td>
+      </tr>
+      <tr>
+        <td>#1041</td>
+        <td><span style="display: inline-flex; align-items: center; gap: 0.5rem"><span class="og-avatar og-avatar--sm"><img src="/images/avatar-2.jpg" alt="Omkar Lande" /></span>Northwind</span></td>
+        <td>Enterprise</td>
+        <td><span class="og-badge og-badge--success">Paid</span></td>
+        <td class="og-table__num">₹12,800</td>
+      </tr>
+      <tr>
+        <td>#1040</td>
+        <td><span style="display: inline-flex; align-items: center; gap: 0.5rem"><span class="og-avatar og-avatar--sm"><img src="/images/avatar-3.jpg" alt="Lena Park" /></span>Globex</span></td>
+        <td>Pro</td>
+        <td><span class="og-badge og-badge--danger">Overdue</span></td>
+        <td class="og-table__num">₹2,150</td>
+      </tr>
+      <tr>
+        <td>#1039</td>
+        <td><span style="display: inline-flex; align-items: center; gap: 0.5rem"><span class="og-avatar og-avatar--sm"><img src="/images/avatar-4.jpg" alt="Sam Ito" /></span>Studio Nord</span></td>
+        <td>Team</td>
+        <td><span class="og-badge og-badge--accent">Draft</span></td>
+        <td class="og-table__num">₹6,400</td>
+      </tr>
     </tbody>
   </table>
 </div>`,
@@ -611,6 +812,7 @@ toast('Invoice sent', { variant: 'success', description: 'Acme Ltd will get it i
     title: 'Pagination',
     group: 'Navigation & data',
     summary: 'Page links in a labelled nav with the current page marked.',
+    tileLayout: 'grid',
     variants: [
       {
         label: 'Pagination',
@@ -637,33 +839,111 @@ toast('Invoice sent', { variant: 'success', description: 'Acme Ltd will get it i
     slug: 'marquee',
     title: 'Marquee',
     group: 'Motion & layout',
-    summary: 'An endless row of logos, quotes or cards. Pauses on hover and focus, rests under reduced motion.',
+    summary: 'An endless row of testimonials, logos or cards. Pauses on hover and focus, rests under reduced motion.',
+    tileLayout: 'wide',
     variants: [
       {
-        label: 'Logos with a pause button',
-        html: `<div style="display: grid; gap: 0.75rem; width: 100%">
-  <div class="og-marquee" id="{id}-row" style="--og-marquee-duration: 24s">
+        label: 'Testimonial cards with a pause button',
+        html: `<div style="display: grid; gap: 0.875rem; width: 100%">
+  <div class="og-marquee" id="{id}-row" style="--og-marquee-duration: 28s">
     <ul class="og-marquee__track">
-      <li><span class="og-badge og-badge--1">Acme Ltd</span></li>
-      <li><span class="og-badge og-badge--2">Northwind</span></li>
-      <li><span class="og-badge og-badge--3">Globex</span></li>
-      <li><span class="og-badge og-badge--4">Initech</span></li>
-      <li><span class="og-badge og-badge--5">Umbrella</span></li>
-      <li><span class="og-badge og-badge--6">Hooli</span></li>
+      <li>
+        <article class="og-card" style="width: 16rem">
+          <div style="display: flex; align-items: center; gap: 0.625rem">
+            <span class="og-avatar og-avatar--sm"><img src="/images/avatar-1.jpg" alt="Asha Rao" /></span>
+            <div><strong style="display: block; font-size: 0.8125rem">Asha Rao</strong><span style="font-size: 0.75rem; color: var(--og-color-text-muted)">Design Lead</span></div>
+          </div>
+          <p class="og-card__description">“Switched our entire app to Claymorphism in one afternoon.”</p>
+        </article>
+      </li>
+      <li>
+        <article class="og-card" style="width: 16rem">
+          <div style="display: flex; align-items: center; gap: 0.625rem">
+            <span class="og-avatar og-avatar--sm"><img src="/images/avatar-2.jpg" alt="Dev Mehta" /></span>
+            <div><strong style="display: block; font-size: 0.8125rem">Dev Mehta</strong><span style="font-size: 0.75rem; color: var(--og-color-text-muted)">Staff Engineer</span></div>
+          </div>
+          <p class="og-card__description">“Zero runtime CSS and native dialogs out of the box.”</p>
+        </article>
+      </li>
+      <li>
+        <article class="og-card" style="width: 16rem">
+          <div style="display: flex; align-items: center; gap: 0.625rem">
+            <span class="og-avatar og-avatar--sm"><img src="/images/avatar-3.jpg" alt="Lena Park" /></span>
+            <div><strong style="display: block; font-size: 0.8125rem">Lena Park</strong><span style="font-size: 0.75rem; color: var(--og-color-text-muted)">Product Designer</span></div>
+          </div>
+          <p class="og-card__description">“Liquid glass and Aurora look effortlessly crisp.”</p>
+        </article>
+      </li>
     </ul>
     <ul class="og-marquee__track" aria-hidden="true">
-      <li><span class="og-badge og-badge--1">Acme Ltd</span></li>
-      <li><span class="og-badge og-badge--2">Northwind</span></li>
-      <li><span class="og-badge og-badge--3">Globex</span></li>
-      <li><span class="og-badge og-badge--4">Initech</span></li>
-      <li><span class="og-badge og-badge--5">Umbrella</span></li>
-      <li><span class="og-badge og-badge--6">Hooli</span></li>
+      <li>
+        <article class="og-card" style="width: 16rem">
+          <div style="display: flex; align-items: center; gap: 0.625rem">
+            <span class="og-avatar og-avatar--sm"><img src="/images/avatar-1.jpg" alt="" /></span>
+            <div><strong style="display: block; font-size: 0.8125rem">Asha Rao</strong><span style="font-size: 0.75rem; color: var(--og-color-text-muted)">Design Lead</span></div>
+          </div>
+          <p class="og-card__description">“Switched our entire app to Claymorphism in one afternoon.”</p>
+        </article>
+      </li>
+      <li>
+        <article class="og-card" style="width: 16rem">
+          <div style="display: flex; align-items: center; gap: 0.625rem">
+            <span class="og-avatar og-avatar--sm"><img src="/images/avatar-2.jpg" alt="" /></span>
+            <div><strong style="display: block; font-size: 0.8125rem">Dev Mehta</strong><span style="font-size: 0.75rem; color: var(--og-color-text-muted)">Staff Engineer</span></div>
+          </div>
+          <p class="og-card__description">“Zero runtime CSS and native dialogs out of the box.”</p>
+        </article>
+      </li>
+      <li>
+        <article class="og-card" style="width: 16rem">
+          <div style="display: flex; align-items: center; gap: 0.625rem">
+            <span class="og-avatar og-avatar--sm"><img src="/images/avatar-3.jpg" alt="" /></span>
+            <div><strong style="display: block; font-size: 0.8125rem">Lena Park</strong><span style="font-size: 0.75rem; color: var(--og-color-text-muted)">Product Designer</span></div>
+          </div>
+          <p class="og-card__description">“Liquid glass and Aurora look effortlessly crisp.”</p>
+        </article>
+      </li>
     </ul>
   </div>
   <div><button class="og-button og-button--sm" data-og-pause="{id}-row" aria-pressed="false">Pause</button></div>
 </div>`,
       },
+      {
+        label: 'Logos row',
+        html: `<div class="og-marquee" style="--og-marquee-duration: 22s; width: 100%">
+  <ul class="og-marquee__track">
+    <li><span class="og-badge og-badge--1">Acme Ltd</span></li>
+    <li><span class="og-badge og-badge--2">Northwind</span></li>
+    <li><span class="og-badge og-badge--3">Globex</span></li>
+    <li><span class="og-badge og-badge--4">Initech</span></li>
+    <li><span class="og-badge og-badge--5">Umbrella</span></li>
+    <li><span class="og-badge og-badge--6">Hooli</span></li>
+  </ul>
+  <ul class="og-marquee__track" aria-hidden="true">
+    <li><span class="og-badge og-badge--1">Acme Ltd</span></li>
+    <li><span class="og-badge og-badge--2">Northwind</span></li>
+    <li><span class="og-badge og-badge--3">Globex</span></li>
+    <li><span class="og-badge og-badge--4">Initech</span></li>
+    <li><span class="og-badge og-badge--5">Umbrella</span></li>
+    <li><span class="og-badge og-badge--6">Hooli</span></li>
+  </ul>
+</div>`,
+      },
     ],
+    tileHtml: `<div class="og-marquee" style="--og-marquee-duration: 20s; width: 100%">
+  <ul class="og-marquee__track">
+    <li><span class="og-badge og-badge--1">Acme Ltd</span></li>
+    <li><span class="og-badge og-badge--2">Northwind</span></li>
+    <li><span class="og-badge og-badge--3">Globex</span></li>
+    <li><span class="og-badge og-badge--4">Initech</span></li>
+  </ul>
+  <ul class="og-marquee__track" aria-hidden="true">
+    <li><span class="og-badge og-badge--1">Acme Ltd</span></li>
+    <li><span class="og-badge og-badge--2">Northwind</span></li>
+    <li><span class="og-badge og-badge--3">Globex</span></li>
+    <li><span class="og-badge og-badge--4">Initech</span></li>
+  </ul>
+</div>`,
     react: `import { Marquee, Badge, Button } from '@og-ui/react';
 
 const [paused, setPaused] = useState(false);
@@ -681,13 +961,26 @@ const [paused, setPaused] = useState(false);
     title: 'Number ticker',
     group: 'Motion & layout',
     summary: 'A figure that counts up once when it scrolls into view. Keeps prefixes, units and separators.',
+    tileLayout: 'wide',
     variants: [
       {
-        label: 'Figures',
-        html: `<div style="display: flex; gap: 2.5rem; flex-wrap: wrap; font-size: 2rem; font-weight: 600">
-  <span class="og-ticker" data-og-ticker>₹12,800</span>
-  <span class="og-ticker" data-og-ticker>99.9%</span>
-  <span class="og-ticker" data-og-ticker>392 pairs</span>
+        label: 'KPI figures',
+        html: `<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1rem; width: 100%">
+  <article class="og-card">
+    <span class="og-label">Monthly revenue</span>
+    <span class="og-ticker" data-og-ticker style="font-size: 1.75rem; font-weight: 700">₹12,800</span>
+    <span class="og-badge og-badge--success">+14.2%</span>
+  </article>
+  <article class="og-card">
+    <span class="og-label">Uptime SLA</span>
+    <span class="og-ticker" data-og-ticker style="font-size: 1.75rem; font-weight: 700">99.9%</span>
+    <span class="og-badge og-badge--accent">Global</span>
+  </article>
+  <article class="og-card">
+    <span class="og-label">WCAG AA pairs</span>
+    <span class="og-ticker" data-og-ticker style="font-size: 1.75rem; font-weight: 700">392 pairs</span>
+    <span class="og-badge og-badge--3">Verified</span>
+  </article>
 </div>`,
       },
     ],
@@ -705,21 +998,40 @@ const [paused, setPaused] = useState(false);
     title: 'Spotlight',
     group: 'Motion & layout',
     summary: 'A soft accent light that follows the pointer across a card or any surface.',
+    tileLayout: 'wide',
     variants: [
       {
         label: 'Cards (move the pointer over them)',
-        html: `<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; width: 100%">
+        html: `<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; width: 100%">
+  <article class="og-card og-spotlight">
+    <img class="og-card__media" src="/images/studio-workspace.jpg" alt="Minimalist sunlit design studio workspace" />
+    <header class="og-card__header">
+      <span class="og-badge og-badge--accent" style="align-self: flex-start">Theme contract</span>
+      <h3 class="og-card__title">Seven themes, one CSS API</h3>
+      <p class="og-card__description">One attribute switches every component surface, shadow and motion curve.</p>
+    </header>
+  </article>
+  <article class="og-card og-spotlight">
+    <img class="og-card__media" src="/images/architecture-minimal.jpg" alt="Minimalist concrete and curved glass pavilion" />
+    <header class="og-card__header">
+      <span class="og-badge og-badge--3" style="align-self: flex-start">Zero runtime</span>
+      <h3 class="og-card__title">3 KB of progressive script</h3>
+      <p class="og-card__description">Menus, tabs, sliders and toasts work natively; CSS handles the rest.</p>
+    </header>
+  </article>
+</div>`,
+      },
+    ],
+    tileHtml: `<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0.75rem; width: 100%">
   <article class="og-card og-spotlight">
     <h3 class="og-card__title">Seven themes</h3>
     <p class="og-card__description">One attribute switches every component.</p>
   </article>
   <article class="og-card og-spotlight">
-    <h3 class="og-card__title">3 KB of script</h3>
-    <p class="og-card__description">Menus, tabs, sliders and toasts. The rest is CSS.</p>
+    <h3 class="og-card__title">3 KB script</h3>
+    <p class="og-card__description">Menus, tabs, sliders and toasts.</p>
   </article>
 </div>`,
-      },
-    ],
     react: `import { Card } from '@og-ui/react';
 
 <Card spotlight title="Seven themes" description="One attribute switches every component." />`,
@@ -733,18 +1045,33 @@ const [paused, setPaused] = useState(false);
     title: 'Border beam',
     group: 'Motion & layout',
     summary: 'A light that travels round a border in the accent colour, for the one thing a page wants noticed.',
+    tileLayout: 'grid',
     variants: [
       {
         label: 'Pricing tier',
-        html: `<article class="og-card og-beam" style="max-width: 20rem">
+        html: `<article class="og-card og-beam" style="max-width: 21rem">
+  <img class="og-card__media" src="/images/abstract-glass.jpg" alt="Sculptural translucent glass spheres" />
   <header class="og-card__header">
-    <h3 class="og-card__title">Team</h3>
+    <div style="display: flex; align-items: center; justify-content: space-between">
+      <h3 class="og-card__title">Team Pro</h3>
+      <span class="og-badge og-badge--accent og-badge--solid">Most popular</span>
+    </div>
+    <p class="og-card__description">₹2,400 / month · 10 seats &amp; custom themes</p>
+  </header>
+  <footer class="og-card__footer"><button class="og-button og-button--primary og-button--block og-button--shine">Choose Team Pro</button></footer>
+</article>`,
+      },
+    ],
+    tileHtml: `<article class="og-card og-beam" style="width: 100%">
+  <header class="og-card__header">
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem">
+      <h3 class="og-card__title">Team Pro</h3>
+      <span class="og-badge og-badge--accent og-badge--solid">Popular</span>
+    </div>
     <p class="og-card__description">₹2,400 a month for 10 seats</p>
   </header>
   <footer class="og-card__footer"><button class="og-button og-button--primary og-button--block">Choose Team</button></footer>
 </article>`,
-      },
-    ],
     react: `import { Card } from '@og-ui/react';
 
 <Card beam title="Team" description="₹2,400 a month for 10 seats" />`,
@@ -757,36 +1084,62 @@ const [paused, setPaused] = useState(false);
     slug: 'bento',
     title: 'Bento grid',
     group: 'Motion & layout',
-    summary: 'A feature grid of unequal tiles: wide, tall and large cards on four columns, stacking on phones.',
+    summary: 'A feature grid of unequal tiles: wide, tall and large cards on four columns, adapting cleanly to container width.',
+    tileLayout: 'full',
     variants: [
       {
         label: 'Features',
         html: `<div class="og-bento" style="width: 100%">
   <article class="og-card og-bento__item og-bento__item--large og-spotlight">
-    <h3 class="og-card__title">Seven themes, one markup</h3>
-    <p class="og-card__description">Clean, glass, liquid glass, neumorphism, clay, brutal and aurora.</p>
+    <img class="og-card__media" src="/images/abstract-glass.jpg" alt="Sculptural translucent glass spheres" />
+    <header class="og-card__header">
+      <span class="og-badge og-badge--accent" style="align-self: flex-start">7 Design Systems</span>
+      <h3 class="og-card__title">Seven themes, one markup</h3>
+      <p class="og-card__description">Clean SaaS, Glassmorphism 2.0, Liquid glass, Neumorphism, Claymorphism, Neubrutalism and Aurora — switchable with one attribute.</p>
+    </header>
+    <footer class="og-card__footer" style="margin-top: auto">
+      <button class="og-button og-button--primary og-button--sm">Explore themes</button>
+    </footer>
   </article>
   <article class="og-card og-bento__item og-bento__item--wide">
-    <h3 class="og-card__title">Light and dark</h3>
-    <p class="og-card__description">Follows the system or a data-og-mode attribute.</p>
+    <img class="og-card__media" src="/images/hero-mountain.jpg" alt="Nordic mountain landscape under twilight sky" style="aspect-ratio: 21 / 9" />
+    <header class="og-card__header">
+      <h3 class="og-card__title">Light, dark and any backdrop</h3>
+      <p class="og-card__description">Follows OS preference or data-og-mode, with built-in photo, grid, dot and grain backdrops.</p>
+    </header>
   </article>
   <article class="og-card og-bento__item">
-    <h3 class="og-card__title">AA contrast</h3>
-    <p class="og-card__description"><span class="og-ticker" data-og-ticker>392</span> pairs checked.</p>
+    <header class="og-card__header">
+      <h3 class="og-card__title">AA contrast</h3>
+      <p class="og-card__description"><strong style="font-size: 1.375rem; color: var(--og-color-text)"><span class="og-ticker" data-og-ticker>392</span></strong> pairs verified.</p>
+    </header>
+    <progress class="og-progress" value="100" max="100" aria-label="WCAG AA contrast coverage"></progress>
   </article>
   <article class="og-card og-bento__item">
-    <h3 class="og-card__title">Any accent</h3>
-    <p class="og-card__description">One --og-accent re-tints every theme.</p>
+    <header class="og-card__header">
+      <h3 class="og-card__title">Built for teams</h3>
+      <p class="og-card__description">Any --og-accent re-tints every theme.</p>
+    </header>
+    <div class="og-avatar-group" style="margin-top: auto">
+      <span class="og-avatar og-avatar--sm"><img src="/images/avatar-1.jpg" alt="Asha Rao" /></span>
+      <span class="og-avatar og-avatar--sm"><img src="/images/avatar-2.jpg" alt="Omkar Lande" /></span>
+      <span class="og-avatar og-avatar--sm"><img src="/images/avatar-3.jpg" alt="Lena Park" /></span>
+      <span class="og-avatar og-avatar--sm"><img src="/images/avatar-4.jpg" alt="Sam Ito" /></span>
+    </div>
   </article>
 </div>`,
       },
     ],
-    react: `import { Bento, BentoItem } from '@og-ui/react';
+    react: `import { Bento, BentoItem, Badge, Button } from '@og-ui/react';
 
 <Bento>
-  <BentoItem size="large" spotlight title="Seven themes, one markup" />
+  <BentoItem size="large" spotlight title="Seven themes, one markup">
+    <img className="og-card__media" src="/images/abstract-glass.jpg" alt="Glass spheres" />
+    Clean, glass, liquid glass, neumorphism, clay, brutal and aurora.
+  </BentoItem>
   <BentoItem size="wide" title="Light and dark" />
   <BentoItem title="AA contrast" />
+  <BentoItem title="Any accent" />
 </Bento>`,
     keyboard: ['Tiles keep source order for screen readers and the keyboard; grid-auto-flow: dense only fills visual gaps, so write tiles in reading order.'],
   },
