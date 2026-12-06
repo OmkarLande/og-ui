@@ -1,5 +1,15 @@
 # @og-ui/cli
 
+## 0.2.0
+
+### Minor Changes
+
+- 8ea82b9: Six new components and a button variant, all reading the theme contract and resting under `prefers-reduced-motion`: Marquee (pauses on hover, focus and a `data-og-pause` button), Number ticker (counts up once to the figure in the markup), Spotlight (a pointer light, mouse and pen only), Border beam, Bento grid and Kbd, plus `og-button--shine`. og-ui.js adds the spotlight, ticker and pause behaviours and exports `parseTicker`. React: `Marquee`, `Ticker`, `Kbd`, `Bento`, `BentoItem`, and `shine`, `spotlight` and `beam` props on `Button` and `Card`. The registry and the CLI ship the new items.
+
+### Patch Changes
+
+- Core: opt-in table column sorting (`.og-table__sort` buttons with `aria-sort`) and per-column search (`data-og-filter`, `data-og-filter-col`), exported as `sortTable` and `filterTable`; a themed select dropdown where `appearance: base-select` is supported; switch, slider, checkbox and radio follow `data-og-density`; dialog spacing, title alignment and a blurred backdrop; alert and toast follow the active theme. MCP: server title, website and icons. Every package now ships a README, with OmkarLande as author.
+
 ## 0.1.1
 
 ### Patch Changes

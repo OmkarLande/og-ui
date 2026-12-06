@@ -1,5 +1,14 @@
 # @og-ui/mcp
 
+## 0.1.2
+
+### Patch Changes
+
+- Core: opt-in table column sorting (`.og-table__sort` buttons with `aria-sort`) and per-column search (`data-og-filter`, `data-og-filter-col`), exported as `sortTable` and `filterTable`; a themed select dropdown where `appearance: base-select` is supported; switch, slider, checkbox and radio follow `data-og-density`; dialog spacing, title alignment and a blurred backdrop; alert and toast follow the active theme. MCP: server title, website and icons. Every package now ships a README, with OmkarLande as author.
+- Updated dependencies
+- Updated dependencies [8ea82b9]
+  - @og-ui/cli@0.2.0
+
 ## 0.1.1
 
 ### Patch Changes

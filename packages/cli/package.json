@@ -1,6 +1,6 @@
 {
   "name": "@og-ui/cli",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "The ogui command: add OG UI components and themes to your project.",
   "license": "MIT",
   "author": "OmkarLande",
