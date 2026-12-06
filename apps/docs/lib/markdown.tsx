@@ -1,10 +1,12 @@
 // A tiny Markdown renderer for our own guide strings: ## headings, paragraphs, - lists,
-// ``` fences, `code` and **bold**. Not for untrusted input.
+// ``` fences, `code`, **bold** and [links](/path). Not for untrusted input.
 import { Fragment, type ReactNode } from 'react';
 import { CodeBlock } from '../components/code-block';
 
 function inline(text: string): ReactNode[] {
-  return text.split(/(`[^`]+`|\*\*[^*]+\*\*)/g).map((part, i) => {
+  return text.split(/(`[^`]+`|\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g).map((part, i) => {
+    const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    if (link) return <a key={i} href={link[2]}>{link[1]}</a>;
     if (part.startsWith('`') && part.endsWith('`')) return <code key={i}>{part.slice(1, -1)}</code>;
     if (part.startsWith('**') && part.endsWith('**')) return <strong key={i}>{part.slice(2, -2)}</strong>;
     return <Fragment key={i}>{part}</Fragment>;

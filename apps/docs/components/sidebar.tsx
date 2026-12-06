@@ -19,6 +19,7 @@ export function Sidebar() {
       <ul>
         {link('/docs/installation/', 'Installation')}
         {link('/docs/theming/', 'Theming')}
+        {link('/docs/theming/contract/', 'Theme contract')}
       </ul>
       {groups.map((g) => (
         <div key={g}>

@@ -1,5 +1,5 @@
 import { defineTheme } from '../contract.js';
-import { accent, accentContrast, accentGlow, fonts, noGlow, palettes, status } from '../shared.js';
+import { accent, accentContrast, accentGlow, fonts, noGlow, palettes, status, divider, scrim } from '../shared.js';
 
 /** The default: crisp, quiet SaaS. Hairline borders, tiny shadows. */
 export default defineTheme({
@@ -28,7 +28,8 @@ export default defineTheme({
         text: '#0a0a0b',
         onTint: '#0a0a0b',
         textMuted: '#62626d',
-        border: '#e4e4e7',
+        divider,
+        scrim,
         accent: accent('#4f46e5'),
         accentContrast: accentContrast('#ffffff'),
         accentBorder: 'transparent',
@@ -72,7 +73,8 @@ export default defineTheme({
         text: '#fafafa',
         onTint: '#fafafa',
         textMuted: '#a1a1aa',
-        border: '#27272a',
+        divider,
+        scrim,
         accent: accent('#818cf8'),
         accentContrast: accentContrast('#0b0b1a'),
         accentBorder: 'transparent',

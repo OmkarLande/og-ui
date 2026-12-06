@@ -24,7 +24,7 @@
   @include enter;
 
   &::backdrop {
-    background: color-mix(in oklab, var(--og-color-bg) 35%, rgb(0 0 0 / 0.45));
+    background: var(--og-color-scrim);
     transition:
       opacity var(--og-motion-duration) var(--og-easing),
       overlay var(--og-motion-duration) allow-discrete,

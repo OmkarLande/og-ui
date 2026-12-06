@@ -1,5 +1,5 @@
 import { defineTheme } from '../contract.js';
-import { accent, accentContrast, accentGlow, fonts, noGlow, palettes, status } from '../shared.js';
+import { accent, accentContrast, accentGlow, fonts, noGlow, palettes, status, divider, scrim } from '../shared.js';
 
 /**
  * Neumorphism / Soft UI: everything is carved from one material. Shape comes from a light
@@ -35,7 +35,8 @@ export default defineTheme({
         text: '#1f2633',
         onTint: '#1f2633',
         textMuted: '#59647a',
-        border: 'transparent',
+        divider,
+        scrim,
         accent: accent('#4f5dff'),
         accentContrast: accentContrast('#ffffff'),
         accentBorder: 'transparent',
@@ -79,7 +80,8 @@ export default defineTheme({
         text: '#e8ecf3',
         onTint: '#e8ecf3',
         textMuted: '#a7b0c0',
-        border: 'transparent',
+        divider,
+        scrim,
         accent: accent('#7c87ff'),
         accentContrast: accentContrast('#10122a'),
         accentBorder: 'transparent',

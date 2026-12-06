@@ -16,7 +16,7 @@
   font-family: var(--og-font);
 
   details + details {
-    border-top: 1px solid color-mix(in oklab, var(--og-color-text) 10%, transparent);
+    border-top: 1px solid var(--og-color-divider);
   }
 
   summary {

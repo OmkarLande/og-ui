@@ -73,6 +73,6 @@
     width: 100%;
     margin: 0.25rem 0;
     border: 0;
-    border-top: 1px solid color-mix(in oklab, var(--og-color-text) 12%, transparent);
+    border-top: 1px solid var(--og-color-divider);
   }
 }

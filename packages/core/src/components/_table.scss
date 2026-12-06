@@ -39,7 +39,7 @@
   }
 
   tbody tr {
-    border-top: 1px solid color-mix(in oklab, var(--og-color-text) 9%, transparent);
+    border-top: 1px solid var(--og-color-divider);
     transition: background-color var(--og-motion-duration) var(--og-easing);
 
     &:hover {

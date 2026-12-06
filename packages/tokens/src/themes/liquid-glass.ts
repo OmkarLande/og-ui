@@ -1,5 +1,5 @@
 import { defineTheme } from '../contract.js';
-import { accent, accentContrast, accentGlow, fonts, noGlow, palettes, status } from '../shared.js';
+import { accent, accentContrast, accentGlow, fonts, noGlow, palettes, status, divider, scrim } from '../shared.js';
 
 /**
  * Liquid glass: thicker, wetter glass with a specular edge and springy motion.
@@ -32,7 +32,8 @@ export default defineTheme({
         text: '#0b0f17',
         onTint: '#0b0f17',
         textMuted: '#4a5466',
-        border: 'rgba(255, 255, 255, 0.6)',
+        divider,
+        scrim,
         accent: accent('#0071e3'),
         accentContrast: accentContrast('#ffffff'),
         accentBorder: 'transparent',
@@ -79,7 +80,8 @@ export default defineTheme({
         text: '#f8fafc',
         onTint: '#f8fafc',
         textMuted: '#a5b0c2',
-        border: 'rgba(255, 255, 255, 0.18)',
+        divider,
+        scrim,
         accent: accent('#0071e3'),
         accentContrast: accentContrast('#ffffff'),
         accentBorder: 'transparent',

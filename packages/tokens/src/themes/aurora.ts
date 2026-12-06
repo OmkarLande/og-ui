@@ -1,5 +1,5 @@
 import { defineTheme } from '../contract.js';
-import { accent, accentContrast, accentGlow, fonts, noGlow, palettes, status } from '../shared.js';
+import { accent, accentContrast, accentGlow, fonts, noGlow, palettes, status, divider, scrim } from '../shared.js';
 
 /** Aurora / mesh gradient: luminous colour fields behind soft, tinted milky panels. */
 export default defineTheme({
@@ -31,7 +31,8 @@ export default defineTheme({
         text: '#1e1b4b',
         onTint: '#1e1b4b',
         textMuted: '#55527a',
-        border: 'rgba(99, 102, 241, 0.18)',
+        divider,
+        scrim,
         accent: accent('#7c3aed'),
         accentContrast: accentContrast('#ffffff'),
         accentBorder: 'transparent',
@@ -78,7 +79,8 @@ export default defineTheme({
         text: '#ede9fe',
         onTint: '#ede9fe',
         textMuted: '#a9a5cc',
-        border: 'rgba(167, 139, 250, 0.2)',
+        divider,
+        scrim,
         accent: accent('#a78bfa'),
         accentContrast: accentContrast('#1a1033'),
         accentBorder: 'transparent',

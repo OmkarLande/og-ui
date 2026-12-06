@@ -1,5 +1,5 @@
 import { defineTheme } from '../contract.js';
-import { accent, accentContrast, accentGlow, fonts, noGlow, palettes, status } from '../shared.js';
+import { accent, accentContrast, accentGlow, fonts, noGlow, palettes, status, divider, scrim } from '../shared.js';
 
 /** Claymorphism: puffy, rounded, toy-like shapes with an inner sheen and a soft drop shadow. */
 export default defineTheme({
@@ -28,7 +28,8 @@ export default defineTheme({
         text: '#2e2450',
         onTint: '#2e2450',
         textMuted: '#6c6290',
-        border: 'transparent',
+        divider,
+        scrim,
         accent: accent('#7c3aed'),
         accentContrast: accentContrast('#ffffff'),
         accentBorder: 'transparent',
@@ -74,7 +75,8 @@ export default defineTheme({
         text: '#efeaff',
         onTint: '#efeaff',
         textMuted: '#aba3cb',
-        border: 'transparent',
+        divider,
+        scrim,
         accent: accent('#a78bfa'),
         accentContrast: accentContrast('#1b1033'),
         accentBorder: 'transparent',

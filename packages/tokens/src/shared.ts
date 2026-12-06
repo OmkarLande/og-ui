@@ -30,3 +30,9 @@ export const palettes = {
   light: ['#2563eb', '#db2777', '#059669', '#d97706', '#7c3aed', '#0891b2'],
   dark: ['#60a5fa', '#f472b6', '#34d399', '#fbbf24', '#a78bfa', '#22d3ee'],
 } as const;
+
+/** Default divider: a faint line in the text colour, so it shows on any surface. */
+export const divider = 'color-mix(in oklab, var(--og-color-text) 10%, transparent)';
+
+/** Default modal scrim: the page colour over a dark veil, readable in both modes. */
+export const scrim = 'color-mix(in oklab, var(--og-color-bg) 35%, rgb(0 0 0 / 0.45))';

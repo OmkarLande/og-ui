@@ -14,6 +14,7 @@ interface Entry {
 const entries: Entry[] = [
   { title: 'Installation', group: 'Guide', summary: 'CLI, shadcn, npm, React and Next.js', href: '/docs/installation/' },
   { title: 'Theming', group: 'Guide', summary: 'The theme contract, every token, writing a theme', href: '/docs/theming/' },
+  { title: 'Theme contract', group: 'Guide', summary: 'Every --og-* token (v1.0) and the stability promise', href: '/docs/theming/contract/' },
   ...components.map((c) => ({ title: c.title, group: c.group, summary: c.summary, href: `/docs/components/${c.slug}/` })),
 ];
 

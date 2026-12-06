@@ -1,4 +1,9 @@
 // Guide pages as Markdown, shared by the pages (lib/markdown.tsx) and /llms-full.txt.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+/** The contract reference lives in the repo's docs/ folder, read at build time. */
+export const contract = readFileSync(join(process.cwd(), '../../docs/theme-contract.md'), 'utf8');
 
 export const installation = `
 OG UI is CSS classes that read a theme contract, plus a 3 KB script for the few behaviours HTML can't do alone. Pick one way in.
@@ -273,7 +278,7 @@ Components never read raw colours or shadows. They read semantic roles from one 
 
 ## The contract
 
-A theme has a **feel**, shared by both modes, and a **light** and **dark** mode.
+A theme has a **feel**, shared by both modes, and a **light** and **dark** mode. The contract is frozen at v1.0: within 1.x tokens are only added, never removed or renamed. [The contract reference](/docs/theming/contract/) lists every token with its CSS variable, an example and the full stability promise.
 
 **Colour roles** (per mode): \`bg\`, \`bgImage\`, \`bgSize\`, \`text\`, \`textMuted\`, \`onTint\`, \`border\`, \`accent\`, \`accentContrast\`, \`accentBorder\`, \`focusRing\`, \`success\`, \`warning\`, \`danger\`, and a six-colour \`palette\` for tags, avatars, charts and tinted cards.
 
@@ -292,7 +297,7 @@ A theme is one TypeScript file. \`defineTheme\` type-checks it against the contr
 \`\`\`ts
 // packages/tokens/src/themes/paper.ts
 import { defineTheme } from '../contract.js';
-import { accent, accentContrast, fonts, noGlow, palettes, status } from '../shared.js';
+import { accent, accentContrast, divider, fonts, noGlow, palettes, scrim, status } from '../shared.js';
 
 export default defineTheme({
   name: 'paper',
@@ -316,7 +321,7 @@ export default defineTheme({
       color: {
         bg: '#fbf7ee', bgImage: 'none', bgSize: 'auto',
         text: '#1c1917', onTint: '#1c1917', textMuted: '#57534e',
-        border: '#1c1917',
+        divider, scrim,
         accent: accent('#b45309'), accentContrast: accentContrast('#ffffff'),
         accentBorder: '#1c1917', focusRing: accent('#b45309'),
         ...status.light, palette: [...palettes.light],

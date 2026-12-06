@@ -1,5 +1,5 @@
 import { defineTheme } from '../contract.js';
-import { accent, accentContrast, accentGlow, fonts, noGlow, palettes, status } from '../shared.js';
+import { accent, accentContrast, accentGlow, fonts, noGlow, palettes, status, divider, scrim } from '../shared.js';
 
 /**
  * Neubrutalism: thick outlines, hard offset shadows, loud colour. Pressing a control
@@ -32,7 +32,8 @@ export default defineTheme({
         text: '#0a0a0a',
         onTint: '#0a0a0a',
         textMuted: '#3f3f46',
-        border: '#0a0a0a',
+        divider,
+        scrim,
         accent: accent('#ffd23f'),
         accentContrast: accentContrast('#0a0a0a'),
         accentBorder: '#0a0a0a',
@@ -77,7 +78,8 @@ export default defineTheme({
         text: '#fafafa',
         onTint: '#0a0a0a',
         textMuted: '#d4d4d8',
-        border: '#fafafa',
+        divider,
+        scrim,
         accent: accent('#ffd23f'),
         accentContrast: accentContrast('#0a0a0a'),
         accentBorder: '#fafafa',

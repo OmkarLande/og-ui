@@ -1,7 +1,7 @@
 // /llms.txt (an index, llmstxt.org format) and /llms-full.txt (everything in one file).
 import { themes } from '@og-ui/tokens';
 import { components, groups, withIds } from './components';
-import { installation, theming } from './guides';
+import { contract, installation, theming } from './guides';
 
 const SITE = 'https://ui.ogom.in';
 
@@ -22,6 +22,7 @@ export function llmsIndex() {
 
 - [Installation](${SITE}/docs/installation/): CLI (npx @og-ui/cli), shadcn CLI, npm, React and Next.js
 - [Theming](${SITE}/docs/theming/): the theme contract, every token, writing your own theme
+- [Theme contract v1.0](${SITE}/docs/theming/contract/): every --og-* token with its purpose and an example, the 1.x stability promise, how to write a theme
 - [Full docs in one file](${SITE}/llms-full.txt): every component's markup, React usage and keyboard notes
 
 ${groups
@@ -69,6 +70,8 @@ ${[...c.keyboard, ...(c.notes ?? [])].map((k) => `- ${k}`).join('\n')}`,
 ${installation}
 # Theming
 ${theming}
+# Theme contract
+${contract}
 # Components
 
 ${docs}

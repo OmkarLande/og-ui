@@ -10,7 +10,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SURFACES, type ModeTokens, type Theme } from '../src/contract.js';
+import { CONTRACT_VERSION, SURFACES, type ModeTokens, type Theme } from '../src/contract.js';
 import { themes } from '../src/themes/index.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -162,7 +162,7 @@ function derivedCss(): string {
 }
 
 const header = (what: string) =>
-  `/*! OG UI tokens: ${what}. Generated from packages/tokens/src. Do not edit by hand. */\n\n`;
+  `/*! OG UI tokens: ${what}. Theme contract v${CONTRACT_VERSION}. Generated from packages/tokens/src. Do not edit by hand. */\n\n`;
 
 // ---------------------------------------------------------------------------
 
@@ -191,7 +191,12 @@ for (const t of themes) {
 writeFileSync(
   join(dist, 'themes.json'),
   JSON.stringify(
-    { $schema: 'og-ui/theme-contract@1', default: themes[0]?.name, themes },
+    {
+      $schema: `og-ui/theme-contract@${CONTRACT_VERSION}`,
+      contractVersion: CONTRACT_VERSION,
+      default: themes[0]?.name,
+      themes,
+    },
     null,
     2,
   ) + '\n',

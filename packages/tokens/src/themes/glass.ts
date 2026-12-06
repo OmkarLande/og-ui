@@ -1,5 +1,5 @@
 import { defineTheme } from '../contract.js';
-import { accent, accentContrast, accentGlow, fonts, noGlow, palettes, status } from '../shared.js';
+import { accent, accentContrast, accentGlow, fonts, noGlow, palettes, status, divider, scrim } from '../shared.js';
 
 /**
  * Glassmorphism 2.0. Performance rule: only overlays blur. Raised and inset surfaces
@@ -33,7 +33,8 @@ export default defineTheme({
         text: '#0f172a',
         onTint: '#0f172a',
         textMuted: '#475569',
-        border: 'rgba(255, 255, 255, 0.55)',
+        divider,
+        scrim,
         accent: accent('#4f46e5'),
         accentContrast: accentContrast('#ffffff'),
         accentBorder: 'transparent',
@@ -78,7 +79,8 @@ export default defineTheme({
         text: '#e2e8f0',
         onTint: '#e2e8f0',
         textMuted: '#94a3b8',
-        border: 'rgba(255, 255, 255, 0.14)',
+        divider,
+        scrim,
         accent: accent('#818cf8'),
         accentContrast: accentContrast('#0b1020'),
         accentBorder: 'transparent',

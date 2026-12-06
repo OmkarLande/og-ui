@@ -5,9 +5,14 @@
  * contract ("a raised surface", "the accent", "the press effect"), and every theme
  * fills the contract in. Swapping themes therefore never touches component code.
  *
- * Adding a field here is a breaking change for theme authors (TypeScript will flag every
- * theme that misses it), which is exactly the point: the contract is the API.
+ * The contract is the public API between themes and components, and it is frozen at
+ * v1.0 (see docs/theme-contract.md). Within 1.x, tokens are only ever added, each with a
+ * default theme authors can reuse; nothing is removed or renamed. Removing or renaming
+ * a token needs a 2.0 release after a deprecation period.
  */
+
+/** Version of the theme contract. Minor: tokens added. Major: tokens removed or renamed. */
+export const CONTRACT_VERSION = '1.0.0';
 
 /** Any valid CSS value for the property it is used in. */
 export type Css = string;
@@ -26,8 +31,13 @@ export interface ColorTokens {
   onTint: Css;
   /** Secondary text, hints, placeholders. */
   textMuted: Css;
-  /** Hairline borders and dividers. */
-  border: Css;
+  /**
+   * Hairline dividers inside components: table rows, accordion items, menu separators.
+   * Must stay visible on every surface, even in borderless themes. Default: `divider` in shared.ts.
+   */
+  divider: Css;
+  /** Dimmed layer behind modal dialogs (`dialog::backdrop`). Default: `scrim` in shared.ts. */
+  scrim: Css;
   /** Brand / primary action colour. */
   accent: Css;
   /** Text and icons placed on the accent colour. */
@@ -36,8 +46,11 @@ export interface ColorTokens {
   accentBorder: Css;
   /** Keyboard focus ring. Must have 3:1 contrast against bg. */
   focusRing: Css;
+  /** Positive status: success alerts, toasts and badges. Text-safe on `bg` (4.5:1). */
   success: Css;
+  /** Caution status: warning alerts, toasts and badges. Text-safe on `bg` (4.5:1). */
   warning: Css;
+  /** Destructive actions and errors: danger buttons, invalid inputs, error alerts. Text-safe on `bg`. */
   danger: Css;
   /**
    * Six categorical colours for tags, avatars, chart series and tinted cards
@@ -83,6 +96,7 @@ export interface SurfaceTokens {
   highlight: Css;
 }
 
+/** The three materials every component is built from. */
 export interface SurfaceSet {
   /** Cards, buttons, anything sitting above the page. */
   raised: SurfaceTokens;
@@ -92,7 +106,7 @@ export interface SurfaceSet {
   overlay: SurfaceTokens;
 }
 
-/** Everything that changes between light and dark. */
+/** Everything that changes between light and dark. Each theme has one per `ModeName`. */
 export interface ModeTokens {
   color: ColorTokens;
   surface: SurfaceSet;
@@ -101,9 +115,22 @@ export interface ModeTokens {
 
 /** Shape and motion: shared by both modes of a theme. */
 export interface FeelTokens {
-  /** `control` is used by buttons and inputs: 'md' look for most themes, pill for liquid glass. */
-  radius: { sm: Css; md: Css; lg: Css; full: Css; control: Css };
+  /** Corner radii. */
+  radius: {
+    /** Small parts: checkboxes, tab indicators, code chips. */
+    sm: Css;
+    /** Medium parts: menu items, tooltips. */
+    md: Css;
+    /** Large containers: cards, dialogs, tables, accordions. */
+    lg: Css;
+    /** Fully round: avatars, switches, badges. Usually '9999px'. */
+    full: Css;
+    /** Buttons and inputs: the 'md' look for most themes, a pill for liquid glass. */
+    control: Css;
+  };
+  /** Width of every surface and control border, e.g. '1px'; brutalism uses '2px'. */
   borderWidth: Css;
+  /** Body font stack. */
   fontFamily: Css;
   /** Heading / display font. */
   fontFamilyDisplay: Css;
