@@ -1,5 +1,12 @@
 # @og-ui/mcp
 
+## 0.1.3
+
+### Patch Changes
+
+- Updated dependencies [5143f35]
+  - @og-ui/cli@0.3.0
+
 ## 0.1.2
 
 ### Patch Changes

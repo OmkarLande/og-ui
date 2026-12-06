@@ -1,5 +1,11 @@
 # @og-ui/core
 
+## 0.3.0
+
+### Minor Changes
+
+- 5143f35: Add site components: navbar, footer, section header, prose (with og-link), timeline, carousel and frame. Carousel gets prev/next, dots and optional autoplay in og-ui.js. React gets Navbar, Footer, Section, Prose, TextLink, Timeline, Carousel and Frame. The accent-as-text mix is now contrast-checked in every theme.
+
 ## 0.2.0
 
 ### Minor Changes
