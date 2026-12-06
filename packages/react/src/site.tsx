@@ -7,6 +7,9 @@ import {
 } from 'react';
 import { cx, useOgUI } from './util.js';
 
+// og-ui.js adds attributes to some of these elements after load (data-og-*-ready, --og-* progress variables, aria-current on dots).
+// Those elements carry suppressHydrationWarning so React does not treat that as a server/client mismatch.
+
 // Building blocks for whole pages: header, footer, section heading, long text, timeline, carousel, framed screenshots.
 // Links render as <a> by default. Pass linkComponent (for example next/link) to use your router's.
 
@@ -191,9 +194,9 @@ export interface TimelineProps extends Omit<ComponentPropsWithoutRef<'ol'>, 'chi
 export function Timeline({ items, progress, className, ...props }: TimelineProps) {
   useOgUI();
   return (
-    <ol className={cx('og-timeline', className)} data-og-timeline-progress={progress ? '' : undefined} {...props}>
+    <ol className={cx('og-timeline', className)} data-og-timeline-progress={progress ? '' : undefined} suppressHydrationWarning {...props}>
       {items.map((item, i) => (
-        <li key={i} className="og-timeline__item" aria-current={item.current ? 'step' : undefined}>
+        <li key={i} className="og-timeline__item" aria-current={item.current ? 'step' : undefined} suppressHydrationWarning>
           <span className="og-timeline__marker" aria-hidden="true" />
           <time className="og-timeline__time" dateTime={item.dateTime}>
             {item.time}
@@ -250,6 +253,7 @@ export function Carousel({ label, slides, peek, autoplay, className, ...props }:
       role="region"
       aria-roledescription="carousel"
       aria-label={label}
+      suppressHydrationWarning
       {...props}
     >
       {/* The track scrolls, so it must be reachable by keyboard. */}
@@ -266,7 +270,7 @@ export function Carousel({ label, slides, peek, autoplay, className, ...props }:
         </button>
         <div className="og-carousel__dots">
           {slides.map((_, i) => (
-            <button key={i} type="button" className="og-carousel__dot" aria-label={`Slide ${i + 1}`} aria-current={i === 0 ? 'true' : 'false'} />
+            <button key={i} type="button" className="og-carousel__dot" aria-label={`Slide ${i + 1}`} aria-current={i === 0 ? 'true' : 'false'} suppressHydrationWarning />
           ))}
         </div>
         {autoplay ? (
@@ -338,7 +342,7 @@ export interface HoverListProps extends Omit<ComponentPropsWithoutRef<'div'>, 'c
 export function HoverList({ items, linkComponent: Link = 'a', className, ...props }: HoverListProps) {
   useOgUI();
   return (
-    <div className={cx('og-hover-list', className)} data-og-hover-list="" {...props}>
+    <div className={cx('og-hover-list', className)} data-og-hover-list="" suppressHydrationWarning {...props}>
       <ul className="og-hover-list__items">
         {items.map((item) => (
           <li key={item.href} className="og-hover-list__item">
@@ -391,6 +395,7 @@ export function LinkPreview({ children, preview, width = 240, className, style, 
     <a
       className={cx('og-link', 'og-link-preview', className)}
       style={{ '--og-lp-width': `${width}px`, ...style } as CSSProperties}
+      suppressHydrationWarning
       {...props}
     >
       {children}
