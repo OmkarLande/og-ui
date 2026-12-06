@@ -29,6 +29,7 @@ export function initOgUI(root = document) {
   syncSliders(root);
   watchTickers(root);
   watchCarousels(root);
+  watchTimelines(root);
   if (started) return;
   started = true;
   document.addEventListener('click', onCarouselClick);
@@ -473,6 +474,66 @@ function onCarouselClick(event) {
     control.setAttribute('aria-label', state.paused ? 'Play autoplay' : 'Pause autoplay');
     control.setAttribute('aria-pressed', String(state.paused));
   } else goToSlide(el, [...el.querySelectorAll('.og-carousel__dot')].indexOf(control));
+}
+
+// ---------------------------------------------------------------------------
+// Timelines: the accent line fills down as the page scrolls (data-og-timeline-progress)
+
+const timelines = new Map(); // <ol> -> its markers, paired with their items
+let timelineFrame = 0;
+let timelinesWired = false;
+
+function watchTimelines(root) {
+  const lists = root.querySelectorAll?.('[data-og-timeline-progress]:not([data-og-timeline-ready])') ?? [];
+  for (const el of lists) {
+    el.setAttribute('data-og-timeline-ready', '');
+    timelines.set(
+      el,
+      [...el.querySelectorAll('.og-timeline__item')].map((item) => ({
+        item,
+        marker: item.querySelector('.og-timeline__marker'),
+      })),
+    );
+  }
+  if (!timelines.size) return;
+  if (reducedMotion()) {
+    // No movement: show every marker reached and the line full.
+    for (const [el, rows] of timelines) {
+      el.style.setProperty('--og-timeline-progress', '1');
+      rows.forEach(({ item }) => item.setAttribute('data-reached', ''));
+    }
+    return;
+  }
+  if (!timelinesWired) {
+    timelinesWired = true;
+    addEventListener('scroll', queueTimelines, { passive: true });
+    addEventListener('resize', queueTimelines, { passive: true });
+  }
+  queueTimelines();
+}
+
+function queueTimelines() {
+  timelineFrame ||= requestAnimationFrame(updateTimelines);
+}
+
+function updateTimelines() {
+  timelineFrame = 0;
+  // The "reading line" is the middle of the screen: what is above it has been passed.
+  const line = innerHeight / 2;
+  for (const [el, rows] of timelines) {
+    if (!el.isConnected) {
+      timelines.delete(el);
+      continue;
+    }
+    const box = el.getBoundingClientRect();
+    if (box.bottom < -200 || box.top > innerHeight + 200) continue; // far off screen
+    const progress = Math.min(1, Math.max(0, (line - box.top) / box.height));
+    el.style.setProperty('--og-timeline-progress', progress.toFixed(4));
+    for (const { item, marker } of rows) {
+      const m = marker?.getBoundingClientRect();
+      item.toggleAttribute('data-reached', !!m && m.top + m.height / 2 <= line);
+    }
+  }
 }
 
 // ---------------------------------------------------------------------------

@@ -1326,31 +1326,68 @@ const [paused, setPaused] = useState(false);
     slug: 'timeline',
     title: 'Timeline',
     group: 'Site & pages',
-    summary: 'A vertical list of dated steps joined by a line, for experience, changelogs and roadmaps.',
+    summary: 'A vertical list of dated steps for experience, changelogs and roadmaps: logo, role, chip and bullets. Add data-og-timeline-progress and the accent line fills as the page scrolls.',
     tileLayout: 'wide',
     variants: [
       {
         label: 'Timeline',
-        html: `<ol class="og-timeline">
-  <li class="og-timeline__item">
+        html: `<ol class="og-timeline" data-og-timeline-progress>
+  <li class="og-timeline__item" aria-current="step">
     <span class="og-timeline__marker" aria-hidden="true"></span>
-    <time class="og-timeline__time" datetime="2025-06">Jun 2025 to now</time>
-    <h3 class="og-timeline__title">Software Developer</h3>
-    <p class="og-timeline__body">Builds and ships web and mobile products end to end.</p>
+    <time class="og-timeline__time" datetime="2025-08">Aug 2025 to now</time>
+    <div class="og-timeline__content">
+      <div class="og-timeline__head">
+        <span class="og-timeline__logo"><svg viewBox="0 0 40 40" role="img" aria-label="DeltaX logo"><circle cx="20" cy="20" r="18" fill="currentColor"/><path d="M12 14h16l-8 14z" fill="var(--og-color-bg)"/></svg></span>
+        <div>
+          <h3 class="og-timeline__title">Associate Product Developer</h3>
+          <p class="og-timeline__sub">DeltaX <span class="og-badge og-badge--accent">1 yr 5 mo</span></p>
+        </div>
+      </div>
+      <ul class="og-timeline__list">
+        <li>Builds full-stack applications on C#, .NET and modern JavaScript.</li>
+        <li>Adds Elasticsearch for fast search across large datasets.</li>
+        <li>Designs data models and tunes queries with Prisma and SQL Server.</li>
+      </ul>
+    </div>
   </li>
   <li class="og-timeline__item">
     <span class="og-timeline__marker" aria-hidden="true"></span>
-    <time class="og-timeline__time" datetime="2024-01">Jan 2024 to May 2025</time>
-    <h3 class="og-timeline__title">Intern</h3>
-    <p class="og-timeline__body">Worked on the web front end.</p>
+    <time class="og-timeline__time" datetime="2025-01">Jan to Jul 2025</time>
+    <div class="og-timeline__content">
+      <div class="og-timeline__head">
+        <div>
+          <h3 class="og-timeline__title">Software Developer Intern</h3>
+          <p class="og-timeline__sub">DeltaX <span class="og-badge">7 months</span></p>
+        </div>
+      </div>
+      <p class="og-timeline__body">Built responsive interfaces, user authentication and faster database queries.</p>
+    </div>
   </li>
 </ol>`,
       },
     ],
     react: `import { Timeline } from '@og-ui/react';
 
-<Timeline items={[{ time: 'Jun 2025 to now', dateTime: '2025-06', title: 'Software Developer', body: 'Builds products.' }]} />`,
-    keyboard: ['It is an ordered list, so screen readers announce the position. The marker is decoration (aria-hidden).'],
+<Timeline
+  progress // the accent line fills as the page scrolls
+  items={[
+    {
+      time: 'Aug 2025 to now',
+      dateTime: '2025-08',
+      current: true,
+      logo: <img src="/deltax.svg" alt="DeltaX" width={56} height={56} />,
+      title: 'Associate Product Developer',
+      subtitle: 'DeltaX',
+      badge: '1 yr 5 mo',
+      points: ['Builds full-stack apps on C# and .NET.', 'Adds Elasticsearch for search.'],
+    },
+  ]}
+/>`,
+    keyboard: [
+      'It is an ordered list, so screen readers announce the position. The marker is decoration (aria-hidden); aria-current="step" marks the current role.',
+      'With data-og-timeline-progress the line and markers follow the scroll position; under reduced motion, or without JavaScript, the line shows filled and nothing moves.',
+    ],
+    notes: ['Give a logo an alt (the company name) and its real width and height. The frame contains it, so any aspect ratio works.'],
   },
   {
     slug: 'carousel',

@@ -168,24 +168,57 @@ export interface TimelineItem {
   /** Machine-readable date for <time>, for example "2024-06". */
   dateTime?: string;
   title: ReactNode;
+  /** Under the title, for example the company. */
+  subtitle?: ReactNode;
+  /** A short chip next to the subtitle, for example "1 yr 5 mo". */
+  badge?: ReactNode;
+  /** A company logo: your <img> (with width, height and alt) or next/image. It is contained, never cropped. */
+  logo?: ReactNode;
   body?: ReactNode;
+  /** Bullet points under the title. */
+  points?: ReactNode[];
+  /** Marks the current role: a filled marker with a ring. */
+  current?: boolean;
 }
 
 export interface TimelineProps extends Omit<ComponentPropsWithoutRef<'ol'>, 'children'> {
   items: TimelineItem[];
+  /** The accent line fills down as the page scrolls and each marker lights as it passes the middle of the screen. */
+  progress?: boolean;
 }
 
-export function Timeline({ items, className, ...props }: TimelineProps) {
+export function Timeline({ items, progress, className, ...props }: TimelineProps) {
+  useOgUI();
   return (
-    <ol className={cx('og-timeline', className)} {...props}>
+    <ol className={cx('og-timeline', className)} data-og-timeline-progress={progress ? '' : undefined} {...props}>
       {items.map((item, i) => (
-        <li key={i} className="og-timeline__item">
+        <li key={i} className="og-timeline__item" aria-current={item.current ? 'step' : undefined}>
           <span className="og-timeline__marker" aria-hidden="true" />
           <time className="og-timeline__time" dateTime={item.dateTime}>
             {item.time}
           </time>
-          <h3 className="og-timeline__title">{item.title}</h3>
-          {item.body && <p className="og-timeline__body">{item.body}</p>}
+          <div className="og-timeline__content">
+            <div className="og-timeline__head">
+              {item.logo && <span className="og-timeline__logo">{item.logo}</span>}
+              <div>
+                <h3 className="og-timeline__title">{item.title}</h3>
+                {(item.subtitle || item.badge) && (
+                  <p className="og-timeline__sub">
+                    {item.subtitle}
+                    {item.badge && <span className="og-badge og-badge--accent">{item.badge}</span>}
+                  </p>
+                )}
+              </div>
+            </div>
+            {item.body && <p className="og-timeline__body">{item.body}</p>}
+            {item.points && item.points.length > 0 && (
+              <ul className="og-timeline__list">
+                {item.points.map((p, n) => (
+                  <li key={n}>{p}</li>
+                ))}
+              </ul>
+            )}
+          </div>
         </li>
       ))}
     </ol>
