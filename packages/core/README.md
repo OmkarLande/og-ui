@@ -64,6 +64,26 @@ Works seamlessly with **HTML, React, Vue, Angular, Svelte, and Astro**.
 
 - `initOgUI(root?)`: Wires `data-og-open` / `data-og-close` dialogs & drawers, popover placement, WAI-ARIA menu & tab keyboard navigation, range slider track fill, spotlight pointer tracking, intersection-observed tickers, and pause toggles (`data-og-pause`).
 - `ogToast(title, { description?, variant?, duration?, theme?, mode?, source? })`: Shows an accessible notification in a polite `aria-live` region (or `role="alert"` for `danger`) and returns a dismiss function.
+- Table sorting and search (opt-in per column): a `<button class="og-table__sort">` inside `<th aria-sort="none">` sorts that column, ascending then descending, and keeps `aria-sort` in step. An `<input data-og-filter="table-id">` hides rows that don't contain its text; add `data-og-filter-col="1"` to search one column. `sortTable(button)` and `filterTable(input)` are exported for manual use.
+
+```html
+<input class="og-input" type="search" aria-label="Search clients" data-og-filter="invoices" data-og-filter-col="0" />
+<div class="og-table-wrap">
+  <table class="og-table" id="invoices">
+    <thead>
+      <tr>
+        <th aria-sort="none"><button class="og-table__sort">Client</button></th>
+        <th class="og-table__num" aria-sort="none"><button class="og-table__sort">Amount</button></th>
+      </tr>
+    </thead>
+    <tbody>…</tbody>
+  </table>
+</div>
+```
+
+## Use with AI coding agents
+
+Connect the MCP server (`npx -y @og-ui/mcp`) and the OG UI skill to Claude Code, Cursor, VS Code, Codex or Gemini CLI with one command: see [ui.ogom.in/#connect](https://ui.ogom.in/#connect).
 
 ## Documentation
 

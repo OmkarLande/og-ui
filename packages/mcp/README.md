@@ -4,10 +4,30 @@ MCP (Model Context Protocol) server for [OG UI](https://ui.ogom.in). Lets AI cod
 
 ## Setup
 
+One-click and one-command installs for every agent (with the OG UI skill too) are at [ui.ogom.in/#connect](https://ui.ogom.in/#connect).
+
 ### Claude Code
 
 ```bash
 claude mcp add og-ui -- npx -y @og-ui/mcp
+```
+
+### Codex
+
+```bash
+codex mcp add og-ui -- npx -y @og-ui/mcp
+```
+
+### Gemini CLI
+
+```bash
+gemini mcp add og-ui npx -y @og-ui/mcp
+```
+
+### VS Code (Copilot)
+
+```bash
+code --add-mcp '{"name":"og-ui","command":"npx","args":["-y","@og-ui/mcp"]}'
 ```
 
 ### Generic MCP client configuration
