@@ -96,6 +96,8 @@ Theme, mode and density are attributes on `<html>` or on any element (themes nes
 | Timeline | `<ol class="og-timeline"><li class="og-timeline__item">` | `__marker` (aria-hidden), `__time`, `__title`, `__body` |
 | Carousel | `<div class="og-carousel" data-og-carousel role="region" aria-roledescription="carousel" aria-label>` | `__track` (a `div`, `tabindex="0"`), `__slide` (`role="group"`), `__controls`, `__dots`/`__dot`; `data-og-carousel-prev/next`, `data-og-autoplay`, `data-og-carousel-pause`; `--peek` |
 | Frame | `<figure class="og-frame"><img width height alt>` | `--browser`, `--phone`; `<a class="og-frame">` lifts and zooms on hover |
+| Hover image list | `<div class="og-hover-list" data-og-hover-list><ul class="og-hover-list__items"><li class="og-hover-list__item"><a class="og-hover-list__link">` + `<figure class="og-hover-list__preview" aria-hidden="true"><img alt="">` | `__main __title __tags __cta`; the preview follows the pointer, sits beside the focused row for the keyboard, and is a thumbnail on touch |
+| Link preview | `<a class="og-link og-link-preview" href>Text<span class="og-link-preview__card" aria-hidden="true"><img alt="" width height></span></a>` | a picture opens above the link on hover and focus; decoration, so the link text must make sense alone; `--og-lp-width` |
 
 For the full markup of a component, its keyboard behaviour and React props, use the OG UI MCP
 server's `get_component` tool if it's connected, or read https://ui.ogom.in/llms-full.txt.

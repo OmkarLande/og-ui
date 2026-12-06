@@ -1448,6 +1448,93 @@ const [paused, setPaused] = useState(false);
 <Frame variant="phone" href="/project"><img src="/app.webp" alt="The Today screen" width={430} height={907} /></Frame>`,
     keyboard: ['A frame with href is one link (focus ring on the frame); the image alt text is its name.'],
   },
+  {
+    slug: 'hover-list',
+    title: 'Hover image list',
+    group: 'Site & pages',
+    summary: 'Rows with a title, tags and a link. A preview image follows the pointer; the keyboard gets it beside the focused row and touch screens a thumbnail.',
+    tileLayout: 'wide',
+    variants: [
+      {
+        label: 'Project list',
+        html: `<div class="og-hover-list" data-og-hover-list>
+  <ul class="og-hover-list__items">
+    <li class="og-hover-list__item">
+      <a class="og-hover-list__link" href="#">
+        <span class="og-hover-list__main"><span class="og-hover-list__title">ReadPath</span><span class="og-hover-list__tags"><span>Go</span><span>PostgreSQL</span><span>MCP</span></span></span>
+        <span class="og-hover-list__cta">View project <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></span>
+      </a>
+      <figure class="og-hover-list__preview" aria-hidden="true"><img src="/images/studio-workspace.jpg" alt="" width="640" height="400" /></figure>
+    </li>
+    <li class="og-hover-list__item">
+      <a class="og-hover-list__link" href="#">
+        <span class="og-hover-list__main"><span class="og-hover-list__title">Donna</span><span class="og-hover-list__tags"><span>Expo</span><span>Go</span><span>MCP</span></span></span>
+        <span class="og-hover-list__cta">View project <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></span>
+      </a>
+      <figure class="og-hover-list__preview" aria-hidden="true"><img src="/images/architecture-minimal.jpg" alt="" width="640" height="400" /></figure>
+    </li>
+    <li class="og-hover-list__item">
+      <a class="og-hover-list__link" href="#">
+        <span class="og-hover-list__main"><span class="og-hover-list__title">OG UI</span><span class="og-hover-list__tags"><span>TypeScript</span><span>Design tokens</span></span></span>
+        <span class="og-hover-list__cta">View project <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></span>
+      </a>
+      <figure class="og-hover-list__preview" aria-hidden="true"><img src="/images/abstract-glass.jpg" alt="" width="640" height="400" /></figure>
+    </li>
+  </ul>
+</div>`,
+      },
+    ],
+    react: `import { HoverList } from '@og-ui/react';
+
+<HoverList
+  items={[
+    {
+      title: 'ReadPath',
+      href: '/projects/readpath',
+      tags: ['Go', 'PostgreSQL', 'MCP'],
+      preview: <img src="/readpath.webp" alt="" width={640} height={400} />,
+    },
+  ]}
+  linkComponent={NextLink}
+/>`,
+    keyboard: [
+      'Each row is one link, so Tab walks the rows and Enter opens one. The preview is decoration (aria-hidden, empty alt): the row text already names the project.',
+      'With a mouse the preview follows the pointer. With the keyboard it appears beside the focused row. Under reduced motion it follows without smoothing; on touch screens it becomes a thumbnail.',
+    ],
+    notes: ['Give each preview its real width and height so the page does not jump. Keep the text in the link self-explanatory.'],
+  },
+  {
+    slug: 'link-preview',
+    title: 'Link preview',
+    group: 'Site & pages',
+    summary: 'A text link that shows a preview picture above it on hover and keyboard focus. The card leans towards the pointer and stays on screen.',
+    tileLayout: 'wide',
+    variants: [
+      {
+        label: 'Inline links',
+        html: `<p style="max-width: 32rem; line-height: 2.2; margin-top: 3.5rem">
+  Our docs live at
+  <a class="og-link og-link-preview" href="#">ui.ogom.in<span class="og-link-preview__card" aria-hidden="true"><img src="/images/studio-workspace.jpg" alt="" width="640" height="400" /></span></a>
+  and the code at
+  <a class="og-link og-link-preview" href="#">GitHub<span class="og-link-preview__card" aria-hidden="true"><img src="/images/architecture-minimal.jpg" alt="" width="640" height="400" /></span></a>.
+</p>`,
+      },
+    ],
+    react: `import { LinkPreview } from '@og-ui/react';
+
+<p>
+  Read the docs at{' '}
+  <LinkPreview href="https://ui.ogom.in" preview={<img src="/ui-home.webp" alt="" width={640} height={400} />}>
+    ui.ogom.in
+  </LinkPreview>.
+</p>`,
+    keyboard: [
+      'It is a normal link: Tab focuses it and Enter follows it. Focus shows the preview too, so keyboard users get the same picture.',
+      'The picture is decoration (aria-hidden, empty alt), so the link text must make sense alone. Touch screens have no hover, so they get the plain link.',
+      'The card leans half as far as the pointer from the link middle, stays 8px inside the screen, and opens below the link when there is no room above.',
+    ],
+    notes: ['OG UI makes no network calls. To preview a live page, save a screenshot of it at build time and point the image at that file.'],
+  },
 ];
 
 export const groups = ['Actions & display', 'Forms', 'Overlays', 'Feedback', 'Navigation & data', 'Motion & layout', 'Site & pages'] as const;

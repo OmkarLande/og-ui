@@ -105,7 +105,7 @@ for (const name of cssNames) {
 
 // React: each component ships the source file it lives in plus the shared helpers.
 // React export (lowercased) -> [item name, CSS component it needs] when they differ.
-const special = { menu: ['menu', 'popover'], usetoast: ['toast', 'toast'], themeprovider: ['theme-provider', 'og-ui'] };
+const special = { hoverlist: ['hover-list', 'hover-list'], linkpreview: ['link-preview', 'link-preview'], menu: ['menu', 'popover'], usetoast: ['toast', 'toast'], themeprovider: ['theme-provider', 'og-ui'] };
 // og-ui.js types come with @og-ui/core, so only the helper file is shared.
 const shared = ['util.ts'].map((f) => file(`components/og/${f}`, read(reactSrc, f), `components/og/${f}`));
 for (const src of ['components.tsx', 'overlays.tsx', 'navigation.tsx', 'theme.tsx', 'site.tsx']) {
