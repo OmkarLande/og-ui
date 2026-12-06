@@ -1,13 +1,14 @@
 'use client';
 
 import { useState } from 'react';
+import { highlightLines } from '../lib/highlight';
 
-export function CopyButton({ text }: { text: string }) {
+export function CopyButton({ text, className = 'd-copy' }: { text: string; className?: string }) {
   const [copied, setCopied] = useState(false);
   return (
     <button
       type="button"
-      className="d-copy"
+      className={className}
       onClick={async () => {
         try {
           await navigator.clipboard.writeText(text);
@@ -21,6 +22,22 @@ export function CopyButton({ text }: { text: string }) {
   );
 }
 
+/** Highlighted code with line numbers. */
+export function CodeLines({ code }: { code: string }) {
+  return (
+    <pre className="d-lines">
+      <code>
+        {highlightLines(code).map((line, i) => (
+          <span key={i} className="d-line">
+            {line.map((t, j) => (t.kind ? <span key={j} className={`tk-${t.kind}`}>{t.text}</span> : t.text))}
+            {'\n'}
+          </span>
+        ))}
+      </code>
+    </pre>
+  );
+}
+
 export function CodeBlock({ code, lang }: { code: string; lang: string }) {
   return (
     <div className="d-code">
@@ -28,9 +45,7 @@ export function CodeBlock({ code, lang }: { code: string; lang: string }) {
         <span className="d-code__lang">{lang}</span>
         <CopyButton text={code} />
       </div>
-      <pre>
-        <code>{code}</code>
-      </pre>
+      <CodeLines code={code} />
     </div>
   );
 }
@@ -51,9 +66,7 @@ export function CodeTabs({ html, react }: { html: string; react: string }) {
         </div>
         <CopyButton text={code} />
       </div>
-      <pre>
-        <code>{code}</code>
-      </pre>
+      <CodeLines code={code} />
     </div>
   );
 }

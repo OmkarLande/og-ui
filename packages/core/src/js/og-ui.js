@@ -7,6 +7,7 @@
  *   - placing popovers and menus next to the button that opened them
  *   - arrow-key navigation for menus (role="menu") and tabs ([data-og-tabs])
  *   - the filled part of range sliders (.og-slider)
+ *   - sortable table columns (.og-table__sort) and row filters ([data-og-filter])
  *   - ogToast() notifications
  *   - the pointer light of .og-spotlight, count-up tickers ([data-og-ticker]) and
  *     pause buttons for moving content ([data-og-pause])
@@ -76,6 +77,12 @@ function onClick(event) {
   // aria-disabled links stay focusable so screen readers find them, but must not activate.
   if (target.closest('a[aria-disabled="true"]')) {
     event.preventDefault();
+    return;
+  }
+
+  const sorter = target.closest('.og-table__sort');
+  if (sorter) {
+    sortTable(sorter);
     return;
   }
 
@@ -247,6 +254,53 @@ function selectTab(tab) {
 function onInput(event) {
   if (event.target instanceof HTMLInputElement && event.target.matches('.og-slider')) {
     syncSlider(event.target);
+  }
+  if (event.target instanceof HTMLInputElement && event.target.hasAttribute('data-og-filter')) {
+    filterTable(event.target);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Tables
+
+/** A cell's sort key: data-og-sort-value if set, else a number when the text is one, else the text. */
+function sortKey(cell) {
+  const raw = cell?.getAttribute('data-og-sort-value') ?? cell?.textContent.trim() ?? '';
+  const num = Number(raw.replace(/[^0-9.\-]/g, ''));
+  return raw !== '' && /\d/.test(raw) && !Number.isNaN(num) && !/[a-z]{2}/i.test(raw.replace(/^#/, '')) ? num : raw.toLowerCase();
+}
+
+/** <th aria-sort="none"><button class="og-table__sort">Amount</button></th>: ascending, then descending. */
+export function sortTable(button) {
+  const th = button.closest('th');
+  const table = button.closest('table');
+  const body = table?.tBodies[0];
+  if (!th || !body) return;
+  const col = th.cellIndex;
+  const dir = th.getAttribute('aria-sort') === 'ascending' ? 'descending' : 'ascending';
+  for (const other of th.parentElement.children) if (other.hasAttribute('aria-sort')) other.setAttribute('aria-sort', 'none');
+  th.setAttribute('aria-sort', dir);
+  const sign = dir === 'ascending' ? 1 : -1;
+  const rows = [...body.rows].sort((a, b) => {
+    const x = sortKey(a.cells[col]);
+    const y = sortKey(b.cells[col]);
+    if (typeof x === 'number' && typeof y === 'number') return (x - y) * sign;
+    return String(x).localeCompare(String(y), undefined, { numeric: true }) * sign;
+  });
+  body.append(...rows);
+}
+
+/** <input data-og-filter="table-id" data-og-filter-col="1">: hides rows whose column (or any cell) lacks the text. */
+export function filterTable(input) {
+  const table = document.getElementById(input.getAttribute('data-og-filter'));
+  const body = table instanceof HTMLTableElement ? table.tBodies[0] : null;
+  if (!body) return;
+  const q = input.value.trim().toLowerCase();
+  const colAttr = input.getAttribute('data-og-filter-col');
+  const col = colAttr === null || colAttr === '' ? null : Number(colAttr);
+  for (const row of body.rows) {
+    const text = (col === null ? row.textContent : row.cells[col]?.textContent ?? '').toLowerCase();
+    row.hidden = q !== '' && !text.includes(q);
   }
 }
 

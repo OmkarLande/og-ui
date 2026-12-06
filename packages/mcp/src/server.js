@@ -25,7 +25,17 @@ function resolveComponent(name) {
 
 export function createServer() {
   const { version } = createRequire(import.meta.url)('../package.json');
-  const server = new McpServer({ name: 'og-ui', version });
+  const server = new McpServer({
+    name: 'og-ui',
+    title: 'OG UI',
+    version,
+    websiteUrl: 'https://ui.ogom.in',
+    // Clients (Claude included) show these as the server's icon.
+    icons: [
+      { src: 'https://ui.ogom.in/icon-512.png', mimeType: 'image/png', sizes: ['512x512'] },
+      { src: 'https://ui.ogom.in/favicon.svg', mimeType: 'image/svg+xml', sizes: ['any'] },
+    ],
+  });
 
   server.registerTool(
     'list_components',

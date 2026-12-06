@@ -2,8 +2,9 @@
 // og-ui.js keeps --_value in sync so the filled part of the track follows the thumb.
 .og-slider {
   --_value: 50%;
-  --_track: 0.375rem;
-  --_thumb: 1.125rem;
+  // Sized from the control height so data-og-density="compact" shrinks it too.
+  --_track: calc(var(--og-control-h-md) * 0.15);
+  --_thumb: calc(var(--og-control-h-md) * 0.45);
 
   width: 100%;
   height: var(--_thumb);

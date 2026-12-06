@@ -4,10 +4,11 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
-    "prebuild": "node -e \"require('fs').cpSync('../../packages/cli/registry','public/r',{recursive:true})\"",
+    "prebuild": "node -e \"const fs=require('fs');fs.cpSync('../../packages/cli/registry','public/r',{recursive:true});fs.cpSync('../../skills/og-ui','public/skills/og-ui',{recursive:true})\"",
     "build": "next build",
     "postbuild": "node scripts/flatten-rsc.mjs",
-    "start": "npx serve out"
+    "start": "npx serve out",
+    "test": "node --test lib/"
   },
   "dependencies": {
     "@og-ui/core": "workspace:*",

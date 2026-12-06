@@ -155,3 +155,13 @@
   .app-open__pick select, .app-open__pick .og-button { min-height: 44px; }
   .app-open__pick .og-button { display: inline-flex; }
 }
+
+/* Connect your agent: one tab per agent, each a stack of copyable commands. */
+.agent-tabs { margin-bottom: var(--s-6); }
+.agent-panel { display: grid; gap: var(--s-4); max-width: 900px; }
+.agent-panel .btn-row { margin: 0; }
+.agent-note { margin: 0; color: var(--p-muted); max-width: 70ch; }
+.agent-cmd { border: 1px solid var(--line); border-radius: var(--r-md); background: var(--bg); overflow: hidden; }
+.agent-cmd__head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); padding: var(--s-2) var(--s-2) var(--s-2) var(--s-4); border-bottom: 1px solid var(--line); color: var(--p-muted); font-size: var(--t-small); }
+.agent-cmd__code { margin: 0; padding: var(--s-4); overflow-x: auto; font-family: var(--font-mono); font-size: 14px; line-height: 1.7; white-space: pre; }
+.agent-foot { margin-top: var(--s-6); color: var(--p-muted); font-size: var(--t-small); }

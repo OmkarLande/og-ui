@@ -105,3 +105,19 @@ test('docs: theme switch, dialog in a preview, toast, llms files, registry', asy
 
   expect(errors).toEqual([]);
 });
+
+test('docs: table sorts by a column and filters by one column', async ({ page }) => {
+  await page.goto('http://localhost:3200/docs/components/table/');
+  const preview = page.locator('.d-example-card').first();
+  const amounts = () => preview.locator('tbody tr:not([hidden]) td.og-table__num').allTextContents();
+  const amount = preview.getByRole('button', { name: 'Amount' });
+
+  await amount.click();
+  await expect(amount.locator('xpath=..')).toHaveAttribute('aria-sort', 'ascending');
+  expect(await amounts()).toEqual(['₹2,150', '₹4,200', '₹6,400', '₹12,800']);
+  await amount.click();
+  expect(await amounts()).toEqual(['₹12,800', '₹6,400', '₹4,200', '₹2,150']);
+
+  await preview.getByRole('searchbox', { name: 'Search clients' }).fill('nor');
+  await expect(preview.locator('tbody tr:not([hidden])')).toHaveCount(2); // Northwind, Studio Nord
+});

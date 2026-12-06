@@ -305,7 +305,7 @@ html:root {
   text-transform: uppercase;
 }
 
-.d-body h1 {
+:where(.d-body) h1 {
   margin: 0 0 1rem;
   font-size: clamp(2rem, 1.4rem + 2.4vw, 3.5rem);
   font-weight: 600;
@@ -314,11 +314,11 @@ html:root {
   text-wrap: balance;
 }
 
-.d-article h1 {
+:where(.d-article) h1 {
   font-size: clamp(2rem, 1.6rem + 1.4vw, 2.75rem);
 }
 
-.d-body h2 {
+:where(.d-body) h2 {
   margin: 0 0 0.75rem;
   font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
   font-weight: 600;
@@ -497,15 +497,26 @@ html:root {
   background: var(--d-raised);
 }
 
-.d-example-card__meta {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
+.d-example-card__stage {
+  position: relative;
 }
 
 .d-example-card__theme {
-  color: var(--d-muted);
-  font: 500 0.75rem/1 var(--d-font-mono), monospace;
+  position: absolute;
+  top: 0.625rem;
+  right: 0.75rem;
+  z-index: 1;
+  padding: 0.25rem 0.5rem;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--d-code) 70%, transparent);
+  color: var(--d-text);
+  font: 500 0.6875rem/1 var(--d-font-mono), monospace;
+  pointer-events: none;
+}
+
+.d-example-card__code {
+  position: relative;
+  border-top: 1px solid var(--d-border);
 }
 
 .d-example-card__code pre {
@@ -515,6 +526,73 @@ html:root {
   color: #e9e1d2;
   font-size: 0.8125rem;
   line-height: 1.7;
+}
+
+/* Folded: about four lines of code under a fade, with "View code" on top. */
+.d-example-card__code:not([data-open]) pre {
+  max-height: 7.5rem;
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, #000 30%, transparent);
+}
+
+.d-example-card__expand {
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  translate: -50% 0;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--d-border);
+  border-radius: 999px;
+  background: var(--d-raised);
+  color: var(--d-text);
+  font: 500 0.8125rem/1 var(--d-font-sans), sans-serif;
+  cursor: pointer;
+  transition: background-color 0.15s ease, scale 0.1s ease;
+}
+
+.d-example-card__expand:hover {
+  background: color-mix(in oklab, var(--d-amber) 18%, var(--d-raised));
+}
+
+.d-example-card__expand:active {
+  scale: 0.97;
+}
+
+.d-example__item + .d-example__item {
+  margin-top: 2rem;
+}
+
+/* Installation: Command / Manual, then the package-manager tabs. */
+.d-install__modes {
+  display: flex;
+  gap: 1.25rem;
+  margin-bottom: 0.875rem;
+  border-bottom: 1px solid var(--d-border);
+}
+
+.d-install__modes button {
+  margin-bottom: -1px;
+  padding: 0 0 0.5rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--d-muted);
+  font: 500 0.9375rem/1.2 var(--d-font-sans), sans-serif;
+  cursor: pointer;
+}
+
+.d-install__modes button:hover {
+  color: var(--d-text);
+}
+
+.d-install__modes button[aria-pressed='true'] {
+  border-bottom-color: var(--d-amber);
+  color: var(--d-text);
+}
+
+.d-install__step {
+  margin: 1rem 0 0.625rem;
+  color: var(--d-muted);
 }
 
 .d-preview {
@@ -533,87 +611,6 @@ html:root {
 .d-preview--tooltip {
   min-height: 220px;
   overflow: visible;
-}
-
-.d-preview--tile {
-  min-height: 132px;
-  padding: 1.5rem;
-  border: 1px solid var(--d-border);
-  border-radius: 14px;
-}
-
-.d-preview--stage {
-  display: block;
-  min-height: 0;
-  padding: clamp(0.75rem, 2vw, 1.5rem);
-  border: 1px solid var(--d-border);
-  border-radius: 20px;
-  box-shadow: 0 40px 120px -40px color-mix(in oklab, var(--d-amber) 35%, transparent);
-}
-
-.d-grid-themes {
-  display: grid;
-  gap: 1.25rem;
-}
-
-.d-grid-themes--grid {
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-}
-
-.d-grid-themes--wide {
-  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
-}
-
-.d-grid-themes--full {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.d-theme-tile {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  min-width: 0;
-}
-
-.d-theme-tile__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.d-theme-tile__btn {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.125rem;
-  padding: 0.25rem 0.375rem;
-  border: 0;
-  border-radius: 8px;
-  background: transparent;
-  color: inherit;
-  text-align: left;
-  cursor: pointer;
-  transition: background-color 150ms;
-}
-
-.d-theme-tile__btn:hover {
-  background: color-mix(in oklab, var(--d-raised) 80%, transparent);
-}
-
-.d-theme-tile__name {
-  margin: 0;
-  color: var(--d-text);
-  font: 600 0.875rem/1.3 var(--d-font-sans), sans-serif;
-}
-
-.d-theme-tile__btn[aria-pressed='true'] .d-theme-tile__name {
-  color: var(--d-amber);
-}
-
-.d-theme-tile__desc {
-  color: var(--d-muted);
-  font-size: 0.75rem;
-  line-height: 1.35;
 }
 
 /* Static inline toast list inside documentation previews and theme tiles */
@@ -727,6 +724,45 @@ html:root {
   font-size: 0.8125rem;
   line-height: 1.7;
 }
+
+/* Highlighted code: line numbers in a gutter, tokens coloured by lib/highlight.ts. */
+.d-lines {
+  counter-reset: line;
+  font-family: var(--d-font-mono), ui-monospace, monospace;
+}
+
+.d-lines code {
+  display: block;
+  min-width: max-content;
+}
+
+.d-line {
+  display: block;
+  padding-left: 2.75rem;
+  white-space: pre;
+}
+
+.d-line::before {
+  counter-increment: line;
+  content: counter(line);
+  display: inline-block;
+  width: 1.75rem;
+  margin-left: -2.75rem;
+  margin-right: 1rem;
+  color: #5d6e5e;
+  text-align: right;
+  user-select: none;
+}
+
+.tk-comment { color: #6f8170; font-style: italic; }
+.tk-string { color: #f5c98b; }
+.tk-tag { color: #f0a96b; }
+.tk-attr { color: #a8d8ff; }
+.tk-keyword { color: #f59ab8; }
+.tk-number { color: #c6f19d; }
+.tk-fn { color: #b9e88f; }
+.tk-prompt { color: #c6f19d; }
+.tk-punct { color: #8fa190; }
 
 .d-body :not(pre) > code {
   padding: 0.125em 0.375em;
@@ -861,26 +897,26 @@ html:root {
 }
 
 .d-article > p,
-.d-article li {
+:where(.d-article) li {
   max-width: 70ch;
 }
 
-.d-article h2 {
+:where(.d-article) h2 {
   margin-top: 2.5rem;
 }
 
-.d-article h3 {
+:where(.d-article) h3 {
   margin: 2rem 0 0.625rem;
   font-size: 1.125rem;
   font-weight: 600;
   letter-spacing: -0.01em;
 }
 
-.d-article ul {
+:where(.d-article) ul {
   padding-left: 1.25rem;
 }
 
-.d-article li {
+:where(.d-article) li {
   margin-bottom: 0.375rem;
   color: var(--d-muted);
 }

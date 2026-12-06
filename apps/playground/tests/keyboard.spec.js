@@ -194,10 +194,16 @@ test('slider: arrows, PageUp, Home/End, and the filled track follows', async ({ 
   expect(await fill()).toBe('100%');
 });
 
-test('select: native, arrow keys change the value', async ({ page }) => {
+test('select: arrow keys and Enter change the value', async ({ page }) => {
   const select = page.getByRole('combobox', { name: 'Plan' });
   await select.focus();
+  // A base-select opens its list on ArrowDown; a classic native select changes value at once.
+  const base = await select.evaluate((el) => getComputedStyle(el).appearance === 'base-select');
   await page.keyboard.press('ArrowDown');
+  if (base) {
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Enter');
+  }
   await expect(select).toHaveValue('Team');
 });
 

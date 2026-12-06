@@ -26,14 +26,23 @@
   display: inline-grid;
   place-items: center;
   flex: none;
-  width: 1.25rem;
-  height: 1.25rem;
+  width: calc(var(--og-control-h-md) * 0.5);
+  height: calc(var(--og-control-h-md) * 0.5);
   margin: 0;
+  // The inset border alone vanishes on light glass; pull it toward muted text so "off" reads.
+  border-color: color-mix(in oklab, var(--og-color-text-muted) 55%, var(--og-surface-inset-border));
   color: var(--og-color-accent-contrast);
   appearance: none;
   cursor: inherit;
 
   @include focus-ring;
+
+  // Disabled and unchecked must not look alike: a filled grey box, no shadow.
+  &:disabled:not(:checked, :indeterminate) {
+    border-color: color-mix(in oklab, var(--og-color-text-muted) 35%, transparent);
+    background: color-mix(in oklab, var(--og-color-text-muted) 22%, var(--og-surface-inset-fill));
+    box-shadow: none;
+  }
 
   &::before {
     content: '';

@@ -2,6 +2,8 @@ import { themes } from '@og-ui/tokens';
 import { HomeFrame } from '../../components/home-frame';
 import { OgInit } from '../../components/og-init';
 import { components } from '../../lib/components';
+import { agents } from '../../lib/agents';
+import { CopyButton } from '../../components/code-block';
 
 /*
   type: software (a UI component library for web developers)
@@ -444,6 +446,69 @@ export default function Home() {
                 <div className="dg" data-diagram={hub} data-icon-base="/assets/icons/" data-dg-still />
               </div>
             </div>
+          </div>
+        </section>
+
+        <section className="section ground-surface" id="connect" aria-labelledby="connect-h">
+          <div className="wrap">
+            <div className="section-head">
+              <h2 id="connect-h">Connect OG UI to your coding agent</h2>
+              <p>
+                The MCP server lets an agent list components, read their markup and add them to your project. The skill teaches it the
+                classes and the theme contract. Pick your agent and copy one command.
+              </p>
+            </div>
+            <div className="tabs agent-tabs" role="tablist" aria-label="Coding agent">
+              {agents.map((a, i) => (
+                <button
+                  key={a.id}
+                  type="button"
+                  className="tab"
+                  role="tab"
+                  id={`agent-tab-${a.id}`}
+                  aria-controls={`agent-${a.id}`}
+                  aria-selected={i === 0}
+                >
+                  {a.name}
+                </button>
+              ))}
+            </div>
+            {agents.map((a, i) => (
+              <div
+                key={a.id}
+                className="agent-panel"
+                role="tabpanel"
+                id={`agent-${a.id}`}
+                aria-labelledby={`agent-tab-${a.id}`}
+                hidden={i !== 0}
+              >
+                {a.note && <p className="agent-note">{a.note}</p>}
+                {a.link && (
+                  <p className="btn-row">
+                    <a className="btn btn--primary btn--arrow" href={a.link.href}>
+                      {a.link.label}
+                      {arrow}
+                    </a>
+                  </p>
+                )}
+                {[...(a.all ? [{ label: 'MCP server and skill, in one command', code: a.all }] : []), a.mcp, a.skill].map((c) => (
+                  <div key={c.label} className="agent-cmd">
+                    <div className="agent-cmd__head">
+                      <span>{c.label}</span>
+                      <CopyButton text={c.code} className="btn btn--secondary btn--sm" />
+                    </div>
+                    <pre className="agent-cmd__code">{c.code}</pre>
+                  </div>
+                ))}
+              </div>
+            ))}
+            <p className="agent-foot">
+              Skill commands use curl: run them in macOS or Linux terminals, WSL or Git Bash. The skill is one file:{' '}
+              <a className="link" href="/skills/og-ui/SKILL.md">
+                SKILL.md
+              </a>
+              .
+            </p>
           </div>
         </section>
 

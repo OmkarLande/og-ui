@@ -749,63 +749,100 @@ toast('Invoice sent', { variant: 'success', description: 'Acme Ltd will get it i
     slug: 'table',
     title: 'Table',
     group: 'Navigation & data',
-    summary: 'Data tables that scroll sideways on small screens; compact density tightens rows.',
+    summary: 'Data tables with opt-in column sorting and search. They scroll sideways on small screens; compact density tightens rows.',
     tileLayout: 'full',
     variants: [
       {
-        label: 'Invoices & clients',
-        html: `<div class="og-table-wrap" style="width: 100%">
-  <table class="og-table">
-    <thead>
-      <tr>
-        <th>Invoice</th>
-        <th>Client</th>
-        <th>Plan</th>
-        <th>Status</th>
-        <th class="og-table__num">Amount</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>#1042</td>
-        <td><span style="display: inline-flex; align-items: center; gap: 0.5rem"><span class="og-avatar og-avatar--sm"><img src="/images/avatar-1.jpg" alt="Asha Rao" /></span>Acme Ltd</span></td>
-        <td>Team</td>
-        <td><span class="og-badge og-badge--warning">Pending</span></td>
-        <td class="og-table__num">₹4,200</td>
-      </tr>
-      <tr>
-        <td>#1041</td>
-        <td><span style="display: inline-flex; align-items: center; gap: 0.5rem"><span class="og-avatar og-avatar--sm"><img src="/images/avatar-2.jpg" alt="Omkar Lande" /></span>Northwind</span></td>
-        <td>Enterprise</td>
-        <td><span class="og-badge og-badge--success">Paid</span></td>
-        <td class="og-table__num">₹12,800</td>
-      </tr>
-      <tr>
-        <td>#1040</td>
-        <td><span style="display: inline-flex; align-items: center; gap: 0.5rem"><span class="og-avatar og-avatar--sm"><img src="/images/avatar-3.jpg" alt="Lena Park" /></span>Globex</span></td>
-        <td>Pro</td>
-        <td><span class="og-badge og-badge--danger">Overdue</span></td>
-        <td class="og-table__num">₹2,150</td>
-      </tr>
-      <tr>
-        <td>#1039</td>
-        <td><span style="display: inline-flex; align-items: center; gap: 0.5rem"><span class="og-avatar og-avatar--sm"><img src="/images/avatar-4.jpg" alt="Sam Ito" /></span>Studio Nord</span></td>
-        <td>Team</td>
-        <td><span class="og-badge og-badge--accent">Draft</span></td>
-        <td class="og-table__num">₹6,400</td>
-      </tr>
-    </tbody>
-  </table>
+        label: 'Sorting and column search',
+        html: `<div style="width: 100%">
+  <div class="og-table-toolbar">
+    <input class="og-input" type="search" placeholder="Search clients…" aria-label="Search clients" data-og-filter="{id}-inv" data-og-filter-col="1" />
+    <input class="og-input" type="search" placeholder="Search all columns…" aria-label="Search all columns" data-og-filter="{id}-inv" />
+  </div>
+  <div class="og-table-wrap">
+    <table class="og-table" id="{id}-inv">
+      <thead>
+        <tr>
+          <th aria-sort="none"><button class="og-table__sort">Invoice</button></th>
+          <th aria-sort="none"><button class="og-table__sort">Client</button></th>
+          <th>Plan</th>
+          <th aria-sort="none"><button class="og-table__sort">Status</button></th>
+          <th class="og-table__num" aria-sort="none"><button class="og-table__sort">Amount</button></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>#1042</td>
+          <td><span style="display: inline-flex; align-items: center; gap: 0.5rem"><span class="og-avatar og-avatar--sm"><img src="/images/avatar-1.jpg" alt="Asha Rao" /></span>Acme Ltd</span></td>
+          <td>Team</td>
+          <td><span class="og-badge og-badge--warning">Pending</span></td>
+          <td class="og-table__num">₹4,200</td>
+        </tr>
+        <tr>
+          <td>#1041</td>
+          <td><span style="display: inline-flex; align-items: center; gap: 0.5rem"><span class="og-avatar og-avatar--sm"><img src="/images/avatar-2.jpg" alt="Omkar Lande" /></span>Northwind</span></td>
+          <td>Enterprise</td>
+          <td><span class="og-badge og-badge--success">Paid</span></td>
+          <td class="og-table__num">₹12,800</td>
+        </tr>
+        <tr>
+          <td>#1040</td>
+          <td><span style="display: inline-flex; align-items: center; gap: 0.5rem"><span class="og-avatar og-avatar--sm"><img src="/images/avatar-3.jpg" alt="Lena Park" /></span>Globex</span></td>
+          <td>Pro</td>
+          <td><span class="og-badge og-badge--danger">Overdue</span></td>
+          <td class="og-table__num">₹2,150</td>
+        </tr>
+        <tr>
+          <td>#1039</td>
+          <td><span style="display: inline-flex; align-items: center; gap: 0.5rem"><span class="og-avatar og-avatar--sm"><img src="/images/avatar-4.jpg" alt="Sam Ito" /></span>Studio Nord</span></td>
+          <td>Team</td>
+          <td><span class="og-badge og-badge--accent">Draft</span></td>
+          <td class="og-table__num">₹6,400</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 </div>`,
       },
     ],
-    react: `import { Table } from '@og-ui/react';
+    react: `import { useMemo, useState } from 'react';
+import { Input, Table } from '@og-ui/react';
 
+// In React, keep sort and search in state and render the rows you want;
+// og-ui.js's DOM sorting is for plain HTML pages.
+const [query, setQuery] = useState('');
+const [sort, setSort] = useState<{ key: 'client' | 'amount'; dir: 'ascending' | 'descending' }>();
+const rows = useMemo(() => {
+  const found = invoices.filter((r) => r.client.toLowerCase().includes(query.toLowerCase()));
+  if (!sort) return found;
+  const sign = sort.dir === 'ascending' ? 1 : -1;
+  return [...found].sort((a, b) => (a[sort.key] > b[sort.key] ? sign : -sign));
+}, [query, sort]);
+const ariaSort = (key: 'client' | 'amount') => (sort?.key === key ? sort.dir : 'none');
+const toggle = (key: 'client' | 'amount') =>
+  setSort({ key, dir: sort?.key === key && sort.dir === 'ascending' ? 'descending' : 'ascending' });
+
+<div className="og-table-toolbar">
+  <Input type="search" placeholder="Search clients…" aria-label="Search clients" value={query} onChange={(e) => setQuery(e.target.value)} />
+</div>
 <Table>
-  <thead><tr><th>Invoice</th><th className="og-table__num">Amount</th></tr></thead>
-  <tbody><tr><td>#1042</td><td className="og-table__num">₹4,200</td></tr></tbody>
+  <thead>
+    <tr>
+      <th aria-sort={ariaSort('client')}><button className="og-table__sort" onClick={() => toggle('client')}>Client</button></th>
+      <th className="og-table__num" aria-sort={ariaSort('amount')}><button className="og-table__sort" onClick={() => toggle('amount')}>Amount</button></th>
+    </tr>
+  </thead>
+  <tbody>
+    {rows.map((r) => (
+      <tr key={r.id}><td>{r.client}</td><td className="og-table__num">{r.amount}</td></tr>
+    ))}
+  </tbody>
 </Table>`,
-    keyboard: ['A plain table: screen readers navigate it with their table commands. Use <th> for headers.'],
+    keyboard: [
+      'Sortable headers are buttons inside <th>: Tab to one, Enter or Space sorts; aria-sort tells screen readers the order.',
+      'Search inputs need a label (aria-label or a visible <label>); rows that do not match get the hidden attribute.',
+      'Opt in per column: only headers with .og-table__sort sort; data-og-filter-col picks the column a search reads (omit it to search every cell); data-og-sort-value on a <td> overrides its sort key.',
+    ],
   },
   {
     slug: 'pagination',

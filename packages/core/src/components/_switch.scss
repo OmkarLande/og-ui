@@ -4,8 +4,9 @@
 .og-switch {
   @include surface(inset);
 
-  --_w: 2.5rem;
-  --_h: 1.5rem;
+  // Sized from the control height so data-og-density="compact" shrinks it too.
+  --_h: calc(var(--og-control-h-md) * 0.6);
+  --_w: calc(var(--_h) * 1.667);
   --_pad: 3px;
 
   position: relative;

@@ -31,6 +31,56 @@
       outline: 2px solid var(--og-color-focus-ring);
       outline-offset: 2px;
     }
+
+    // Customizable select (Chrome/Edge 135+): the open list takes the theme's overlay material.
+    // Other browsers keep their native list; keyboard and screen readers are native either way.
+    @supports (appearance: base-select) {
+      &,
+      &::picker(select) {
+        appearance: base-select;
+      }
+
+      display: flex;
+      align-items: center;
+
+      &::picker-icon {
+        display: none;
+      }
+
+      &::picker(select) {
+        @include surface(overlay);
+
+        margin-top: 0.25rem;
+        padding: 0.25rem;
+        border-radius: var(--og-radius-md);
+        color: var(--og-color-text);
+        font-family: var(--og-font);
+        font-size: 0.875rem;
+      }
+
+      option {
+        padding: 0.5rem 0.625rem;
+        border-radius: var(--og-radius-sm);
+        cursor: pointer;
+
+        &:hover,
+        &:focus-visible {
+          outline: none;
+          background: color-mix(in oklab, var(--og-color-text) 8%, transparent);
+        }
+
+        &:checked {
+          background: color-mix(in oklab, var(--og-color-accent) 14%, transparent);
+          font-weight: var(--og-font-weight-strong);
+        }
+
+        &::checkmark {
+          order: 1;
+          margin-left: auto;
+          color: var(--og-color-accent);
+        }
+      }
+    }
   }
 
   &::after {

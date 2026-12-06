@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { AllThemes } from '../../../../../components/all-themes';
 import { CodeBlock } from '../../../../../components/code-block';
 import { ExampleCard } from '../../../../../components/example-card';
+import { InstallTabs } from '../../../../../components/install-tabs';
 import { ThemeBar } from '../../../../../components/theme-bar';
-import { bySlug, components, withIds } from '../../../../../lib/components';
+import { bySlug, components, withIds, type Variant } from '../../../../../lib/components';
+import { htmlToJsx } from '../../../../../lib/jsx';
 import { slugify } from '../../../../../lib/markdown';
 
 export const dynamicParams = false;
@@ -19,6 +20,18 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
   const doc = bySlug((await params).slug);
   if (!doc) notFound();
   const cli = doc.install?.split(' ')[0] ?? doc.slug;
+  const [first, ...rest] = doc.variants;
+  const example = (v: Variant) => {
+    const code = withIds(v.html, doc.slug);
+    return (
+      <ExampleCard
+        html={v.html}
+        code={code}
+        react={htmlToJsx(code)}
+        previewClassName={doc.slug === 'tooltip' ? 'd-preview--tooltip' : undefined}
+      />
+    );
+  };
 
   return (
     <article className="d-article">
@@ -29,39 +42,37 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
         <ThemeBar compact />
       </div>
 
-      {doc.variants.map((v) => (
-        <section key={v.label} className="d-example">
-          <h2 id={slugify(v.label)}>{v.label}</h2>
-          <ExampleCard
-            html={v.html}
-            code={withIds(v.html, doc.slug)}
-            previewClassName={doc.slug === 'tooltip' ? 'd-preview--tooltip' : undefined}
-          />
-        </section>
-      ))}
+      <section className="d-example">{example(first!)}</section>
 
       <section className="d-example">
-        <h2 id="react">React</h2>
+        <h2 id="installation">Installation</h2>
+        <InstallTabs cli={cli} react />
+      </section>
+
+      <section className="d-example">
+        <h2 id="usage">Usage</h2>
         <CodeBlock code={doc.react} lang="tsx" />
       </section>
 
-      <section className="d-example">
-        <h2 id="every-theme">In every theme</h2>
-        <AllThemes html={doc.variants[0]!.html} tileHtml={doc.tileHtml} layout={doc.tileLayout} />
-      </section>
+      {rest.length > 0 && (
+        <section className="d-example">
+          <h2 id="examples">Examples</h2>
+          {rest.map((v) => (
+            <div key={v.label} className="d-example__item">
+              <h3 id={slugify(v.label)}>{v.label}</h3>
+              {example(v)}
+            </div>
+          ))}
+        </section>
+      )}
 
       <section className="d-example">
-        <h2 id="keyboard">Keyboard and screen readers</h2>
+        <h2 id="accessibility">Accessibility</h2>
         <ul>
           {[...doc.keyboard, ...(doc.notes ?? [])].map((k) => (
             <li key={k}>{k}</li>
           ))}
         </ul>
-      </section>
-
-      <section className="d-example">
-        <h2 id="install">Install</h2>
-        <CodeBlock code={`npx @og-ui/cli add ${cli}\nnpx @og-ui/cli add ${cli} --react   # with the React component`} lang="bash" />
       </section>
     </article>
   );

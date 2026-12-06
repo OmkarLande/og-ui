@@ -22,3 +22,9 @@ export function ogToast(
 export function parseTicker(
   text: string,
 ): { prefix: string; value: number; decimals: number; grouped: boolean; suffix: string } | null;
+
+/** Sorts the table by the clicked .og-table__sort button's column; toggles aria-sort ascending/descending. */
+export function sortTable(button: Element): void;
+
+/** Hides rows of the table named by data-og-filter that don't contain the input's text (one column with data-og-filter-col). */
+export function filterTable(input: HTMLInputElement): void;

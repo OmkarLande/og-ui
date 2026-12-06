@@ -10,6 +10,7 @@ packages/cli/registry/
 test-results/
 playwright-report/
 apps/docs/public/r/
+apps/docs/public/skills/
 **/.taste-skill/
 **/shots/
 apps/docs/out/
