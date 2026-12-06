@@ -225,3 +225,40 @@ test('pagination: current page marked, disabled link does not activate', async (
   await page.keyboard.press('Enter');
   await expect.poll(() => page.url().endsWith('#')).toBe(true);
 });
+
+test('marquee: pauses on focus and with its pause button; the copy is hidden', async ({ page }) => {
+  const marquee = page.locator('#demo-marquee');
+  const state = () => marquee.locator('.og-marquee__track').first().evaluate((el) => getComputedStyle(el).animationPlayState);
+  await expect(marquee.locator('.og-marquee__track').nth(1)).toHaveAttribute('aria-hidden', 'true');
+  expect(await state()).toBe('running');
+  const pause = page.getByRole('button', { name: 'Pause' });
+  await pause.focus();
+  await page.keyboard.press('Enter');
+  await expect(pause).toHaveAttribute('aria-pressed', 'true');
+  await page.mouse.move(0, 0);
+  expect(await state()).toBe('paused');
+  await page.keyboard.press('Space');
+  await expect(pause).toHaveAttribute('aria-pressed', 'false');
+  expect(await state()).toBe('running');
+});
+
+test('ticker: counts up and rests on the figure in the markup', async ({ page }) => {
+  const ticker = page.locator('#demo-ticker');
+  await ticker.scrollIntoViewIfNeeded();
+  await expect(ticker).toHaveText('₹12,800');
+});
+
+test('reduced motion: marquee, beam and ticker stand still', async ({ browser }) => {
+  const context = await browser.newContext({ reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  await page.goto('/?count=0&mode=light');
+  const anim = (sel, pseudo) =>
+    page.locator(sel).first().evaluate((el, p) => getComputedStyle(el, p).animationName, pseudo);
+  expect(await anim('#demo-marquee .og-marquee__track', null)).toBe('none');
+  expect(await anim('.og-beam', '::after')).toBe('none');
+  await expect(page.locator('#demo-marquee .og-marquee__track').nth(1)).toBeHidden();
+  // No count-up: the real figure from the first frame.
+  await expect(page.locator('#demo-ticker')).toHaveText('₹12,800');
+  expect(await page.locator('#demo-ticker').getAttribute('data-og-ticked')).toBeNull();
+  await context.close();
+});

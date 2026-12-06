@@ -62,10 +62,11 @@ Theme, mode and density are attributes on `<html>` or on any element (themes nes
 
 | Component | Markup core | Variants and parts |
 |---|---|---|
-| Button | `<button class="og-button">` | `--primary --ghost --danger`, `--sm --lg`, `--icon`, `--block` |
+| Button | `<button class="og-button">` | `--primary --ghost --danger`, `--sm --lg`, `--icon`, `--block`, `--shine` (one call to action a page) |
 | Badge | `<span class="og-badge og-badge--success">` | `--accent --success --warning --danger`, palette `--1`…`--6`, `--solid` (with `--accent`) |
 | Avatar | `<span class="og-avatar og-avatar--2" role="img" aria-label="Name">AB</span>` | `--sm --lg`, `--1`…`--6`, `og-avatar-group` |
 | Card | `<article class="og-card">` | `__header __title __description __body __footer`, `--tint-1`…`--tint-6` |
+| Kbd | `<kbd class="og-kbd">Ctrl</kbd>` | |
 | Input | `<label class="og-field"><span class="og-label">…</span><input class="og-input"></label>` | `og-hint`, `aria-invalid="true"`, `og-input--multiline` on `<textarea>` |
 | Select | `<span class="og-select"><select>…</select></span>` | inside `og-field` |
 | Checkbox, radio | `<label class="og-check"><input type="checkbox" class="og-checkbox"> …</label>` | `og-radio`, `<fieldset class="og-radio-group">` (+`--row`) |
@@ -83,6 +84,11 @@ Theme, mode and density are attributes on `<html>` or on any element (themes nes
 | Accordion | `<div class="og-accordion"><details name="g"><summary>` | `og-accordion__content`; same `name` = one open |
 | Table | `<div class="og-table-wrap"><table class="og-table">` | `og-table__num` for numbers |
 | Pagination | `<nav class="og-pagination" aria-label="Pagination">` | `__item` (`aria-current="page"`, `aria-disabled="true"`), `__gap` |
+| Bento grid | `<div class="og-bento">` + `og-card og-bento__item` | `__item--wide --tall --large`; tiles in reading order |
+| Marquee | `<div class="og-marquee" id="m">` + two `<ul class="og-marquee__track">`, the second `aria-hidden="true"` | `--reverse --vertical`, `--og-marquee-duration`; a pause button `data-og-pause="m"` |
+| Number ticker | `<span class="og-ticker" data-og-ticker>₹12,800</span>` | write the final figure; `data-og-ticker-from` |
+| Spotlight | add `og-spotlight` to a card or any surface | `--og-spot-size`; decoration only |
+| Border beam | add `og-beam` to one card a page | `--og-beam-duration`; decoration only |
 
 For the full markup of a component, its keyboard behaviour and React props, use the OG UI MCP
 server's `get_component` tool if it's connected, or read https://ui.ogom.in/llms-full.txt.

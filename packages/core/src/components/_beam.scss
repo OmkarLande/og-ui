@@ -1,0 +1,50 @@
+// <article class="og-card og-beam">…</article>
+// A light that travels round the border of a surface, in the accent colour. Decorative:
+// use it on the one thing a page wants noticed (a pricing tier, a new feature).
+// Speed: --og-beam-duration. Under prefers-reduced-motion the light rests on the top edge.
+@property --og-beam-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.og-beam {
+  --og-beam-duration: 6s;
+  --og-beam-width: max(var(--og-border-width), 1px);
+
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: calc(var(--og-border-width) * -1);
+    padding: var(--og-beam-width);
+    border-radius: inherit;
+    background: conic-gradient(
+      from var(--og-beam-angle),
+      transparent 0deg 290deg,
+      color-mix(in oklab, var(--og-color-accent) 40%, transparent) 330deg,
+      var(--og-color-accent) 355deg,
+      transparent 360deg
+    );
+    // Only the ring shows: the padding box minus the content box.
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    pointer-events: none;
+    animation: og-beam var(--og-beam-duration) linear infinite;
+  }
+}
+
+@keyframes og-beam {
+  to {
+    --og-beam-angle: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .og-beam::after {
+    animation: none;
+    --og-beam-angle: 270deg;
+  }
+}

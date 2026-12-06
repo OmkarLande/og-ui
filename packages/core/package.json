@@ -28,7 +28,8 @@
     "access": "public"
   },
   "scripts": {
-    "build": "node scripts/build.mjs"
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/"
   },
   "peerDependencies": {
     "@og-ui/tokens": "workspace:^"

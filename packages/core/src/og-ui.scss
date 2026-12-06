@@ -6,6 +6,7 @@
 @use 'components/badge';
 @use 'components/avatar';
 @use 'components/card';
+@use 'components/kbd';
 // Forms
 @use 'components/input';
 @use 'components/select';
@@ -26,3 +27,9 @@
 @use 'components/accordion';
 @use 'components/table';
 @use 'components/pagination';
+// Motion & layout
+@use 'components/bento';
+@use 'components/marquee';
+@use 'components/ticker';
+@use 'components/spotlight';
+@use 'components/beam';

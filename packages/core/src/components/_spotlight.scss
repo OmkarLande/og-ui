@@ -1,0 +1,32 @@
+// <article class="og-card og-spotlight">…</article>
+// A soft light in the accent colour that follows the pointer across a surface. og-ui.js sets
+// --og-spot-x / --og-spot-y while a mouse or pen is over it; touch and keyboard see the plain
+// surface. Works on any surface (card, button, table wrap). Size: --og-spot-size.
+.og-spotlight {
+  --og-spot-size: 22rem;
+
+  position: relative;
+  isolation: isolate;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      var(--og-spot-size) circle at var(--og-spot-x, 50%) var(--og-spot-y, 50%),
+      color-mix(in oklab, var(--og-color-accent) 18%, transparent),
+      transparent 70%
+    );
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 200ms ease;
+    z-index: -1;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover::after {
+      opacity: 1;
+    }
+  }
+}

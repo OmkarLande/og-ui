@@ -11,3 +11,8 @@ export function ogToast(
     duration?: number;
   },
 ): () => void;
+
+/** Splits a ticker's text ("₹12,800 paid") into prefix, number and suffix. Used by [data-og-ticker]. */
+export function parseTicker(
+  text: string,
+): { prefix: string; value: number; decimals: number; grouped: boolean; suffix: string } | null;

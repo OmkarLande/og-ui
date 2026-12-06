@@ -9,7 +9,7 @@ export interface Variant {
 export interface ComponentDoc {
   slug: string;
   title: string;
-  group: 'Actions & display' | 'Forms' | 'Overlays' | 'Feedback' | 'Navigation & data';
+  group: 'Actions & display' | 'Forms' | 'Overlays' | 'Feedback' | 'Navigation & data' | 'Motion & layout';
   summary: string;
   variants: Variant[];
   react: string;
@@ -46,12 +46,17 @@ export const components: ComponentDoc[] = [
         html: `<button class="og-button og-button--icon" aria-label="Copy link">⧉</button>
 <button class="og-button" disabled>Disabled</button>`,
       },
+      {
+        label: 'Shine (hover it)',
+        html: `<button class="og-button og-button--primary og-button--lg og-button--shine">Start free trial</button>`,
+      },
     ],
     react: `import { Button } from '@og-ui/react';
 
 <Button variant="primary">Save changes</Button>
 <Button variant="ghost" size="sm">Skip</Button>
-<Button icon aria-label="Copy link">⧉</Button>`,
+<Button icon aria-label="Copy link">⧉</Button>
+<Button variant="primary" shine>Start free trial</Button>`,
     keyboard: ['Tab focuses it; Enter and Space activate it (native <button>).', 'An icon button needs an aria-label.'],
   },
   {
@@ -166,6 +171,23 @@ export const components: ComponentDoc[] = [
     react: `// No wrapper needed: use the classes.
 <div className="og-surface og-surface--inset">…</div>`,
     keyboard: ['Presentational only.'],
+  },
+
+  {
+    slug: 'kbd',
+    title: 'Kbd',
+    group: 'Actions & display',
+    summary: 'Keyboard keys for shortcuts in help text, menus and command palettes.',
+    variants: [
+      {
+        label: 'Shortcut',
+        html: `<p style="margin: 0">Search the docs with <kbd class="og-kbd">Ctrl</kbd> <kbd class="og-kbd">K</kbd>, close with <kbd class="og-kbd">Esc</kbd>.</p>`,
+      },
+    ],
+    react: `import { Kbd } from '@og-ui/react';
+
+<Kbd>Ctrl</Kbd> <Kbd>K</Kbd>`,
+    keyboard: ['A native <kbd>: screen readers read the key name. Write keys as they are printed on the keyboard (Ctrl, Shift, Esc).'],
   },
 
   // Forms --------------------------------------------------------------------
@@ -609,9 +631,168 @@ toast('Invoice sent', { variant: 'success', description: 'Acme Ltd will get it i
 // or links: getHref={(p) => \`?page=\${p}\`}`,
     keyboard: ['Tab moves through the links; Enter follows one. A disabled link stays focusable but does nothing.'],
   },
+
+  // Motion & layout ----------------------------------------------------------------
+  {
+    slug: 'marquee',
+    title: 'Marquee',
+    group: 'Motion & layout',
+    summary: 'An endless row of logos, quotes or cards. Pauses on hover and focus, rests under reduced motion.',
+    variants: [
+      {
+        label: 'Logos with a pause button',
+        html: `<div style="display: grid; gap: 0.75rem; width: 100%">
+  <div class="og-marquee" id="{id}-row" style="--og-marquee-duration: 24s">
+    <ul class="og-marquee__track">
+      <li><span class="og-badge og-badge--1">Acme Ltd</span></li>
+      <li><span class="og-badge og-badge--2">Northwind</span></li>
+      <li><span class="og-badge og-badge--3">Globex</span></li>
+      <li><span class="og-badge og-badge--4">Initech</span></li>
+      <li><span class="og-badge og-badge--5">Umbrella</span></li>
+      <li><span class="og-badge og-badge--6">Hooli</span></li>
+    </ul>
+    <ul class="og-marquee__track" aria-hidden="true">
+      <li><span class="og-badge og-badge--1">Acme Ltd</span></li>
+      <li><span class="og-badge og-badge--2">Northwind</span></li>
+      <li><span class="og-badge og-badge--3">Globex</span></li>
+      <li><span class="og-badge og-badge--4">Initech</span></li>
+      <li><span class="og-badge og-badge--5">Umbrella</span></li>
+      <li><span class="og-badge og-badge--6">Hooli</span></li>
+    </ul>
+  </div>
+  <div><button class="og-button og-button--sm" data-og-pause="{id}-row" aria-pressed="false">Pause</button></div>
+</div>`,
+      },
+    ],
+    react: `import { Marquee, Badge, Button } from '@og-ui/react';
+
+const [paused, setPaused] = useState(false);
+<Marquee duration={24} paused={paused} items={clients.map((c) => <Badge key={c}>{c}</Badge>)} />
+<Button size="sm" aria-pressed={paused} onClick={() => setPaused(!paused)}>Pause</Button>`,
+    keyboard: [
+      'The row stops while the pointer is over it or focus is inside it, so links in it can be read and used.',
+      'Moving content that runs past 5 seconds needs a way to stop it (WCAG 2.2.2): add a pause button with data-og-pause="<marquee id>".',
+      'The second track is a copy for the loop with aria-hidden="true", so screen readers read the items once.',
+      'Under prefers-reduced-motion it does not move: the items wrap onto lines.',
+    ],
+  },
+  {
+    slug: 'ticker',
+    title: 'Number ticker',
+    group: 'Motion & layout',
+    summary: 'A figure that counts up once when it scrolls into view. Keeps prefixes, units and separators.',
+    variants: [
+      {
+        label: 'Figures',
+        html: `<div style="display: flex; gap: 2.5rem; flex-wrap: wrap; font-size: 2rem; font-weight: 600">
+  <span class="og-ticker" data-og-ticker>₹12,800</span>
+  <span class="og-ticker" data-og-ticker>99.9%</span>
+  <span class="og-ticker" data-og-ticker>392 pairs</span>
+</div>`,
+      },
+    ],
+    react: `import { Ticker } from '@og-ui/react';
+
+<Ticker>₹12,800</Ticker>
+<Ticker from={90}>99.9%</Ticker>`,
+    keyboard: [
+      'The markup holds the final figure: that is what shows without script, under prefers-reduced-motion and to screen readers.',
+      'It counts once (1.2 s, easing out) and then rests; it never loops.',
+    ],
+  },
+  {
+    slug: 'spotlight',
+    title: 'Spotlight',
+    group: 'Motion & layout',
+    summary: 'A soft accent light that follows the pointer across a card or any surface.',
+    variants: [
+      {
+        label: 'Cards (move the pointer over them)',
+        html: `<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; width: 100%">
+  <article class="og-card og-spotlight">
+    <h3 class="og-card__title">Seven themes</h3>
+    <p class="og-card__description">One attribute switches every component.</p>
+  </article>
+  <article class="og-card og-spotlight">
+    <h3 class="og-card__title">3 KB of script</h3>
+    <p class="og-card__description">Menus, tabs, sliders and toasts. The rest is CSS.</p>
+  </article>
+</div>`,
+      },
+    ],
+    react: `import { Card } from '@og-ui/react';
+
+<Card spotlight title="Seven themes" description="One attribute switches every component." />`,
+    keyboard: [
+      'Decoration only: it follows a mouse or pen, never touch. Keyboard users get the normal focus ring.',
+      'Add og-spotlight to any surface (a button, a table wrap); it needs og-ui.js running.',
+    ],
+  },
+  {
+    slug: 'beam',
+    title: 'Border beam',
+    group: 'Motion & layout',
+    summary: 'A light that travels round a border in the accent colour, for the one thing a page wants noticed.',
+    variants: [
+      {
+        label: 'Pricing tier',
+        html: `<article class="og-card og-beam" style="max-width: 20rem">
+  <header class="og-card__header">
+    <h3 class="og-card__title">Team</h3>
+    <p class="og-card__description">₹2,400 a month for 10 seats</p>
+  </header>
+  <footer class="og-card__footer"><button class="og-button og-button--primary og-button--block">Choose Team</button></footer>
+</article>`,
+      },
+    ],
+    react: `import { Card } from '@og-ui/react';
+
+<Card beam title="Team" description="₹2,400 a month for 10 seats" />`,
+    keyboard: [
+      'Decoration only; it adds nothing for screen readers.',
+      'It loops, so keep it to one element a page. Under prefers-reduced-motion the light rests on the top edge.',
+    ],
+  },
+  {
+    slug: 'bento',
+    title: 'Bento grid',
+    group: 'Motion & layout',
+    summary: 'A feature grid of unequal tiles: wide, tall and large cards on four columns, stacking on phones.',
+    variants: [
+      {
+        label: 'Features',
+        html: `<div class="og-bento" style="width: 100%">
+  <article class="og-card og-bento__item og-bento__item--large og-spotlight">
+    <h3 class="og-card__title">Seven themes, one markup</h3>
+    <p class="og-card__description">Clean, glass, liquid glass, neumorphism, clay, brutal and aurora.</p>
+  </article>
+  <article class="og-card og-bento__item og-bento__item--wide">
+    <h3 class="og-card__title">Light and dark</h3>
+    <p class="og-card__description">Follows the system or a data-og-mode attribute.</p>
+  </article>
+  <article class="og-card og-bento__item">
+    <h3 class="og-card__title">AA contrast</h3>
+    <p class="og-card__description"><span class="og-ticker" data-og-ticker>392</span> pairs checked.</p>
+  </article>
+  <article class="og-card og-bento__item">
+    <h3 class="og-card__title">Any accent</h3>
+    <p class="og-card__description">One --og-accent re-tints every theme.</p>
+  </article>
+</div>`,
+      },
+    ],
+    react: `import { Bento, BentoItem } from '@og-ui/react';
+
+<Bento>
+  <BentoItem size="large" spotlight title="Seven themes, one markup" />
+  <BentoItem size="wide" title="Light and dark" />
+  <BentoItem title="AA contrast" />
+</Bento>`,
+    keyboard: ['Tiles keep source order for screen readers and the keyboard; grid-auto-flow: dense only fills visual gaps, so write tiles in reading order.'],
+  },
 ];
 
-export const groups = ['Actions & display', 'Forms', 'Overlays', 'Feedback', 'Navigation & data'] as const;
+export const groups = ['Actions & display', 'Forms', 'Overlays', 'Feedback', 'Navigation & data', 'Motion & layout'] as const;
 export const bySlug = (slug: string) => components.find((c) => c.slug === slug);
 
 /** Replace {id} so every rendered copy of a snippet has its own ids. */

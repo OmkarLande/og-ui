@@ -8,6 +8,8 @@
  *   - arrow-key navigation for menus (role="menu") and tabs ([data-og-tabs])
  *   - the filled part of range sliders (.og-slider)
  *   - ogToast() notifications
+ *   - the pointer light of .og-spotlight, count-up tickers ([data-og-ticker]) and
+ *     pause buttons for moving content ([data-og-pause])
  *
  * It uses event delegation on the document, so content added later just works.
  * Import once:  import { initOgUI, ogToast } from '@og-ui/core/og-ui.js'; initOgUI();
@@ -19,6 +21,7 @@ let started = false;
 /** Start listening. Safe to call more than once. */
 export function initOgUI(root = document) {
   syncSliders(root);
+  watchTickers(root);
   if (started) return;
   started = true;
   // Screen readers only announce changes to a live region that already existed.
@@ -29,6 +32,7 @@ export function initOgUI(root = document) {
   document.addEventListener('focusout', onTooltipLeave);
   document.addEventListener('mouseout', onTooltipLeave);
   document.addEventListener('input', onInput);
+  document.addEventListener('pointermove', onPointerMove, { passive: true });
   document.addEventListener('toggle', onToggle, true);
   window.addEventListener('resize', repositionOpenPopovers, { passive: true });
   window.addEventListener('scroll', repositionOpenPopovers, { passive: true, capture: true });
@@ -104,6 +108,14 @@ function onClick(event) {
   // Tabs
   const tab = target.closest('[role="tab"]');
   if (tab?.closest('[data-og-tabs]')) selectTab(tab);
+
+  // Pause buttons for moving content (WCAG 2.2.2): toggles data-paused on the target.
+  const pause = target.closest('[data-og-pause]');
+  const moving = pause && document.getElementById(pause.getAttribute('data-og-pause'));
+  if (moving) {
+    const paused = moving.toggleAttribute('data-paused');
+    pause.setAttribute('aria-pressed', String(paused));
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -239,6 +251,75 @@ function syncSlider(input) {
 
 function syncSliders(root) {
   root.querySelectorAll?.('.og-slider').forEach(syncSlider);
+}
+
+// ---------------------------------------------------------------------------
+// Spotlight: the light follows a mouse or pen, never touch
+
+function onPointerMove(event) {
+  if (event.pointerType === 'touch' || !(event.target instanceof Element)) return;
+  const el = event.target.closest('.og-spotlight');
+  if (!el) return;
+  const box = el.getBoundingClientRect();
+  el.style.setProperty('--og-spot-x', `${event.clientX - box.left}px`);
+  el.style.setProperty('--og-spot-y', `${event.clientY - box.top}px`);
+}
+
+// ---------------------------------------------------------------------------
+// Tickers: count up to the number written in the markup, once, when first seen
+
+let tickerObserver = null;
+
+function watchTickers(root) {
+  if (typeof IntersectionObserver === 'undefined') return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  tickerObserver ??= new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        tickerObserver.unobserve(entry.target);
+        countUp(entry.target);
+      }
+    },
+    { threshold: 0.5 },
+  );
+  root.querySelectorAll?.('[data-og-ticker]:not([data-og-ticked])').forEach((el) => {
+    el.setAttribute('data-og-ticked', '');
+    tickerObserver.observe(el);
+  });
+}
+
+/** Splits "₹12,800.50 paid" into its prefix, number and suffix, keeping its format. */
+export function parseTicker(text) {
+  const m = text.match(/-?\d[\d,]*(\.\d+)?/);
+  if (!m) return null;
+  return {
+    prefix: text.slice(0, m.index),
+    value: Number(m[0].replaceAll(',', '')),
+    decimals: m[1] ? m[1].length - 1 : 0,
+    grouped: m[0].includes(','),
+    suffix: text.slice(m.index + m[0].length),
+  };
+}
+
+function countUp(el) {
+  const final = el.textContent;
+  const t = parseTicker(final);
+  if (!t) return;
+  const from = Number(el.getAttribute('data-og-ticker-from') || 0);
+  const format = new Intl.NumberFormat('en-US', {
+    minimumFractionDigits: t.decimals,
+    maximumFractionDigits: t.decimals,
+    useGrouping: t.grouped,
+  });
+  const start = performance.now();
+  const frame = (now) => {
+    const p = Math.min((now - start) / 1200, 1);
+    const eased = 1 - (1 - p) ** 3; // ease-out cubic
+    el.textContent = p < 1 ? t.prefix + format.format(from + (t.value - from) * eased) + t.suffix : final;
+    if (p < 1) requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
 }
 
 // ---------------------------------------------------------------------------

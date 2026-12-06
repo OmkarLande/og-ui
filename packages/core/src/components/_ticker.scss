@@ -1,0 +1,8 @@
+// <span class="og-ticker" data-og-ticker>12,800</span>
+// A number that counts up the first time it scrolls into view (og-ui.js). Write the final
+// value in the markup: that is what shows without script, under prefers-reduced-motion and
+// to screen readers. Optional start value: data-og-ticker-from="0".
+.og-ticker {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}

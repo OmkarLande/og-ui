@@ -18,10 +18,12 @@ export interface ButtonProps extends ComponentPropsWithoutRef<'button'> {
   /** Square icon button. Give it an aria-label. */
   icon?: boolean;
   block?: boolean;
+  /** A band of light sweeps across on hover. One call to action a page. */
+  shine?: boolean;
 }
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
-  { variant, size, icon, block, className, type = 'button', ...props },
+  { variant, size, icon, block, shine, className, type = 'button', ...props },
   ref,
 ) {
   return (
@@ -34,6 +36,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
         size && `og-button--${size}`,
         icon && 'og-button--icon',
         block && 'og-button--block',
+        shine && 'og-button--shine',
         className,
       )}
       {...props}
@@ -50,14 +53,23 @@ export interface CardProps extends Omit<ComponentPropsWithoutRef<'article'>, 'ti
   footer?: ReactNode;
   /** Palette tint 1–6. */
   tint?: Palette;
+  /** A soft accent light follows the pointer. */
+  spotlight?: boolean;
+  /** A light travels round the border. One thing a page. */
+  beam?: boolean;
 }
 
 export const Card = forwardRef<HTMLElement, CardProps>(function Card(
-  { title, description, footer, tint, className, children, ...props },
+  { title, description, footer, tint, spotlight, beam, className, children, ...props },
   ref,
 ) {
+  useOgUI();
   return (
-    <article ref={ref} className={cx('og-card', tint && `og-card--tint-${tint}`, className)} {...props}>
+    <article
+      ref={ref}
+      className={cx('og-card', tint && `og-card--tint-${tint}`, spotlight && 'og-spotlight', beam && 'og-beam', className)}
+      {...props}
+    >
       {(title || description) && (
         <header className="og-card__header">
           {title && <h3 className="og-card__title">{title}</h3>}
@@ -302,4 +314,82 @@ export const Table = forwardRef<HTMLTableElement, ComponentPropsWithoutRef<'tabl
       <table ref={ref} className={cx('og-table', className)} {...props} />
     </div>
   );
+});
+
+// ---------------------------------------------------------------------------
+// Kbd
+
+export const Kbd = forwardRef<HTMLElement, ComponentPropsWithoutRef<'kbd'>>(function Kbd({ className, ...props }, ref) {
+  return <kbd ref={ref} className={cx('og-kbd', className)} {...props} />;
+});
+
+// ---------------------------------------------------------------------------
+// Marquee
+
+export interface MarqueeProps extends ComponentPropsWithoutRef<'div'> {
+  /** The items, each rendered in an <li>. They are drawn twice for the loop; the copy is hidden from screen readers. */
+  items: ReactNode[];
+  /** Seconds for one loop. Default 40. */
+  duration?: number;
+  reverse?: boolean;
+  vertical?: boolean;
+  /** Stops the motion (wire it to a pause button for WCAG 2.2.2). */
+  paused?: boolean;
+}
+
+export const Marquee = forwardRef<HTMLDivElement, MarqueeProps>(function Marquee(
+  { items, duration, reverse, vertical, paused, className, style, ...props },
+  ref,
+) {
+  const track = (copy: boolean) => (
+    <ul className="og-marquee__track" aria-hidden={copy || undefined}>
+      {items.map((item, i) => (
+        <li key={i}>{item}</li>
+      ))}
+    </ul>
+  );
+  return (
+    <div
+      ref={ref}
+      className={cx('og-marquee', reverse && 'og-marquee--reverse', vertical && 'og-marquee--vertical', className)}
+      data-paused={paused || undefined}
+      style={duration ? ({ '--og-marquee-duration': `${duration}s`, ...style } as CSSProperties) : style}
+      {...props}
+    >
+      {track(false)}
+      {track(true)}
+    </div>
+  );
+});
+
+// ---------------------------------------------------------------------------
+// Ticker
+
+export interface TickerProps extends ComponentPropsWithoutRef<'span'> {
+  /** The final text, e.g. "₹12,800". It renders as is on the server and under reduced motion. */
+  children: string;
+  /** Count from this number. Default 0. */
+  from?: number;
+}
+
+/** A number that counts up once, the first time it scrolls into view. */
+export const Ticker = forwardRef<HTMLSpanElement, TickerProps>(function Ticker({ from, className, ...props }, ref) {
+  useOgUI();
+  return <span ref={ref} className={cx('og-ticker', className)} data-og-ticker="" data-og-ticker-from={from} {...props} />;
+});
+
+// ---------------------------------------------------------------------------
+// Bento
+
+export const Bento = forwardRef<HTMLDivElement, ComponentPropsWithoutRef<'div'>>(function Bento({ className, ...props }, ref) {
+  return <div ref={ref} className={cx('og-bento', className)} {...props} />;
+});
+
+export interface BentoItemProps extends CardProps {
+  size?: 'wide' | 'tall' | 'large';
+}
+
+/** A Card that sits in a Bento grid. */
+export const BentoItem = forwardRef<HTMLElement, BentoItemProps>(function BentoItem({ size, className, ...props }, ref) {
+  return <Card ref={ref} className={cx('og-bento__item', size && `og-bento__item--${size}`, className)} {...props} />;
 });
