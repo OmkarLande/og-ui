@@ -81,16 +81,16 @@ const frameworks: [string, string][] = [
 
 const hub = JSON.stringify({
   layout: 'hub',
-  alt: 'OG UI connects to Claude Code, Cursor, GitHub Copilot, the shadcn CLI, npm and any MCP client.',
+  alt: 'OG UI connects to Claude Code, Codex, Gemini, Cursor, VS Code with Copilot, Windsurf and any MCP client.',
   pulse: 'none',
   center: { label: 'OG UI', icon: 'ui:layers' },
   spokes: [
     { label: 'Claude Code', icon: 'claude-code' },
+    { label: 'Codex', icon: 'openai' },
+    { label: 'Gemini', icon: 'gemini' },
     { label: 'Cursor', icon: 'cursor' },
-    { label: 'GitHub Copilot', icon: 'github-copilot' },
-    { label: 'shadcn CLI', icon: 'file:file-type-shadcn' },
-    { label: 'npm', icon: 'npm' },
-    { label: 'MCP clients', icon: 'ui:plug' },
+    { label: 'VS Code', icon: 'visual-studio-code' },
+    { label: 'Windsurf', icon: 'si:windsurf' },
   ],
 });
 
@@ -422,8 +422,9 @@ export default function Home() {
               <div className="span-5">
                 <h2 id="agents-h">A component library coding agents can read</h2>
                 <p className="t-lead" style={{ marginTop: 'var(--s-5)' }}>
-                  Point Claude Code, Cursor or Copilot at OG UI and it writes the right classes. The docs are one text file, and every
-                  component is in a shadcn-compatible registry.
+                  Claude Code, Codex, Gemini CLI, Cursor, Copilot and Windsurf get the OG UI tools through MCP and learn the classes from
+                  the skill. ChatGPT, Gemini and Claude.ai read the docs as one text file. Every component is also in a shadcn-compatible
+                  registry.
                 </p>
                 <div className="facts">
                   <p>
@@ -437,6 +438,10 @@ export default function Home() {
                   </p>
                 </div>
                 <p style={{ marginTop: 'var(--s-6)' }}>
+                  <a className="btn btn--primary btn--arrow" href="#connect">
+                    Connect your agent
+                    {arrow}
+                  </a>{' '}
                   <a className="link" href="/llms.txt">
                     Read llms.txt
                   </a>
@@ -454,8 +459,8 @@ export default function Home() {
             <div className="section-head">
               <h2 id="connect-h">Connect OG UI to your coding agent</h2>
               <p>
-                The MCP server lets an agent list components, read their markup and add them to your project. The skill teaches it the
-                classes and the theme contract. Pick your agent and copy one command.
+                The MCP server gives an agent the components; the skill teaches it the classes and themes. Pick your agent, copy one
+                command.
               </p>
             </div>
             <div className="tabs agent-tabs" role="tablist" aria-label="Coding agent">
@@ -469,6 +474,7 @@ export default function Home() {
                   aria-controls={`agent-${a.id}`}
                   aria-selected={i === 0}
                 >
+                  <img src={`/assets/icons/${a.icon}`} alt="" width="16" height="16" className={a.ink ? 'is-ink' : undefined} />
                   {a.name}
                 </button>
               ))}
@@ -482,7 +488,7 @@ export default function Home() {
                 aria-labelledby={`agent-tab-${a.id}`}
                 hidden={i !== 0}
               >
-                {a.note && <p className="agent-note">{a.note}</p>}
+                <p className="agent-note">{a.intro}</p>
                 {a.link && (
                   <p className="btn-row">
                     <a className="btn btn--primary btn--arrow" href={a.link.href}>
@@ -491,19 +497,55 @@ export default function Home() {
                     </a>
                   </p>
                 )}
-                {[...(a.all ? [{ label: 'MCP server and skill, in one command', code: a.all }] : []), a.mcp, a.skill].map((c) => (
-                  <div key={c.label} className="agent-cmd">
-                    <div className="agent-cmd__head">
-                      <span>{c.label}</span>
-                      <CopyButton text={c.code} className="btn btn--secondary btn--sm" />
+                {(() => {
+                  const cmd = (c: (typeof a.commands)[number]) => (
+                    <div key={c.label} className="agent-cmd">
+                      <p className="agent-cmd__label">{c.label}</p>
+                      {(c.windows ? [['macOS · Linux', c.code], ['Windows · PowerShell', c.windows]] : [['', c.code]]).map(([os, code]) => (
+                        <div key={os} className="agent-cmd__block">
+                          <div className="agent-cmd__head">
+                            <span>{os}</span>
+                            <CopyButton text={code!} className="btn btn--secondary btn--sm" />
+                          </div>
+                          <pre className="agent-cmd__code">{code}</pre>
+                        </div>
+                      ))}
                     </div>
-                    <pre className="agent-cmd__code">{c.code}</pre>
-                  </div>
-                ))}
+                  );
+                  // CLI agents: one combined command, or either part alone, switched in place so the height holds.
+                  // Commands with no Windows variant sit two to a row; commands that have one switch in place.
+                  if (a.commands.every((c) => !c.windows)) return <div className="agent-pair">{a.commands.map(cmd)}</div>;
+                  if (a.commands.length < 2) return a.commands.map(cmd);
+                  const parts = a.commands.map((c) => c.tab ?? c.label);
+                  return (
+                    <>
+                      <div className="tabs agent-parts" role="tablist" aria-label={`${a.name} install`}>
+                        {parts.map((label, j) => (
+                          <button
+                            key={label}
+                            type="button"
+                            className="tab"
+                            role="tab"
+                            id={`${a.id}-part-tab-${j}`}
+                            aria-controls={`${a.id}-part-${j}`}
+                            aria-selected={j === 0}
+                          >
+                            {label}
+                          </button>
+                        ))}
+                      </div>
+                      {a.commands.map((c, j) => (
+                        <div key={c.label} role="tabpanel" id={`${a.id}-part-${j}`} aria-labelledby={`${a.id}-part-tab-${j}`} hidden={j !== 0}>
+                          {cmd(c)}
+                        </div>
+                      ))}
+                    </>
+                  );
+                })()}
               </div>
             ))}
             <p className="agent-foot">
-              Skill commands use curl: run them in macOS or Linux terminals, WSL or Git Bash. The skill is one file:{' '}
+              On Windows, agents that start npx themselves need it wrapped in <code>cmd /c</code>, as the Windows commands do. The skill is one file:{' '}
               <a className="link" href="/skills/og-ui/SKILL.md">
                 SKILL.md
               </a>
