@@ -1,0 +1,68 @@
+@use '../mixins' as *;
+
+// <ol class="og-timeline">
+//   <li class="og-timeline__item">
+//     <span class="og-timeline__marker" aria-hidden="true"></span>
+//     <time class="og-timeline__time" datetime="2024-06">Jun 2024 – now</time>
+//     <h3 class="og-timeline__title">Role, Company</h3>
+//     <p class="og-timeline__body">What happened.</p>
+//   </li>
+// </ol>
+.og-timeline {
+  --_dot: 0.875rem;
+
+  position: relative;
+  display: grid;
+  gap: 1.75rem;
+  margin: 0;
+  padding: 0 0 0 1.75rem;
+  list-style: none;
+  font-family: var(--og-font);
+  color: var(--og-color-text);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset-block: 0.5rem;
+    inset-inline-start: calc(var(--_dot) / 2 - 1px);
+    width: max(var(--og-border-width), 2px);
+    background: var(--og-color-divider);
+  }
+
+  &__item {
+    position: relative;
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  &__marker {
+    position: absolute;
+    inset-block-start: 0.35rem;
+    inset-inline-start: -1.75rem;
+    width: var(--_dot);
+    height: var(--_dot);
+    border: var(--og-border-width) solid var(--og-color-accent-border);
+    border-radius: var(--og-radius-full);
+    background: var(--og-color-accent);
+  }
+
+  &__time {
+    color: var(--og-color-text-muted);
+    font-family: var(--og-font-mono);
+    font-size: 0.8125rem;
+  }
+
+  &__title {
+    margin: 0;
+    font-family: var(--og-font-display);
+    font-size: 1.0625rem;
+    font-weight: var(--og-font-weight-strong);
+  }
+
+  &__body {
+    margin: 0;
+    color: var(--og-color-text-muted);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+}

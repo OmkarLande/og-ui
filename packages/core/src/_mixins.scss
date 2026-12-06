@@ -27,6 +27,10 @@
   }
 }
 
+// The accent as readable text: the raw accent is only guaranteed on its own fill, so text links and eyebrows
+// lean towards the text colour. tokens/scripts/contrast.ts checks this mix in every theme.
+$accent-text: color-mix(in oklab, var(--og-color-accent) 55%, var(--og-color-text));
+
 @mixin focus-ring {
   &:focus-visible {
     outline: 2px solid var(--og-color-focus-ring);

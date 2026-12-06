@@ -89,6 +89,13 @@ Theme, mode and density are attributes on `<html>` or on any element (themes nes
 | Number ticker | `<span class="og-ticker" data-og-ticker>₹12,800</span>` | write the final figure; `data-og-ticker-from` |
 | Spotlight | add `og-spotlight` to a card or any surface | `--og-spot-size`; decoration only |
 | Border beam | add `og-beam` to one card a page | `--og-beam-duration`; decoration only |
+| Navbar | `<header class="og-navbar"><a class="og-navbar__brand">` + `<nav class="og-navbar__links" aria-label="Primary">` | `__link` (`aria-current="page"`), `__actions`, `__toggle` (`data-og-open` an `og-drawer` below 48rem), `--sticky` |
+| Footer | `<footer class="og-footer">` + `og-footer__brand`, `<nav class="og-footer__group" aria-label>` | `__heading`, `__link`, `__legal` |
+| Section header | `<section class="og-section" aria-labelledby>` + `og-section__header` | `__eyebrow __title __lead`; `--hero --center --glow` |
+| Prose, link | `<article class="og-prose">` styles bare h1–h4, p, lists, blockquote, code | `<a class="og-link">` for a themed text link |
+| Timeline | `<ol class="og-timeline"><li class="og-timeline__item">` | `__marker` (aria-hidden), `__time`, `__title`, `__body` |
+| Carousel | `<div class="og-carousel" data-og-carousel role="region" aria-roledescription="carousel" aria-label>` | `__track` (a `div`, `tabindex="0"`), `__slide` (`role="group"`), `__controls`, `__dots`/`__dot`; `data-og-carousel-prev/next`, `data-og-autoplay`, `data-og-carousel-pause`; `--peek` |
+| Frame | `<figure class="og-frame"><img width height alt>` | `--browser`, `--phone`; `<a class="og-frame">` lifts and zooms on hover |
 
 For the full markup of a component, its keyboard behaviour and React props, use the OG UI MCP
 server's `get_component` tool if it's connected, or read https://ui.ogom.in/llms-full.txt.

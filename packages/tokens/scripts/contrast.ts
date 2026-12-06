@@ -119,6 +119,10 @@ for (const t of themes) {
     check('textMuted / bg', parse(c.textMuted), bg);
     check('accentContrast / accent', parse(c.accentContrast), parse(c.accent));
     check('focusRing / bg', parse(c.focusRing), bg, 3);
+    // Accent used as text (section eyebrow, links), mixed as _mixins.scss $accent-text does.
+    const accentText = mix(parse(c.accent), parse(c.text), 0.55);
+    check('accentText / bg', accentText, bg);
+    check('accentText / raised.bgSolid', accentText, parse(surface.raised.bgSolid));
     for (const s of ['raised', 'inset', 'overlay'] as const) {
       const solid = parse(surface[s].bgSolid);
       check(`text / ${s}.bgSolid`, parse(c.text), solid);

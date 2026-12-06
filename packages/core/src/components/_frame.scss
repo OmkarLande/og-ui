@@ -1,0 +1,78 @@
+@use '../mixins' as *;
+
+// <figure class="og-frame og-frame--browser"><img src="…" alt="…" width="1440" height="900"><figcaption>…</figcaption></figure>
+// <figure class="og-frame og-frame--phone"><img …></figure>
+// A framed screenshot. Plain frame = a bordered image; --browser adds a window bar; --phone is a device bezel for portrait app shots.
+.og-frame {
+  @include surface(raised);
+
+  display: grid;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--og-radius-lg);
+  font-family: var(--og-font);
+  color: var(--og-color-text);
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  figcaption {
+    padding: 0.625rem 0.875rem;
+    border-top: var(--og-border-width) solid var(--og-color-divider);
+    color: var(--og-color-text-muted);
+    font-size: 0.8125rem;
+  }
+
+  // A frame that is a link: the picture zooms a hair inside it, the frame lifts 2px.
+  &:is(a) {
+    @include interactive-transition;
+
+    color: inherit;
+    text-decoration: none;
+
+    @include focus-ring;
+
+    img {
+      transition: transform var(--og-motion-duration) var(--og-easing);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        transform: translateY(-2px);
+
+        img {
+          transform: scale(1.02);
+        }
+      }
+    }
+
+    &:active {
+      transform: scale(0.99);
+    }
+  }
+
+  &--browser::before {
+    content: '';
+    height: 2rem;
+    border-bottom: var(--og-border-width) solid var(--og-color-divider);
+    background:
+      radial-gradient(circle at 1rem 50%, var(--og-color-danger) 0 0.25rem, transparent 0.3rem),
+      radial-gradient(circle at 2rem 50%, var(--og-color-warning) 0 0.25rem, transparent 0.3rem),
+      radial-gradient(circle at 3rem 50%, var(--og-color-success) 0 0.25rem, transparent 0.3rem),
+      var(--og-surface-inset-fill);
+  }
+
+  &--phone {
+    width: min(100%, 17rem);
+    margin-inline: auto;
+    padding: 0.5rem;
+    border-radius: calc(var(--og-radius-lg) * 1.5);
+
+    img {
+      border-radius: var(--og-radius-lg);
+    }
+  }
+}

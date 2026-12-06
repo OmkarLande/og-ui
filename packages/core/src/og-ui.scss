@@ -33,3 +33,11 @@
 @use 'components/ticker';
 @use 'components/spotlight';
 @use 'components/beam';
+// Site building blocks
+@use 'components/navbar';
+@use 'components/footer';
+@use 'components/section';
+@use 'components/prose';
+@use 'components/timeline';
+@use 'components/carousel';
+@use 'components/frame';

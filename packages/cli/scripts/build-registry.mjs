@@ -108,7 +108,7 @@ for (const name of cssNames) {
 const special = { menu: ['menu', 'popover'], usetoast: ['toast', 'toast'], themeprovider: ['theme-provider', 'og-ui'] };
 // og-ui.js types come with @og-ui/core, so only the helper file is shared.
 const shared = ['util.ts'].map((f) => file(`components/og/${f}`, read(reactSrc, f), `components/og/${f}`));
-for (const src of ['components.tsx', 'overlays.tsx', 'navigation.tsx', 'theme.tsx']) {
+for (const src of ['components.tsx', 'overlays.tsx', 'navigation.tsx', 'theme.tsx', 'site.tsx']) {
   const code = read(reactSrc, src);
   const exported = [...code.matchAll(/^export (?:const|function) (\w+)/gm)].map((m) => m[1].toLowerCase());
   for (const exp of exported) {

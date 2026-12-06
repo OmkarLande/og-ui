@@ -28,8 +28,10 @@ function rememberInteraction(event) {
 export function initOgUI(root = document) {
   syncSliders(root);
   watchTickers(root);
+  watchCarousels(root);
   if (started) return;
   started = true;
+  document.addEventListener('click', onCarouselClick);
   // Screen readers only announce changes to a live region that already existed.
   toastRegion();
 
@@ -382,6 +384,95 @@ function countUp(el) {
     if (p < 1) requestAnimationFrame(frame);
   };
   requestAnimationFrame(frame);
+}
+
+// ---------------------------------------------------------------------------
+// Carousels: CSS scroll-snap slides; this adds prev/next, the active dot and autoplay
+
+const carousels = new WeakMap();
+const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function watchCarousels(root) {
+  root.querySelectorAll?.('[data-og-carousel]:not([data-og-carousel-ready])').forEach(setupCarousel);
+}
+
+function carouselSlides(el) {
+  return [...(el.querySelector('.og-carousel__track')?.children ?? [])];
+}
+
+function carouselIndex(el) {
+  const left = el.querySelector('.og-carousel__track').getBoundingClientRect().left;
+  let best = 0;
+  let nearest = Infinity;
+  carouselSlides(el).forEach((slide, i) => {
+    const d = Math.abs(slide.getBoundingClientRect().left - left);
+    if (d < nearest) [best, nearest] = [i, d];
+  });
+  return best;
+}
+
+function goToSlide(el, index) {
+  const slides = carouselSlides(el);
+  if (!slides.length) return;
+  slides[(index + slides.length) % slides.length].scrollIntoView({
+    behavior: reducedMotion() ? 'auto' : 'smooth',
+    inline: 'start',
+    block: 'nearest',
+  });
+}
+
+function setupCarousel(el) {
+  const track = el.querySelector('.og-carousel__track');
+  if (!track) return;
+  el.setAttribute('data-og-carousel-ready', '');
+  const state = { paused: false, hovering: false, frame: 0 };
+  carousels.set(el, state);
+
+  const sync = () => {
+    const i = carouselIndex(el);
+    el.querySelectorAll('.og-carousel__dot').forEach((dot, n) => dot.setAttribute('aria-current', String(n === i)));
+  };
+  track.addEventListener(
+    'scroll',
+    () => {
+      cancelAnimationFrame(state.frame);
+      state.frame = requestAnimationFrame(sync);
+    },
+    { passive: true },
+  );
+  sync();
+
+  const interval = Number(el.getAttribute('data-og-autoplay'));
+  if (!interval || reducedMotion()) return;
+  const hold = (on) => () => (state.hovering = on);
+  el.addEventListener('pointerenter', hold(true));
+  el.addEventListener('pointerleave', hold(false));
+  el.addEventListener('focusin', hold(true));
+  el.addEventListener('focusout', hold(false));
+  const timer = setInterval(() => {
+    if (!el.isConnected) return clearInterval(timer);
+    if (state.paused || state.hovering || document.hidden) return;
+    goToSlide(el, carouselIndex(el) + 1);
+  }, interval);
+}
+
+function onCarouselClick(event) {
+  const target = event.target;
+  if (!(target instanceof Element)) return;
+  const control = target.closest(
+    '[data-og-carousel-prev], [data-og-carousel-next], [data-og-carousel-pause], .og-carousel__dot',
+  );
+  const el = control?.closest('[data-og-carousel]');
+  if (!control || !el) return;
+  if (control.matches('[data-og-carousel-prev]')) goToSlide(el, carouselIndex(el) - 1);
+  else if (control.matches('[data-og-carousel-next]')) goToSlide(el, carouselIndex(el) + 1);
+  else if (control.matches('[data-og-carousel-pause]')) {
+    const state = carousels.get(el);
+    if (!state) return;
+    state.paused = !state.paused;
+    control.setAttribute('aria-label', state.paused ? 'Play autoplay' : 'Pause autoplay');
+    control.setAttribute('aria-pressed', String(state.paused));
+  } else goToSlide(el, [...el.querySelectorAll('.og-carousel__dot')].indexOf(control));
 }
 
 // ---------------------------------------------------------------------------
