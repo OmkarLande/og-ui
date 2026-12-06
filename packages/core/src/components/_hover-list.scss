@@ -1,0 +1,166 @@
+@use '../mixins' as *;
+
+// <div class="og-hover-list" data-og-hover-list>
+//   <ul class="og-hover-list__items">
+//     <li class="og-hover-list__item">
+//       <a class="og-hover-list__link" href="/projects/netflix">
+//         <span class="og-hover-list__main">
+//           <span class="og-hover-list__title">Netflix Clone</span>
+//           <span class="og-hover-list__tags"><span>React</span><span>TMDB API</span></span>
+//         </span>
+//         <span class="og-hover-list__cta">View project <svg aria-hidden="true" …/></span>
+//       </a>
+//       <figure class="og-hover-list__preview" aria-hidden="true"><img src="…" alt="" width="640" height="400"></figure>
+//     </li>
+//   </ul>
+// </div>
+// With a mouse, the preview of the hovered row follows the pointer (og-ui.js smooths it). With the keyboard it
+// appears beside the focused row. On touch screens, and where there is no hover, each row shows a small thumbnail.
+// The preview is decoration: the row's text already names the project, so its alt is empty.
+.og-hover-list {
+  position: relative;
+  isolation: isolate;
+  font-family: var(--og-font);
+  color: var(--og-color-text);
+
+  &__items {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: var(--og-border-width) solid var(--og-color-divider);
+  }
+
+  &__item {
+    border-bottom: var(--og-border-width) solid var(--og-color-divider);
+  }
+
+  &__link {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1rem;
+    padding-block: 1.5rem;
+    color: inherit;
+    text-decoration: none;
+    transition: opacity var(--og-motion-duration) var(--og-easing);
+
+    @include focus-ring;
+  }
+
+  &__main {
+    display: grid;
+    gap: 0.375rem;
+    min-width: 0;
+  }
+
+  &__title {
+    font-family: var(--og-font-display);
+    font-size: clamp(1.25rem, 3vw, 1.75rem);
+    font-weight: var(--og-font-weight-strong);
+    line-height: 1.2;
+  }
+
+  &__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+    color: $accent-text;
+    font-family: var(--og-font-mono);
+    font-size: 0.8125rem;
+    font-weight: var(--og-font-weight-strong);
+  }
+
+  &__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    color: var(--og-color-text-muted);
+    font-size: 0.9375rem;
+    white-space: nowrap;
+
+    svg {
+      width: 1em;
+      height: 1em;
+      transition: translate var(--og-motion-duration) var(--og-easing);
+    }
+  }
+
+  // The floating preview. One per row, so there is no image swap or flash; only the hovered row's shows.
+  &__preview {
+    @include surface(overlay);
+
+    position: absolute;
+    left: var(--og-hl-x, 50%);
+    top: var(--og-hl-y, 50%);
+    z-index: 2;
+    width: clamp(9rem, 22vw, 15rem);
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--og-radius-md);
+    opacity: 0;
+    translate: -50% -50%;
+    scale: 0.96;
+    pointer-events: none;
+    transition:
+      opacity var(--og-motion-duration) var(--og-easing),
+      scale var(--og-motion-duration) var(--og-easing);
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+  }
+
+  &__item:focus-within &__preview {
+    opacity: 1;
+    scale: 1;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &__item:hover &__preview {
+      opacity: 1;
+      scale: 1;
+    }
+
+    // The other rows step back while one is hovered.
+    &__items:has(&__item:hover) &__item:not(:hover) &__link {
+      opacity: 0.45;
+    }
+
+    &__link:hover &__cta svg {
+      translate: 2px -2px;
+    }
+  }
+
+  &__link:active {
+    transform: scale(0.995);
+  }
+
+  // No hover (touch): no floating image. Each row shows a small thumbnail instead.
+  @media (hover: none), (pointer: coarse) {
+    &__item {
+      display: grid;
+      grid-template-columns: 4.5rem minmax(0, 1fr);
+      align-items: center;
+      gap: 1rem;
+    }
+
+    &__preview {
+      position: static;
+      grid-row: 1;
+      grid-column: 1;
+      width: auto;
+      opacity: 1;
+      translate: none;
+      scale: 1;
+      box-shadow: none;
+    }
+
+    &__link {
+      grid-row: 1;
+      grid-column: 2;
+      padding-block: 1rem;
+    }
+  }
+}

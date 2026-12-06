@@ -1,0 +1,175 @@
+@use '../mixins' as *;
+
+// <ol class="og-timeline">
+//   <li class="og-timeline__item" aria-current="step">            ← aria-current marks the current role
+//     <span class="og-timeline__marker" aria-hidden="true"></span>
+//     <time class="og-timeline__time" datetime="2025-08">Aug 2025</time>
+//     <div class="og-timeline__content">
+//       <div class="og-timeline__head">
+//         <span class="og-timeline__logo"><img src="/deltax.svg" alt="DeltaX" width="56" height="56"></span>
+//         <div>
+//           <h3 class="og-timeline__title">Associate Product Developer</h3>
+//           <p class="og-timeline__sub">DeltaX <span class="og-badge og-badge--accent">1 yr 5 mo</span></p>
+//         </div>
+//       </div>
+//       <p class="og-timeline__body">Optional summary.</p>
+//       <ul class="og-timeline__list"><li>What you did.</li></ul>
+//     </div>
+//   </li>
+// </ol>
+// Under 48rem the date sits above the content; from 48rem it is a column beside it.
+// Add data-og-timeline-progress to <ol> and the accent line fills down as the page scrolls, lighting each marker
+// (data-reached) as it passes the middle of the screen. Without JavaScript, or under reduced motion, it shows filled.
+.og-timeline {
+  --_dot: 0.875rem;
+  --_gutter: 1.75rem;
+
+  position: relative;
+  display: grid;
+  gap: 2.5rem;
+  margin: 0;
+  padding: 0 0 0 var(--_gutter);
+  list-style: none;
+  font-family: var(--og-font);
+  color: var(--og-color-text);
+
+  // The line runs behind the markers.
+  &::before {
+    content: '';
+    position: absolute;
+    inset-block: 0.5rem;
+    inset-inline-start: calc(var(--_dot) / 2 - 1px);
+    width: max(var(--og-border-width), 2px);
+    background: var(--og-color-divider);
+  }
+
+  // Scroll progress: og-ui.js sets --og-timeline-progress (0 to 1). Only transform changes, so it stays cheap.
+  &[data-og-timeline-progress]::after {
+    content: '';
+    position: absolute;
+    inset-block: 0.5rem;
+    inset-inline-start: calc(var(--_dot) / 2 - 1px);
+    width: max(var(--og-border-width), 2px);
+    background: var(--og-color-accent);
+    transform: scaleY(var(--og-timeline-progress, 1));
+    transform-origin: top;
+  }
+
+  &__item {
+    position: relative;
+    display: grid;
+    gap: 0.75rem 2rem;
+
+    @media (min-width: 48rem) {
+      grid-template-columns: 9rem minmax(0, 1fr);
+      align-items: start;
+    }
+  }
+
+  &__marker {
+    position: absolute;
+    inset-block-start: 0.3rem;
+    inset-inline-start: calc(var(--_gutter) * -1);
+    width: var(--_dot);
+    height: var(--_dot);
+    border: max(var(--og-border-width), 2px) solid var(--og-color-text-muted);
+    border-radius: var(--og-radius-full);
+    background: var(--og-color-bg);
+    transition:
+      background-color var(--og-motion-duration) var(--og-easing),
+      border-color var(--og-motion-duration) var(--og-easing);
+  }
+
+  // A marker the progress line has passed fills with the accent.
+  &[data-og-timeline-progress] &__item[data-reached] &__marker {
+    border-color: var(--og-color-accent-border);
+    background: var(--og-color-accent);
+  }
+
+  // The current role: a filled accent dot with a soft ring.
+  &__item[aria-current='step'] &__marker {
+    border-color: var(--og-color-accent-border);
+    background: var(--og-color-accent);
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--og-color-accent) 28%, transparent);
+  }
+
+  &__time {
+    font-family: var(--og-font-display);
+    font-size: 1.0625rem;
+    font-weight: var(--og-font-weight-strong);
+    line-height: 1.4;
+  }
+
+  &__content {
+    display: grid;
+    gap: 0.75rem;
+    min-width: 0;
+  }
+
+  &__head {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+  }
+
+  // A company logo of any shape: it is contained, never cropped or stretched.
+  &__logo {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    padding: 0.5rem;
+    overflow: hidden;
+    border: var(--og-border-width) solid var(--og-surface-raised-border);
+    border-radius: var(--og-radius-md);
+    background: var(--og-surface-raised-bg-solid);
+
+    img,
+    svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+  }
+
+  &__title {
+    margin: 0;
+    font-family: var(--og-font-display);
+    font-size: 1.1875rem;
+    font-weight: var(--og-font-weight-strong);
+    line-height: 1.25;
+  }
+
+  &__sub {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0.25rem 0 0;
+    color: var(--og-color-text-muted);
+    font-size: 0.9375rem;
+  }
+
+  &__body {
+    margin: 0;
+    color: var(--og-color-text-muted);
+    font-size: 0.9375rem;
+    line-height: 1.65;
+  }
+
+  &__list {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding-inline-start: 1.1rem;
+    color: var(--og-color-text-muted);
+    font-size: 0.9375rem;
+    line-height: 1.65;
+
+    li::marker {
+      color: var(--og-color-text-muted);
+    }
+  }
+}

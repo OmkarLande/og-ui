@@ -70,6 +70,7 @@ function Example() {
 - **Feedback:** `Alert`, `Progress`, `Skeleton`
 - **Navigation & data:** `Tabs`, `Accordion`, `AccordionItem`, `Table`, `Pagination`
 - **Motion & layout:** `Marquee`, `Ticker`, `Bento`, `BentoItem`
+- **Site & pages:** `Navbar`, `Footer`, `Section`, `Prose`, `TextLink`, `Timeline`, `Carousel`, `Frame`, `HoverList`, `LinkPreview`
 - **Utilities:** `cx`, `pageList`
 
 ## Documentation

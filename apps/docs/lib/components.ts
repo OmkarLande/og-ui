@@ -10,7 +10,7 @@ export interface Variant {
 export interface ComponentDoc {
   slug: string;
   title: string;
-  group: 'Actions & display' | 'Forms' | 'Overlays' | 'Feedback' | 'Navigation & data' | 'Motion & layout';
+  group: 'Actions & display' | 'Forms' | 'Overlays' | 'Feedback' | 'Navigation & data' | 'Motion & layout' | 'Site & pages';
   summary: string;
   variants: Variant[];
   react: string;
@@ -1180,9 +1180,364 @@ const [paused, setPaused] = useState(false);
 </Bento>`,
     keyboard: ['Tiles keep source order for screen readers and the keyboard; grid-auto-flow: dense only fills visual gaps, so write tiles in reading order.'],
   },
+
+  // Site & pages -------------------------------------------------------------
+  {
+    slug: 'navbar',
+    title: 'Navbar',
+    group: 'Site & pages',
+    summary: 'A header with brand, links and actions. Below 48rem the links fold into a drawer behind a menu button.',
+    tileLayout: 'full',
+    variants: [
+      {
+        label: 'Navbar with a drawer for small screens',
+        html: `<header class="og-navbar" style="width: 100%">
+  <a class="og-navbar__brand" href="#">OG UI</a>
+  <nav class="og-navbar__links" aria-label="Primary">
+    <a class="og-navbar__link" href="#" aria-current="page">Components</a>
+    <a class="og-navbar__link" href="#">Themes</a>
+    <a class="og-navbar__link" href="#">Install</a>
+  </nav>
+  <div class="og-navbar__actions"><button class="og-button og-button--primary og-button--sm">Get started</button></div>
+  <button class="og-button og-button--icon og-navbar__toggle" data-og-open="{id}-menu" aria-label="Open menu">☰</button>
+</header>
+<dialog class="og-drawer" id="{id}-menu" aria-labelledby="{id}-menu-t">
+  <div class="og-dialog__header"><h2 class="og-dialog__title" id="{id}-menu-t">Menu</h2><button class="og-dialog__close" data-og-close aria-label="Close menu">×</button></div>
+  <div class="og-dialog__body" style="display: grid; gap: 0.5rem">
+    <a class="og-navbar__link" href="#" aria-current="page">Components</a>
+    <a class="og-navbar__link" href="#">Themes</a>
+    <a class="og-navbar__link" href="#">Install</a>
+  </div>
+</dialog>`,
+      },
+    ],
+    react: `import { Navbar } from '@og-ui/react';
+
+<Navbar
+  sticky
+  brand="OG UI"
+  links={[{ href: '/components', label: 'Components', current: true }, { href: '/themes', label: 'Themes' }]}
+  actions={<Button variant="primary" size="sm">Get started</Button>}
+  menuId="site-menu" // the id of an og-drawer holding the same links
+  linkComponent={NextLink}
+/>`,
+    keyboard: [
+      'Links are real <a> elements in a <nav aria-label="Primary">; the current page carries aria-current="page".',
+      'The menu button opens a native drawer: focus is trapped, Esc closes it and focus returns to the button.',
+    ],
+    notes: ['Put the same links in the drawer; the navbar does not clone them. A second <nav> on the page needs its own aria-label.'],
+  },
+  {
+    slug: 'footer',
+    title: 'Footer',
+    group: 'Site & pages',
+    summary: 'A brand line, groups of links and a legal line. Link underlines draw in on hover.',
+    tileLayout: 'full',
+    variants: [
+      {
+        label: 'Footer',
+        html: `<footer class="og-footer" style="width: 100%">
+  <div class="og-footer__brand"><strong>OG UI</strong><p>One component library, seven design themes.</p></div>
+  <nav class="og-footer__group" aria-label="Docs">
+    <h2 class="og-footer__heading">Docs</h2>
+    <a class="og-footer__link" href="#">Components</a>
+    <a class="og-footer__link" href="#">Theming</a>
+  </nav>
+  <nav class="og-footer__group" aria-label="Elsewhere">
+    <h2 class="og-footer__heading">Elsewhere</h2>
+    <a class="og-footer__link" href="#">GitHub</a>
+    <a class="og-footer__link" href="#">npm</a>
+  </nav>
+  <p class="og-footer__legal">© 2026 Omkar Lande. MIT licensed.</p>
+</footer>`,
+      },
+    ],
+    react: `import { Footer } from '@og-ui/react';
+
+<Footer
+  brand="OG UI"
+  tagline="One component library, seven design themes."
+  groups={[{ heading: 'Docs', links: [{ href: '/components', label: 'Components' }] }]}
+  legal="© 2026 Omkar Lande. MIT licensed."
+/>`,
+    keyboard: ['Each group is a <nav> named by its heading (aria-label); links are plain anchors in tab order.'],
+  },
+  {
+    slug: 'section',
+    title: 'Section header',
+    group: 'Site & pages',
+    summary: 'An eyebrow, a heading and a lead line for the top of a page section. --hero makes the title large; --glow adds a soft accent light.',
+    tileLayout: 'wide',
+    variants: [
+      {
+        label: 'Section header',
+        html: `<section class="og-section" aria-labelledby="{id}-t" style="width: 100%; padding-block: 1rem">
+  <header class="og-section__header">
+    <p class="og-section__eyebrow">Portfolio</p>
+    <h2 class="og-section__title" id="{id}-t">Selected works</h2>
+    <p class="og-section__lead">Products built end to end, each with an MCP server so AI assistants can use it directly.</p>
+  </header>
+</section>`,
+      },
+      {
+        label: 'Hero, centred, with glow',
+        html: `<section class="og-section og-section--hero og-section--center og-section--glow" aria-labelledby="{id}-h" style="width: 100%">
+  <header class="og-section__header">
+    <p class="og-section__eyebrow">Components</p>
+    <h1 class="og-section__title" id="{id}-h">Build once, wear any theme</h1>
+    <p class="og-section__lead">One attribute restyles every component.</p>
+  </header>
+</section>`,
+      },
+    ],
+    react: `import { Section } from '@og-ui/react';
+
+<Section hero center glow headingLevel={1} eyebrow="Components" title="Build once, wear any theme" lead="One attribute restyles every component.">
+  {/* page content */}
+</Section>`,
+    keyboard: ['The section is labelled by its heading (aria-labelledby). Use one h1 per page and h2 for the rest.'],
+  },
+  {
+    slug: 'prose',
+    title: 'Prose',
+    group: 'Site & pages',
+    summary: 'Styles bare HTML (headings, lists, quotes, code) inside og-prose, plus og-link for a themed text link.',
+    tileLayout: 'wide',
+    variants: [
+      {
+        label: 'Article text',
+        html: `<article class="og-prose">
+  <h3>Why one contract</h3>
+  <p>Every component reads <code>--og-*</code> variables, so a theme is a file, not a fork. Read the <a href="#">theme guide</a> to add your own.</p>
+  <ul><li>No raw colours in components</li><li>Seven themes, light and dark</li></ul>
+  <blockquote>Change one attribute and the whole page follows.</blockquote>
+</article>`,
+      },
+    ],
+    react: `import { Prose, TextLink } from '@og-ui/react';
+
+<Prose>
+  <h2>Heading</h2>
+  <p>Text with a <TextLink href="/docs">link</TextLink>.</p>
+</Prose>`,
+    keyboard: ['Links keep their underline so they are not told apart by colour alone; focus uses the shared focus ring.'],
+  },
+  {
+    slug: 'timeline',
+    title: 'Timeline',
+    group: 'Site & pages',
+    summary: 'A vertical list of dated steps for experience, changelogs and roadmaps: logo, role, chip and bullets. Add data-og-timeline-progress and the accent line fills as the page scrolls.',
+    tileLayout: 'wide',
+    variants: [
+      {
+        label: 'Timeline',
+        html: `<ol class="og-timeline" data-og-timeline-progress>
+  <li class="og-timeline__item" aria-current="step">
+    <span class="og-timeline__marker" aria-hidden="true"></span>
+    <time class="og-timeline__time" datetime="2025-08">Aug 2025 to now</time>
+    <div class="og-timeline__content">
+      <div class="og-timeline__head">
+        <span class="og-timeline__logo"><svg viewBox="0 0 40 40" role="img" aria-label="DeltaX logo"><circle cx="20" cy="20" r="18" fill="currentColor"/><path d="M12 14h16l-8 14z" fill="var(--og-color-bg)"/></svg></span>
+        <div>
+          <h3 class="og-timeline__title">Associate Product Developer</h3>
+          <p class="og-timeline__sub">DeltaX <span class="og-badge og-badge--accent">1 yr 5 mo</span></p>
+        </div>
+      </div>
+      <ul class="og-timeline__list">
+        <li>Builds full-stack applications on C#, .NET and modern JavaScript.</li>
+        <li>Adds Elasticsearch for fast search across large datasets.</li>
+        <li>Designs data models and tunes queries with Prisma and SQL Server.</li>
+      </ul>
+    </div>
+  </li>
+  <li class="og-timeline__item">
+    <span class="og-timeline__marker" aria-hidden="true"></span>
+    <time class="og-timeline__time" datetime="2025-01">Jan to Jul 2025</time>
+    <div class="og-timeline__content">
+      <div class="og-timeline__head">
+        <div>
+          <h3 class="og-timeline__title">Software Developer Intern</h3>
+          <p class="og-timeline__sub">DeltaX <span class="og-badge">7 months</span></p>
+        </div>
+      </div>
+      <p class="og-timeline__body">Built responsive interfaces, user authentication and faster database queries.</p>
+    </div>
+  </li>
+</ol>`,
+      },
+    ],
+    react: `import { Timeline } from '@og-ui/react';
+
+<Timeline
+  progress // the accent line fills as the page scrolls
+  items={[
+    {
+      time: 'Aug 2025 to now',
+      dateTime: '2025-08',
+      current: true,
+      logo: <img src="/deltax.svg" alt="DeltaX" width={56} height={56} />,
+      title: 'Associate Product Developer',
+      subtitle: 'DeltaX',
+      badge: '1 yr 5 mo',
+      points: ['Builds full-stack apps on C# and .NET.', 'Adds Elasticsearch for search.'],
+    },
+  ]}
+/>`,
+    keyboard: [
+      'It is an ordered list, so screen readers announce the position. The marker is decoration (aria-hidden); aria-current="step" marks the current role.',
+      'With data-og-timeline-progress the line and markers follow the scroll position; under reduced motion, or without JavaScript, the line shows filled and nothing moves.',
+    ],
+    notes: ['Give a logo an alt (the company name) and its real width and height. The frame contains it, so any aspect ratio works.'],
+  },
+  {
+    slug: 'carousel',
+    title: 'Carousel',
+    group: 'Site & pages',
+    summary: 'Scroll-snap slides with previous/next buttons, dots and optional autoplay. Swipe and the keyboard work without JavaScript.',
+    tileLayout: 'wide',
+    variants: [
+      {
+        label: 'Carousel',
+        html: `<div class="og-carousel" data-og-carousel role="region" aria-roledescription="carousel" aria-label="Highlights" style="width: 100%; max-width: 28rem">
+  <div class="og-carousel__track" tabindex="0" aria-label="Highlights slides">
+    <div class="og-carousel__slide" role="group" aria-roledescription="slide" aria-label="1 of 3"><article class="og-card og-card--tint-1"><h3 class="og-card__title">Seven themes</h3><p class="og-card__description">One attribute switches the whole page.</p></article></div>
+    <div class="og-carousel__slide" role="group" aria-roledescription="slide" aria-label="2 of 3"><article class="og-card og-card--tint-2"><h3 class="og-card__title">Native elements</h3><p class="og-card__description">Dialog, popover and details do the work.</p></article></div>
+    <div class="og-carousel__slide" role="group" aria-roledescription="slide" aria-label="3 of 3"><article class="og-card og-card--tint-3"><h3 class="og-card__title">AI-ready</h3><p class="og-card__description">An MCP server lists every component.</p></article></div>
+  </div>
+  <div class="og-carousel__controls">
+    <button class="og-button og-button--icon" data-og-carousel-prev aria-label="Previous slide">‹</button>
+    <div class="og-carousel__dots">
+      <button class="og-carousel__dot" aria-label="Slide 1" aria-current="true"></button>
+      <button class="og-carousel__dot" aria-label="Slide 2" aria-current="false"></button>
+      <button class="og-carousel__dot" aria-label="Slide 3" aria-current="false"></button>
+    </div>
+    <button class="og-button og-button--icon" data-og-carousel-next aria-label="Next slide">›</button>
+  </div>
+</div>`,
+      },
+    ],
+    react: `import { Carousel } from '@og-ui/react';
+
+<Carousel label="Projects" slides={[<Card1 />, <Card2 />, <Card3 />]} />
+// autoplay={5000} adds a pause button and stops on hover, focus and reduced motion`,
+    keyboard: [
+      'The track is focusable (tabindex="0"): arrow keys scroll it. Previous, next and the dots are buttons.',
+      'Autoplay is off unless you set data-og-autoplay; when on it pauses on hover and focus, never runs under reduced motion, and the pause button has aria-pressed.',
+    ],
+    notes: ['Prefer a manual carousel. Auto-advancing content is hard to read; use autoplay only for decoration.'],
+  },
+  {
+    slug: 'frame',
+    title: 'Frame',
+    group: 'Site & pages',
+    summary: 'A framed screenshot: plain, with a browser bar, or a phone bezel. A linked frame lifts and zooms on hover.',
+    tileLayout: 'wide',
+    variants: [
+      {
+        label: 'Browser',
+        html: `<figure class="og-frame og-frame--browser" style="width: 100%; max-width: 26rem"><img src="/images/studio-workspace.jpg" alt="A studio desk with a laptop and notes" width="640" height="400" /></figure>`,
+      },
+      {
+        label: 'Phone',
+        html: `<figure class="og-frame og-frame--phone"><img src="/images/hero-mountain.jpg" alt="A mountain ridge at dawn" width="400" height="640" style="aspect-ratio: 9 / 16; object-fit: cover" /></figure>`,
+      },
+    ],
+    react: `import { Frame } from '@og-ui/react';
+
+<Frame variant="browser"><img src="/shot.webp" alt="The dashboard" width={1440} height={900} /></Frame>
+<Frame variant="phone" href="/project"><img src="/app.webp" alt="The Today screen" width={430} height={907} /></Frame>`,
+    keyboard: ['A frame with href is one link (focus ring on the frame); the image alt text is its name.'],
+  },
+  {
+    slug: 'hover-list',
+    title: 'Hover image list',
+    group: 'Site & pages',
+    summary: 'Rows with a title, tags and a link. A preview image follows the pointer; the keyboard gets it beside the focused row and touch screens a thumbnail.',
+    tileLayout: 'wide',
+    variants: [
+      {
+        label: 'Project list',
+        html: `<div class="og-hover-list" data-og-hover-list>
+  <ul class="og-hover-list__items">
+    <li class="og-hover-list__item">
+      <a class="og-hover-list__link" href="#">
+        <span class="og-hover-list__main"><span class="og-hover-list__title">ReadPath</span><span class="og-hover-list__tags"><span>Go</span><span>PostgreSQL</span><span>MCP</span></span></span>
+        <span class="og-hover-list__cta">View project <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></span>
+      </a>
+      <figure class="og-hover-list__preview" aria-hidden="true"><img src="/images/studio-workspace.jpg" alt="" width="640" height="400" /></figure>
+    </li>
+    <li class="og-hover-list__item">
+      <a class="og-hover-list__link" href="#">
+        <span class="og-hover-list__main"><span class="og-hover-list__title">Donna</span><span class="og-hover-list__tags"><span>Expo</span><span>Go</span><span>MCP</span></span></span>
+        <span class="og-hover-list__cta">View project <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></span>
+      </a>
+      <figure class="og-hover-list__preview" aria-hidden="true"><img src="/images/architecture-minimal.jpg" alt="" width="640" height="400" /></figure>
+    </li>
+    <li class="og-hover-list__item">
+      <a class="og-hover-list__link" href="#">
+        <span class="og-hover-list__main"><span class="og-hover-list__title">OG UI</span><span class="og-hover-list__tags"><span>TypeScript</span><span>Design tokens</span></span></span>
+        <span class="og-hover-list__cta">View project <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></span>
+      </a>
+      <figure class="og-hover-list__preview" aria-hidden="true"><img src="/images/abstract-glass.jpg" alt="" width="640" height="400" /></figure>
+    </li>
+  </ul>
+</div>`,
+      },
+    ],
+    react: `import { HoverList } from '@og-ui/react';
+
+<HoverList
+  items={[
+    {
+      title: 'ReadPath',
+      href: '/projects/readpath',
+      tags: ['Go', 'PostgreSQL', 'MCP'],
+      preview: <img src="/readpath.webp" alt="" width={640} height={400} />,
+    },
+  ]}
+  linkComponent={NextLink}
+/>`,
+    keyboard: [
+      'Each row is one link, so Tab walks the rows and Enter opens one. The preview is decoration (aria-hidden, empty alt): the row text already names the project.',
+      'With a mouse the preview follows the pointer. With the keyboard it appears beside the focused row. Under reduced motion it follows without smoothing; on touch screens it becomes a thumbnail.',
+    ],
+    notes: ['Give each preview its real width and height so the page does not jump. Keep the text in the link self-explanatory.'],
+  },
+  {
+    slug: 'link-preview',
+    title: 'Link preview',
+    group: 'Site & pages',
+    summary: 'A text link that shows a preview picture above it on hover and keyboard focus. The card leans towards the pointer and stays on screen.',
+    tileLayout: 'wide',
+    variants: [
+      {
+        label: 'Inline links',
+        html: `<p style="max-width: 32rem; line-height: 2.2; margin-top: 3.5rem">
+  Our docs live at
+  <a class="og-link og-link-preview" href="#">ui.ogom.in<span class="og-link-preview__card" aria-hidden="true"><img src="/images/studio-workspace.jpg" alt="" width="640" height="400" /></span></a>
+  and the code at
+  <a class="og-link og-link-preview" href="#">GitHub<span class="og-link-preview__card" aria-hidden="true"><img src="/images/architecture-minimal.jpg" alt="" width="640" height="400" /></span></a>.
+</p>`,
+      },
+    ],
+    react: `import { LinkPreview } from '@og-ui/react';
+
+<p>
+  Read the docs at{' '}
+  <LinkPreview href="https://ui.ogom.in" preview={<img src="/ui-home.webp" alt="" width={640} height={400} />}>
+    ui.ogom.in
+  </LinkPreview>.
+</p>`,
+    keyboard: [
+      'It is a normal link: Tab focuses it and Enter follows it. Focus shows the preview too, so keyboard users get the same picture.',
+      'The picture is decoration (aria-hidden, empty alt), so the link text must make sense alone. Touch screens have no hover, so they get the plain link.',
+      'The card leans half as far as the pointer from the link middle, stays 8px inside the screen, and opens below the link when there is no room above.',
+    ],
+    notes: ['OG UI makes no network calls. To preview a live page, save a screenshot of it at build time and point the image at that file.'],
+  },
 ];
 
-export const groups = ['Actions & display', 'Forms', 'Overlays', 'Feedback', 'Navigation & data', 'Motion & layout'] as const;
+export const groups = ['Actions & display', 'Forms', 'Overlays', 'Feedback', 'Navigation & data', 'Motion & layout', 'Site & pages'] as const;
 export const bySlug = (slug: string) => components.find((c) => c.slug === slug);
 
 /** Replace {id} so every rendered copy of a snippet has its own ids. */

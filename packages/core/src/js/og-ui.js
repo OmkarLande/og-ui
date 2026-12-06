@@ -28,8 +28,14 @@ function rememberInteraction(event) {
 export function initOgUI(root = document) {
   syncSliders(root);
   watchTickers(root);
+  watchCarousels(root);
+  watchTimelines(root);
+  watchHoverLists(root);
   if (started) return;
   started = true;
+  document.addEventListener('click', onCarouselClick);
+  document.addEventListener('pointermove', onLinkPreviewMove, { passive: true });
+  document.addEventListener('focusin', onLinkPreviewMove);
   // Screen readers only announce changes to a live region that already existed.
   toastRegion();
 
@@ -382,6 +388,232 @@ function countUp(el) {
     if (p < 1) requestAnimationFrame(frame);
   };
   requestAnimationFrame(frame);
+}
+
+// ---------------------------------------------------------------------------
+// Carousels: CSS scroll-snap slides; this adds prev/next, the active dot and autoplay
+
+const carousels = new WeakMap();
+const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function watchCarousels(root) {
+  root.querySelectorAll?.('[data-og-carousel]:not([data-og-carousel-ready])').forEach(setupCarousel);
+}
+
+function carouselSlides(el) {
+  return [...(el.querySelector('.og-carousel__track')?.children ?? [])];
+}
+
+function carouselIndex(el) {
+  const left = el.querySelector('.og-carousel__track').getBoundingClientRect().left;
+  let best = 0;
+  let nearest = Infinity;
+  carouselSlides(el).forEach((slide, i) => {
+    const d = Math.abs(slide.getBoundingClientRect().left - left);
+    if (d < nearest) [best, nearest] = [i, d];
+  });
+  return best;
+}
+
+function goToSlide(el, index) {
+  const slides = carouselSlides(el);
+  if (!slides.length) return;
+  slides[(index + slides.length) % slides.length].scrollIntoView({
+    behavior: reducedMotion() ? 'auto' : 'smooth',
+    inline: 'start',
+    block: 'nearest',
+  });
+}
+
+function setupCarousel(el) {
+  const track = el.querySelector('.og-carousel__track');
+  if (!track) return;
+  el.setAttribute('data-og-carousel-ready', '');
+  const state = { paused: false, hovering: false, frame: 0 };
+  carousels.set(el, state);
+
+  const sync = () => {
+    const i = carouselIndex(el);
+    el.querySelectorAll('.og-carousel__dot').forEach((dot, n) => dot.setAttribute('aria-current', String(n === i)));
+  };
+  track.addEventListener(
+    'scroll',
+    () => {
+      cancelAnimationFrame(state.frame);
+      state.frame = requestAnimationFrame(sync);
+    },
+    { passive: true },
+  );
+  sync();
+
+  const interval = Number(el.getAttribute('data-og-autoplay'));
+  if (!interval || reducedMotion()) return;
+  const hold = (on) => () => (state.hovering = on);
+  el.addEventListener('pointerenter', hold(true));
+  el.addEventListener('pointerleave', hold(false));
+  el.addEventListener('focusin', hold(true));
+  el.addEventListener('focusout', hold(false));
+  const timer = setInterval(() => {
+    if (!el.isConnected) return clearInterval(timer);
+    if (state.paused || state.hovering || document.hidden) return;
+    goToSlide(el, carouselIndex(el) + 1);
+  }, interval);
+}
+
+function onCarouselClick(event) {
+  const target = event.target;
+  if (!(target instanceof Element)) return;
+  const control = target.closest(
+    '[data-og-carousel-prev], [data-og-carousel-next], [data-og-carousel-pause], .og-carousel__dot',
+  );
+  const el = control?.closest('[data-og-carousel]');
+  if (!control || !el) return;
+  if (control.matches('[data-og-carousel-prev]')) goToSlide(el, carouselIndex(el) - 1);
+  else if (control.matches('[data-og-carousel-next]')) goToSlide(el, carouselIndex(el) + 1);
+  else if (control.matches('[data-og-carousel-pause]')) {
+    const state = carousels.get(el);
+    if (!state) return;
+    state.paused = !state.paused;
+    control.setAttribute('aria-label', state.paused ? 'Play autoplay' : 'Pause autoplay');
+    control.setAttribute('aria-pressed', String(state.paused));
+  } else goToSlide(el, [...el.querySelectorAll('.og-carousel__dot')].indexOf(control));
+}
+
+// ---------------------------------------------------------------------------
+// Timelines: the accent line fills down as the page scrolls (data-og-timeline-progress)
+
+const timelines = new Map(); // <ol> -> its markers, paired with their items
+let timelineFrame = 0;
+let timelinesWired = false;
+
+function watchTimelines(root) {
+  const lists = root.querySelectorAll?.('[data-og-timeline-progress]:not([data-og-timeline-ready])') ?? [];
+  for (const el of lists) {
+    el.setAttribute('data-og-timeline-ready', '');
+    timelines.set(
+      el,
+      [...el.querySelectorAll('.og-timeline__item')].map((item) => ({
+        item,
+        marker: item.querySelector('.og-timeline__marker'),
+      })),
+    );
+  }
+  if (!timelines.size) return;
+  if (reducedMotion()) {
+    // No movement: show every marker reached and the line full.
+    for (const [el, rows] of timelines) {
+      el.style.setProperty('--og-timeline-progress', '1');
+      rows.forEach(({ item }) => item.setAttribute('data-reached', ''));
+    }
+    return;
+  }
+  if (!timelinesWired) {
+    timelinesWired = true;
+    addEventListener('scroll', queueTimelines, { passive: true });
+    addEventListener('resize', queueTimelines, { passive: true });
+  }
+  queueTimelines();
+}
+
+function queueTimelines() {
+  timelineFrame ||= requestAnimationFrame(updateTimelines);
+}
+
+function updateTimelines() {
+  timelineFrame = 0;
+  // The "reading line" is the middle of the screen: what is above it has been passed.
+  const line = innerHeight / 2;
+  for (const [el, rows] of timelines) {
+    if (!el.isConnected) {
+      timelines.delete(el);
+      continue;
+    }
+    const box = el.getBoundingClientRect();
+    if (box.bottom < -200 || box.top > innerHeight + 200) continue; // far off screen
+    const progress = Math.min(1, Math.max(0, (line - box.top) / box.height));
+    el.style.setProperty('--og-timeline-progress', progress.toFixed(4));
+    for (const { item, marker } of rows) {
+      const m = marker?.getBoundingClientRect();
+      item.toggleAttribute('data-reached', !!m && m.top + m.height / 2 <= line);
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Hover image lists: the hovered row's preview follows the pointer, smoothed
+
+function watchHoverLists(root) {
+  const lists = root.querySelectorAll?.('[data-og-hover-list]:not([data-og-hover-list-ready])') ?? [];
+  for (const el of lists) setupHoverList(el);
+}
+
+function setupHoverList(el) {
+  el.setAttribute('data-og-hover-list-ready', '');
+  const pos = { x: 0, y: 0, tx: 0, ty: 0, frame: 0, inside: false };
+  const apply = () => {
+    el.style.setProperty('--og-hl-x', `${pos.x.toFixed(1)}px`);
+    el.style.setProperty('--og-hl-y', `${pos.y.toFixed(1)}px`);
+  };
+  const step = () => {
+    pos.frame = 0;
+    // Ease a fraction of the way each frame; stop once it is within half a pixel.
+    pos.x += (pos.tx - pos.x) * 0.2;
+    pos.y += (pos.ty - pos.y) * 0.2;
+    apply();
+    if (Math.abs(pos.tx - pos.x) > 0.5 || Math.abs(pos.ty - pos.y) > 0.5) pos.frame = requestAnimationFrame(step);
+  };
+  const aim = (x, y, jump) => {
+    pos.tx = x;
+    pos.ty = y;
+    if (jump || reducedMotion()) {
+      cancelAnimationFrame(pos.frame);
+      pos.frame = 0;
+      [pos.x, pos.y] = [x, y];
+      apply();
+    } else pos.frame ||= requestAnimationFrame(step);
+  };
+
+  el.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    const box = el.getBoundingClientRect();
+    // Jump on the first move into the list so the preview does not fly in from where it last was.
+    aim(e.clientX - box.left, e.clientY - box.top, !pos.inside);
+    pos.inside = true;
+  });
+  el.addEventListener('pointerleave', () => (pos.inside = false));
+  // Keyboard: park the preview beside the focused row, in the right third of the list.
+  el.addEventListener('focusin', (e) => {
+    if (!(e.target instanceof Element) || !e.target.matches(':focus-visible')) return;
+    const box = el.getBoundingClientRect();
+    const row = e.target.closest('.og-hover-list__item')?.getBoundingClientRect();
+    if (row) aim(box.width * 0.66, row.top - box.top + row.height / 2, true);
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Link previews: the card leans towards the pointer and stays on screen; near the top it opens below
+
+function onLinkPreviewMove(event) {
+  const target = event.target;
+  if (!(target instanceof Element)) return;
+  if (event.type === 'pointermove' && event.pointerType !== 'mouse') return;
+  const link = target.closest('.og-link-preview');
+  const card = link?.querySelector('.og-link-preview__card');
+  if (!link || !card) return;
+
+  const box = link.getBoundingClientRect();
+  const width = card.offsetWidth;
+  const height = card.offsetHeight;
+  const edge = 8;
+  const center = box.left + box.width / 2;
+  // Lean half as far as the pointer is from the link's middle (none for keyboard focus), then keep the card inside the screen.
+  const lean = event.type === 'pointermove' ? (event.clientX - center) * 0.5 : 0;
+  const min = edge + width / 2 - center;
+  const max = innerWidth - edge - width / 2 - center;
+  link.style.setProperty('--og-lp-x', `${Math.max(min, Math.min(max, lean)).toFixed(1)}px`);
+  // Not enough room above: open below.
+  if (box.top < height + 16) link.setAttribute('data-og-side', 'bottom');
+  else link.removeAttribute('data-og-side');
 }
 
 // ---------------------------------------------------------------------------

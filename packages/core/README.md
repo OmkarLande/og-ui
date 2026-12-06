@@ -59,6 +59,7 @@ Works seamlessly with **HTML, React, Vue, Angular, Svelte, and Astro**.
 - **Feedback:** `toast`, `alert`, `progress`, `skeleton`
 - **Navigation & data:** `tabs`, `accordion`, `table`, `pagination`
 - **Motion & layout:** `marquee`, `ticker`, `spotlight`, `beam`, `bento`
+- **Site & pages:** `navbar`, `footer`, `section`, `prose`, `timeline`, `carousel`, `frame`, `hover-list`, `link-preview`
 
 ## Behaviours (`og-ui.js`)
 

@@ -338,6 +338,138 @@
             <a class="og-pagination__item" href="#" aria-label="Next page">›</a>
           </nav>
 
+          <header class="og-navbar pg-full">
+            <a class="og-navbar__brand" href="#">OG UI</a>
+            <nav class="og-navbar__links" aria-label="Primary">
+              <a class="og-navbar__link" href="#" aria-current="page">Components</a>
+              <a class="og-navbar__link" href="#">Themes</a>
+              <a class="og-navbar__link" href="#">Install</a>
+            </nav>
+            <div class="og-navbar__actions"><button class="og-button og-button--primary og-button--sm">Get started</button></div>
+            <button class="og-button og-button--icon og-navbar__toggle" data-og-open="pg-site-menu" aria-label="Open menu">☰</button>
+          </header>
+          <dialog class="og-drawer" id="pg-site-menu" aria-labelledby="pg-site-menu-t">
+            <header class="og-dialog__header">
+              <h2 class="og-dialog__title" id="pg-site-menu-t">Menu</h2>
+              <button class="og-dialog__close" data-og-close aria-label="Close menu">×</button>
+            </header>
+            <div class="og-dialog__body pg-stack">
+              <a class="og-navbar__link" href="#" aria-current="page">Components</a>
+              <a class="og-navbar__link" href="#">Themes</a>
+            </div>
+          </dialog>
+
+          <section class="og-section og-section--glow pg-full" aria-labelledby="pg-section-t">
+            <header class="og-section__header">
+              <p class="og-section__eyebrow">Portfolio</p>
+              <h2 class="og-section__title" id="pg-section-t">Selected works</h2>
+              <p class="og-section__lead">Products built end to end, each with an MCP server so AI assistants can use it directly.</p>
+            </header>
+            <article class="og-prose">
+              <h3>Why one contract</h3>
+              <p>Every component reads <code>--og-*</code> variables, so a theme is a file, not a fork. Read the <a href="#">theme guide</a> to add your own.</p>
+              <ul><li>No raw colours in components</li><li>Seven themes, light and dark</li></ul>
+              <blockquote>Change one attribute and the whole page follows.</blockquote>
+            </article>
+          </section>
+
+          <ol class="og-timeline pg-full" data-og-timeline-progress>
+  <li class="og-timeline__item" aria-current="step">
+    <span class="og-timeline__marker" aria-hidden="true"></span>
+    <time class="og-timeline__time" datetime="2025-08">Aug 2025 to now</time>
+    <div class="og-timeline__content">
+      <div class="og-timeline__head">
+        <span class="og-timeline__logo"><svg viewBox="0 0 40 40" role="img" aria-label="DeltaX logo"><circle cx="20" cy="20" r="18" fill="currentColor"/><path d="M12 14h16l-8 14z" fill="var(--og-color-bg)"/></svg></span>
+        <div>
+          <h3 class="og-timeline__title">Associate Product Developer</h3>
+          <p class="og-timeline__sub">DeltaX <span class="og-badge og-badge--accent">1 yr 5 mo</span></p>
+        </div>
+      </div>
+      <ul class="og-timeline__list">
+        <li>Builds full-stack applications on C#, .NET and modern JavaScript.</li>
+        <li>Adds Elasticsearch for fast search across large datasets.</li>
+        <li>Designs data models and tunes queries with Prisma and SQL Server.</li>
+      </ul>
+    </div>
+  </li>
+  <li class="og-timeline__item">
+    <span class="og-timeline__marker" aria-hidden="true"></span>
+    <time class="og-timeline__time" datetime="2025-01">Jan to Jul 2025</time>
+    <div class="og-timeline__content">
+      <div class="og-timeline__head">
+        <div>
+          <h3 class="og-timeline__title">Software Developer Intern</h3>
+          <p class="og-timeline__sub">DeltaX <span class="og-badge">7 months</span></p>
+        </div>
+      </div>
+      <p class="og-timeline__body">Built responsive interfaces, user authentication and faster database queries.</p>
+    </div>
+  </li>
+</ol>
+
+          <div class="og-carousel pg-full" data-og-carousel role="region" aria-roledescription="carousel" aria-label="Highlights">
+            <div class="og-carousel__track" tabindex="0" aria-label="Highlights slides">
+              <div class="og-carousel__slide" role="group" aria-roledescription="slide" aria-label="1 of 3"><article class="og-card og-card--tint-1"><h3 class="og-card__title">Seven themes</h3><p class="og-card__description">One attribute switches the whole page.</p></article></div>
+              <div class="og-carousel__slide" role="group" aria-roledescription="slide" aria-label="2 of 3"><article class="og-card og-card--tint-2"><h3 class="og-card__title">Native elements</h3><p class="og-card__description">Dialog, popover and details do the work.</p></article></div>
+              <div class="og-carousel__slide" role="group" aria-roledescription="slide" aria-label="3 of 3"><article class="og-card og-card--tint-3"><h3 class="og-card__title">AI-ready</h3><p class="og-card__description">An MCP server lists every component.</p></article></div>
+            </div>
+            <div class="og-carousel__controls">
+              <button class="og-button og-button--icon" data-og-carousel-prev aria-label="Previous slide">‹</button>
+              <div class="og-carousel__dots">
+                <button class="og-carousel__dot" aria-label="Slide 1" aria-current="true"></button>
+                <button class="og-carousel__dot" aria-label="Slide 2" aria-current="false"></button>
+                <button class="og-carousel__dot" aria-label="Slide 3" aria-current="false"></button>
+              </div>
+              <button class="og-button og-button--icon" data-og-carousel-next aria-label="Next slide">›</button>
+            </div>
+          </div>
+
+<div class="og-hover-list pg-full" data-og-hover-list>
+  <ul class="og-hover-list__items">
+    <li class="og-hover-list__item">
+      <a class="og-hover-list__link" href="#">
+        <span class="og-hover-list__main"><span class="og-hover-list__title">ReadPath</span><span class="og-hover-list__tags"><span>Go</span><span>PostgreSQL</span><span>MCP</span></span></span>
+        <span class="og-hover-list__cta">View project <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></span>
+      </a>
+      <figure class="og-hover-list__preview" aria-hidden="true"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='400'%3E%3Crect width='640' height='400' fill='%2394a3b8'/%3E%3C/svg%3E" alt="" width="640" height="400" /></figure>
+    </li>
+    <li class="og-hover-list__item">
+      <a class="og-hover-list__link" href="#">
+        <span class="og-hover-list__main"><span class="og-hover-list__title">Donna</span><span class="og-hover-list__tags"><span>Expo</span><span>Go</span><span>MCP</span></span></span>
+        <span class="og-hover-list__cta">View project <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></span>
+      </a>
+      <figure class="og-hover-list__preview" aria-hidden="true"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='400'%3E%3Crect width='640' height='400' fill='%23a78b6c'/%3E%3C/svg%3E" alt="" width="640" height="400" /></figure>
+    </li>
+    <li class="og-hover-list__item">
+      <a class="og-hover-list__link" href="#">
+        <span class="og-hover-list__main"><span class="og-hover-list__title">OG UI</span><span class="og-hover-list__tags"><span>TypeScript</span><span>Design tokens</span></span></span>
+        <span class="og-hover-list__cta">View project <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></span>
+      </a>
+      <figure class="og-hover-list__preview" aria-hidden="true"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='400'%3E%3Crect width='640' height='400' fill='%236ca79c'/%3E%3C/svg%3E" alt="" width="640" height="400" /></figure>
+    </li>
+  </ul>
+</div>
+
+          <p class="pg-full" style="margin-top: 5rem; line-height: 2.2">
+            Our docs live at
+            <a class="og-link og-link-preview" href="#">ui.ogom.in<span class="og-link-preview__card" aria-hidden="true"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='400'%3E%3Crect width='640' height='400' fill='%2394a3b8'/%3E%3C/svg%3E" alt="" width="640" height="400" /></span></a>
+            and the code at
+            <a class="og-link og-link-preview" href="#">GitHub<span class="og-link-preview__card" aria-hidden="true"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='400'%3E%3Crect width='640' height='400' fill='%23a78b6c'/%3E%3C/svg%3E" alt="" width="640" height="400" /></span></a>.
+          </p>
+
+          <figure class="og-frame og-frame--browser"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='400'%3E%3Crect width='640' height='400' fill='%2394a3b8'/%3E%3C/svg%3E" alt="A studio desk with a laptop and notes" width="640" height="400" /></figure>
+          <figure class="og-frame og-frame--phone"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='640'%3E%3Crect width='400' height='640' fill='%2394a3b8'/%3E%3C/svg%3E" alt="A mountain ridge at dawn" width="400" height="640" style="aspect-ratio: 9 / 16; object-fit: cover" /></figure>
+
+          <footer class="og-footer pg-full">
+            <div class="og-footer__brand"><strong>OG UI</strong><p>One component library, seven design themes.</p></div>
+            <nav class="og-footer__group" aria-label="Docs">
+              <h2 class="og-footer__heading">Docs</h2>
+              <a class="og-footer__link" href="#">Components</a>
+              <a class="og-footer__link" href="#">Theming</a>
+            </nav>
+            <p class="og-footer__legal">© 2026 Omkar Lande. MIT licensed.</p>
+          </footer>
+
           <div class="og-bento pg-full" id="motion">
             <article class="og-card og-bento__item og-bento__item--wide og-spotlight">
               <h3 class="og-card__title">Spotlight</h3>
