@@ -1,0 +1,25 @@
+{
+  "name": "@og-ui/cli",
+  "version": "0.4.1",
+  "description": "The ogui command: add OG UI components and themes to your project.",
+  "license": "MIT",
+  "author": "OmkarLande",
+  "homepage": "https://ui.ogom.in",
+  "type": "module",
+  "bin": { "ogui": "./bin/ogui.js" },
+  "files": ["bin", "lib", "registry"],
+  "exports": {
+    "./lib/registry.js": "./lib/registry.js"
+  },
+  "publishConfig": { "access": "public" },
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node --check bin/ogui.js && node scripts/build-registry.mjs",
+    "test": "node --test test/"
+  },
+  "devDependencies": {
+    "@og-ui/core": "workspace:*",
+    "@og-ui/react": "workspace:*",
+    "@og-ui/tokens": "workspace:*"
+  }
+}

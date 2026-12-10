@@ -1,0 +1,27 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+*.tgz
+.env*
+.npmrc
+.next/
+packages/cli/registry/
+test-results/
+playwright-report/
+apps/docs/public/r/
+apps/docs/public/skills/
+**/.taste-skill/
+**/shots/
+apps/docs/out/
+.release/
+
+# copied from skills/ at build time
+packages/mcp/skills/
+
+.agents/
+*.tsbuildinfo
+AGENTS.md
+CLAUDE.md
+.claude/
+debug.log

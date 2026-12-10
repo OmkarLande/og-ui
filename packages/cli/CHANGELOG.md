@@ -1,0 +1,41 @@
+# @og-ui/cli
+
+## 0.4.1
+
+### Patch Changes
+
+- Core: refreshed button, input, tabs, timeline, dialog and other component styles, plus og-ui.js updates; the package now ships only the SCSS it needs. React: components split into per-component modules. CLI registry build and token build tweaks.
+
+## 0.4.0
+
+### Minor Changes
+
+- Add 11 application & dashboard components (status, animated stat, chip, segmented, breadcrumb, command palette, copy-field, code-block, empty-state, dropzone, stepper) across CSS, vanilla JS behaviours, React wrappers, CLI registry and MCP.
+
+## 0.3.0
+
+### Minor Changes
+
+- 5143f35: Add site components: navbar, footer, section header, prose (with og-link), timeline, carousel and frame. Carousel gets prev/next, dots and optional autoplay in og-ui.js. React gets Navbar, Footer, Section, Prose, TextLink, Timeline, Carousel and Frame. The accent-as-text mix is now contrast-checked in every theme.
+
+## 0.2.0
+
+### Minor Changes
+
+- 8ea82b9: Six new components and a button variant, all reading the theme contract and resting under `prefers-reduced-motion`: Marquee (pauses on hover, focus and a `data-og-pause` button), Number ticker (counts up once to the figure in the markup), Spotlight (a pointer light, mouse and pen only), Border beam, Bento grid and Kbd, plus `og-button--shine`. og-ui.js adds the spotlight, ticker and pause behaviours and exports `parseTicker`. React: `Marquee`, `Ticker`, `Kbd`, `Bento`, `BentoItem`, and `shine`, `spotlight` and `beam` props on `Button` and `Card`. The registry and the CLI ship the new items.
+
+### Patch Changes
+
+- Core: opt-in table column sorting (`.og-table__sort` buttons with `aria-sort`) and per-column search (`data-og-filter`, `data-og-filter-col`), exported as `sortTable` and `filterTable`; a themed select dropdown where `appearance: base-select` is supported; switch, slider, checkbox and radio follow `data-og-density`; dialog spacing, title alignment and a blurred backdrop; alert and toast follow the active theme. MCP: server title, website and icons. Every package now ships a README, with OmkarLande as author.
+
+## 0.1.1
+
+### Patch Changes
+
+- f8bb0e2: `@og-ui/core/og-ui.js` ships TypeScript types, so Vue, Angular, Svelte and other TypeScript projects can import `initOgUI` and `ogToast` without a declaration file. The CLI's React files no longer copy their own `og-ui.d.ts`.
+
+## 0.1.0
+
+### Minor Changes
+
+- 917c4ed: First beta: seven themes contrast-checked to WCAG 2.2 AA, 21 keyboard-tested components, React wrappers, a shadcn-compatible CLI and registry, and an MCP server for coding agents.

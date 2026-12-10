@@ -1,0 +1,45 @@
+{
+  "name": "@og-ui/core",
+  "version": "0.5.0",
+  "description": "OG UI core: framework-free components (CSS + a tiny behaviour script) that read the OG UI theme contract.",
+  "license": "MIT",
+  "author": "OmkarLande",
+  "homepage": "https://ui.ogom.in",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    "./og-ui.css": "./dist/og-ui.css",
+    "./og-ui.min.css": "./dist/og-ui.min.css",
+    "./base.css": "./dist/base.css",
+    "./components/*.css": "./dist/components/*.css",
+    "./scss/*": "./src/*",
+    "./og-ui.js": {
+      "types": "./dist/og-ui.d.ts",
+      "default": "./dist/og-ui.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src/components",
+    "src/base.scss",
+    "src/og-ui.scss",
+    "src/_mixins.scss"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/"
+  },
+  "peerDependencies": {
+    "@og-ui/tokens": "workspace:^"
+  },
+  "devDependencies": {
+    "@og-ui/tokens": "workspace:*",
+    "esbuild": "^0.28.2",
+    "sass": "^1.80.0"
+  }
+}

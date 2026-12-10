@@ -1,0 +1,25 @@
+{
+  "name": "og-ui-monorepo",
+  "private": true,
+  "description": "OG UI: one component library, many design themes. Switch themes with zero code changes.",
+  "license": "MIT",
+  "packageManager": "pnpm@12.26.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "pnpm -r --filter \"./packages/**\" build",
+    "dev": "pnpm build && pnpm --filter @og-ui/playground dev",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm build && pnpm --filter @og-ui/tokens contrast && pnpm --filter @og-ui/playground test",
+    "test:perf": "pnpm build && pnpm --filter @og-ui/playground test:perf",
+    "check": "pnpm test && pnpm -r --filter \"./packages/**\" --filter @og-ui/docs --if-present test && pnpm typecheck",
+    "changeset": "changeset",
+    "version-packages": "changeset version && pnpm install --lockfile-only",
+    "release:stage": "node scripts/release/stage-publish.mjs",
+    "clean": "pnpm -r exec rm -rf dist"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^3.1.0"
+  }
+}

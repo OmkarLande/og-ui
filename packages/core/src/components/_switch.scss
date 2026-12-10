@@ -1,0 +1,59 @@
+@use '../mixins' as *;
+
+// <label class="og-check"><input type="checkbox" role="switch" class="og-switch" /> Notifications</label>
+.og-switch {
+  @include surface(inset);
+
+  // Sized from the control height so data-og-density="compact" shrinks it too.
+  --_h: calc(var(--og-control-h-md) * 0.6);
+  --_w: calc(var(--_h) * 1.667);
+  --_pad: 3px;
+
+  position: relative;
+  flex: none;
+  width: var(--_w);
+  height: var(--_h);
+  margin: 0;
+  border-radius: var(--og-radius-full);
+  // Off track: tint the inset fill toward muted text so the thumb (raised solid) stands out
+  // in light and dark; the plain inset fill matches the thumb in clean, glass and dark modes.
+  background: color-mix(in oklab, var(--og-color-text-muted) 38%, var(--og-surface-inset-fill));
+  appearance: none;
+  cursor: inherit;
+  touch-action: manipulation;
+  transition: background-color var(--og-motion-duration) var(--og-easing);
+
+  @include focus-ring;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: var(--_pad);
+    left: var(--_pad);
+    width: calc(var(--_h) - var(--_pad) * 2 - var(--og-border-width) * 2);
+    aspect-ratio: 1;
+    border-radius: var(--og-radius-full);
+    background: var(--og-surface-raised-bg-solid);
+    box-shadow: var(--og-surface-raised-shadow);
+    transition: transform var(--og-motion-duration) var(--og-easing);
+  }
+
+  &:active:not(:disabled)::before {
+    transform: scale(0.94);
+  }
+
+  &:checked {
+    background: var(--og-color-accent);
+    border-color: var(--og-color-accent-border);
+    // Inset shadows wash out the accent in soft themes; a filled track reads clearer.
+    box-shadow: none;
+
+    &::before {
+      transform: translateX(calc(var(--_w) - var(--_h)));
+    }
+
+    &:active:not(:disabled)::before {
+      transform: translateX(calc(var(--_w) - var(--_h))) scale(0.94);
+    }
+  }
+}

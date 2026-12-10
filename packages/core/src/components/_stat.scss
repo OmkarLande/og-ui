@@ -1,0 +1,130 @@
+@use '../mixins' as *;
+
+// <article class="og-stat">
+//   <div class="og-stat__head">
+//     <span class="og-stat__label">Active containers</span>
+//     <span class="og-stat__icon" aria-hidden="true">…</span>
+//   </div>
+//   <div class="og-stat__value"><span class="og-ticker" data-og-ticker>19</span></div>
+//   <div class="og-stat__meta">
+//     <span class="og-stat__delta og-stat__delta--up">+12%</span>
+//     <span>vs last week</span>
+//   </div>
+// </article>
+// Interactive when rendered as <a> or with data-interactive. Supports --tint-1 … --tint-6.
+.og-stat {
+  @include surface(raised);
+  @include interactive-transition;
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: var(--og-card-pad);
+  border-radius: var(--og-radius-lg);
+  color: var(--og-color-text);
+  font-family: var(--og-font);
+  text-decoration: none;
+
+  @include effect-slot(raised);
+  @include focus-ring;
+
+  a#{&},
+  button#{&},
+  &[data-interactive] {
+    cursor: pointer;
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        transform: var(--og-motion-hover);
+        background: color-mix(in oklab, var(--og-surface-raised-fill), var(--og-color-text) 4%);
+      }
+    }
+
+    &:active {
+      transform: var(--og-motion-press);
+    }
+  }
+
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    color: var(--og-color-text-muted);
+    font-size: 0.75rem;
+    font-weight: var(--og-font-weight-strong);
+    letter-spacing: 0.02em;
+  }
+
+  &__label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    color: var(--og-color-text-muted);
+  }
+
+  &__value {
+    font-family: var(--og-font-display);
+    font-size: clamp(1.5rem, 2.2vw, 2rem);
+    font-weight: var(--og-font-weight-strong);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--og-color-text-muted);
+    font-size: 0.75rem;
+    line-height: 1.3;
+  }
+
+  &__delta {
+    --_c: var(--og-color-text-muted);
+
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    padding: 0.125rem 0.45rem;
+    border: var(--og-border-width) solid color-mix(in oklab, var(--_c) 35%, transparent);
+    border-radius: var(--og-radius-full);
+    background: color-mix(in oklab, var(--_c) 14%, transparent);
+    color: color-mix(in oklab, var(--_c) 50%, var(--og-color-text));
+    font-family: var(--og-font-mono);
+    font-size: 0.6875rem;
+    font-weight: var(--og-font-weight-strong);
+    line-height: 1.2;
+
+    &--up {
+      --_c: var(--og-color-success);
+    }
+
+    &--down {
+      --_c: var(--og-color-danger);
+    }
+  }
+
+  @for $i from 1 through 6 {
+    &--tint-#{$i} {
+      background: color-mix(
+        in oklab,
+        var(--og-palette-#{$i}) var(--og-tint-strength),
+        var(--og-surface-raised-fill)
+      );
+      --og-color-text-muted: color-mix(in oklab, var(--og-color-on-tint) 72%, transparent);
+      color: var(--og-color-on-tint);
+    }
+  }
+}

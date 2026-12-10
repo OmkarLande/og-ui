@@ -1,0 +1,44 @@
+// <div class="og-skeleton" style="height: 1rem; width: 60%"></div>
+// Shapes: --text (one line), --circle. Hide the real content with aria-busy on the parent.
+.og-skeleton {
+  display: block;
+  height: 1rem;
+  border-radius: var(--og-radius-sm);
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in oklab, var(--og-color-text) 6%, transparent),
+      transparent
+    ),
+    color-mix(in oklab, var(--og-color-text) 8%, transparent);
+  background-size: 200% 100%, auto;
+  background-repeat: no-repeat;
+  animation: og-skeleton-shimmer 1.4s linear infinite;
+
+  &--text {
+    height: 0.75rem;
+    border-radius: var(--og-radius-full);
+  }
+
+  &--circle {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: var(--og-radius-full);
+  }
+}
+
+@keyframes og-skeleton-shimmer {
+  from {
+    background-position: 150% 0, 0 0;
+  }
+  to {
+    background-position: -50% 0, 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .og-skeleton {
+    animation: none;
+  }
+}

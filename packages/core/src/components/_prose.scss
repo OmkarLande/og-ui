@@ -1,0 +1,121 @@
+@use '../mixins' as *;
+
+// <article class="og-prose">…headings, paragraphs, lists, blockquote, code…</article>
+// <a class="og-link" href="…">A link</a>
+// og-prose styles bare HTML inside it, so rendered Markdown or CMS content looks right in every theme.
+@mixin link {
+  color: $accent-text;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: max(1px, calc(var(--og-border-width) * 0.75));
+
+  @include focus-ring;
+
+  &:hover {
+    text-decoration-thickness: calc(var(--og-border-width) * 2);
+  }
+}
+
+.og-link {
+  @include link;
+}
+
+.og-prose {
+  max-width: 68ch;
+  font-family: var(--og-font);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--og-color-text);
+
+  > * + * {
+    margin-top: 1.1em;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--og-font-display);
+    font-weight: var(--og-font-weight-strong);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: 2.25em;
+  }
+
+  h2 {
+    margin-top: 1.8em;
+    font-size: 1.6em;
+  }
+
+  h3 {
+    margin-top: 1.5em;
+    font-size: 1.25em;
+  }
+
+  h4 {
+    margin-top: 1.4em;
+    font-size: 1.0625em;
+  }
+
+  a {
+    @include link;
+  }
+
+  ul,
+  ol {
+    padding-inline-start: 1.4em;
+  }
+
+  li + li {
+    margin-top: 0.35em;
+  }
+
+  li::marker {
+    color: var(--og-color-text-muted);
+  }
+
+  strong {
+    font-weight: var(--og-font-weight-strong);
+  }
+
+  blockquote {
+    margin-inline: 0;
+    padding: 0.25em 0 0.25em 1.1em;
+    border-inline-start: max(var(--og-border-width), 3px) solid var(--og-color-accent);
+    color: var(--og-color-text-muted);
+  }
+
+  code {
+    padding: 0.1em 0.35em;
+    border: var(--og-border-width) solid var(--og-surface-inset-border);
+    border-radius: var(--og-radius-sm);
+    background: var(--og-surface-inset-fill);
+    font-family: var(--og-font-mono);
+    font-size: 0.875em;
+  }
+
+  pre {
+    @include surface(inset);
+
+    padding: 1rem 1.25rem;
+    overflow-x: auto;
+    border-radius: var(--og-radius-md);
+    font-size: 0.875rem;
+    line-height: 1.6;
+
+    code {
+      padding: 0;
+      border: 0;
+      background: none;
+    }
+  }
+
+  hr {
+    border: 0;
+    border-top: var(--og-border-width) solid var(--og-color-divider);
+  }
+}

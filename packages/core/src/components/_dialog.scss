@@ -1,0 +1,161 @@
+@use '../mixins' as *;
+
+// <dialog class="og-dialog" id="confirm" aria-labelledby="confirm-title">
+//   <header class="og-dialog__header">
+//     <h2 class="og-dialog__title" id="confirm-title">Delete project?</h2>
+//     <button class="og-dialog__close" data-og-close aria-label="Close"></button>
+//   </header>
+//   <div class="og-dialog__body">…</div>
+//   <footer class="og-dialog__footer">…</footer>
+// </dialog>
+// Open with dialog.showModal() or <button data-og-open="confirm">. The browser handles
+// focus trapping, Esc and the top layer; og-ui.js adds close buttons and click-outside.
+.og-dialog {
+  @include surface(overlay);
+
+  // Big-radius themes (clay, liquid glass) need more room than compact's card padding.
+  --_pad: max(var(--og-card-pad), calc(var(--og-radius-lg) * 0.75));
+
+  width: min(32rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  border-radius: var(--og-radius-lg);
+  color: var(--og-color-text);
+  font-family: var(--og-font);
+  overflow: auto;
+  overscroll-behavior: contain;
+
+  @include enter;
+
+  &::backdrop {
+    background: var(--og-color-scrim);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    transition:
+      opacity var(--og-motion-duration) var(--og-easing),
+      overlay var(--og-motion-duration) allow-discrete,
+      display var(--og-motion-duration) allow-discrete;
+    opacity: 0;
+  }
+
+  &[open]::backdrop {
+    opacity: 1;
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+
+  // The effect slot needs a positioned box; dialogs already are one.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--og-surface-overlay-highlight);
+    pointer-events: none;
+  }
+
+  > * {
+    position: relative;
+  }
+
+  &__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: var(--_pad) var(--_pad) 0;
+  }
+
+  &__title {
+    margin: 0;
+    font-family: var(--og-font-display);
+    font-size: 1.125rem;
+    font-weight: var(--og-font-weight-strong);
+    text-wrap: balance;
+  }
+
+  &__description {
+    margin: 0.25rem 0 0;
+    color: var(--og-color-text-muted);
+    font-size: 0.875rem;
+  }
+
+  // One --_pad step on every edge and between header, body and footer, with or without a body.
+  &__body {
+    padding: var(--og-gap) var(--_pad) 0;
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+
+  &__footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    padding: var(--_pad);
+  }
+
+  &__close {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 2.25rem;
+    height: 2.25rem;
+    // Centre the icon on the title's first line and its glyph on the padding edge.
+    margin: -0.25rem -0.5rem 0 0;
+    border: 0;
+    border-radius: var(--og-radius-sm);
+    background: transparent;
+    color: var(--og-color-text-muted);
+    cursor: pointer;
+    touch-action: manipulation;
+
+    @media (pointer: coarse) {
+      width: 2.75rem;
+      height: 2.75rem;
+    }
+
+    &::after {
+      @include icon($icon-close);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        background: color-mix(in oklab, var(--og-color-text) 8%, transparent);
+        color: var(--og-color-text);
+      }
+    }
+
+    @include focus-ring;
+  }
+}
+
+// <dialog class="og-dialog og-drawer">  (slides from the right; add --left or --bottom)
+.og-drawer {
+  width: min(24rem, 100vw);
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0 0 0 auto;
+  border-radius: var(--og-radius-lg) 0 0 var(--og-radius-lg);
+
+  @include enter(translateX(100%));
+
+  &--left {
+    margin: 0 auto 0 0;
+    border-radius: 0 var(--og-radius-lg) var(--og-radius-lg) 0;
+    @include enter(translateX(-100%));
+  }
+
+  &--bottom {
+    width: 100vw;
+    height: auto;
+    max-height: 85dvh;
+    margin: auto 0 0;
+    border-radius: var(--og-radius-lg) var(--og-radius-lg) 0 0;
+    @include enter(translateY(100%));
+  }
+}

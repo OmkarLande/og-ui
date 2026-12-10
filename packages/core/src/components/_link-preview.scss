@@ -1,0 +1,64 @@
+@use '../mixins' as *;
+
+// <a class="og-link og-link-preview" href="https://ui.ogom.in">OG UI
+//   <span class="og-link-preview__card" aria-hidden="true"><img src="/ui-home.webp" alt="" width="240" height="150"></span>
+// </a>
+// A link that shows a preview image above it on hover and keyboard focus. The card nudges sideways with the pointer and
+// stays inside the screen (og-ui.js sets --og-lp-x); near the top of the screen it opens below the link instead.
+// The preview is decoration: the link text must make sense alone, so the image has an empty alt. Touch screens have no
+// hover, so the link just works as a link.
+.og-link-preview {
+  position: relative;
+  display: inline-block;
+
+  &__card {
+    @include surface(overlay);
+
+    position: absolute;
+    bottom: calc(100% + 0.5rem);
+    left: calc(50% + var(--og-lp-x, 0px));
+    z-index: 20;
+    display: block;
+    width: var(--og-lp-width, 15rem);
+    padding: 0.25rem;
+    border-radius: var(--og-radius-md);
+    opacity: 0;
+    pointer-events: none;
+    scale: 0.92;
+    translate: -50% 0.5rem;
+    transform-origin: 50% 100%;
+    // The card pops in vertically; it follows the pointer sideways with no delay (left is not transitioned).
+    transition:
+      opacity var(--og-motion-duration) var(--og-easing),
+      scale var(--og-motion-duration) var(--og-easing),
+      translate var(--og-motion-duration) var(--og-easing);
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: max(var(--og-radius-sm), calc(var(--og-radius-md) - 0.25rem));
+    }
+  }
+
+  &[data-og-side='bottom'] &__card {
+    top: calc(100% + 0.5rem);
+    bottom: auto;
+    transform-origin: 50% 0;
+    translate: -50% -0.5rem;
+  }
+
+  &:focus-visible &__card {
+    opacity: 1;
+    scale: 1;
+    translate: -50% 0;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover &__card {
+      opacity: 1;
+      scale: 1;
+      translate: -50% 0;
+    }
+  }
+}

@@ -1,0 +1,89 @@
+@use '../mixins' as *;
+
+// <article class="og-card">
+//   <header class="og-card__header">
+//     <h3 class="og-card__title">Title</h3>
+//     <p class="og-card__description">Supporting text</p>
+//   </header>
+//   <div class="og-card__body">…</div>
+//   <footer class="og-card__footer">…</footer>
+// </article>
+.og-card {
+  @include surface(raised);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-gap);
+  padding: var(--og-card-pad);
+  border-radius: var(--og-radius-lg);
+  color: var(--og-color-text);
+
+  @include effect-slot(raised);
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  &__title {
+    margin: 0;
+    font-family: var(--og-font-display);
+    font-size: 1rem;
+    font-weight: var(--og-font-weight-strong);
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+
+  &__description {
+    margin: 0;
+    color: var(--og-color-text-muted);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  &__body {
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+
+  &__media {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: max(var(--og-radius-sm), calc(var(--og-radius-lg) - 6px));
+  }
+
+  &__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  // Palette tints: og-card--tint-1 … og-card--tint-6. Subtle in most themes,
+  // a full colour fill in brutalism (the theme's tintStrength decides).
+  @for $i from 1 through 6 {
+    &--tint-#{$i} {
+      background: color-mix(
+        in oklab,
+        var(--og-palette-#{$i}) var(--og-tint-strength),
+        var(--og-surface-raised-fill)
+      );
+      --og-color-text-muted: color-mix(in oklab, var(--og-color-on-tint) 72%, transparent);
+      color: var(--og-color-on-tint);
+    }
+  }
+
+  // A card that floats over content (popover-like). Uses the overlay material,
+  // which is the only one allowed to blur.
+  &--floating {
+    @include surface(overlay);
+
+    &::before {
+      background: var(--og-surface-overlay-highlight);
+    }
+  }
+}

@@ -1,0 +1,98 @@
+// Shared building blocks. Components only ever talk to the theme contract through these.
+
+// Paint one of the three materials: raised, inset or overlay.
+@mixin surface($name) {
+  background: var(--og-surface-#{$name}-fill);
+  border: var(--og-border-width) solid var(--og-surface-#{$name}-border);
+  box-shadow: var(--og-surface-#{$name}-shadow);
+  -webkit-backdrop-filter: var(--og-surface-#{$name}-filter);
+  backdrop-filter: var(--og-surface-#{$name}-filter);
+}
+
+// The effect slot: a ::before layer between the fill and the content. Themes use it for
+// glass highlights, clay sheen, liquid-glass specular edges and (later) textures, so a
+// new theme can add decoration without any component changing.
+@mixin effect-slot($name) {
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--og-surface-#{$name}-highlight);
+    pointer-events: none;
+    z-index: -1;
+  }
+}
+
+// The accent as readable text: the raw accent is only guaranteed on its own fill, so text links and eyebrows
+// lean towards the text colour. tokens/scripts/contrast.ts checks this mix in every theme.
+$accent-text: color-mix(in oklab, var(--og-color-accent) 55%, var(--og-color-text));
+
+@mixin focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--og-color-focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+// Only cheap properties animate. Shadows change instantly on most frames that matter.
+@mixin interactive-transition {
+  transition-property: transform, background-color, border-color, color, box-shadow;
+  transition-duration: var(--og-motion-duration);
+  transition-timing-function: var(--og-easing);
+}
+
+@mixin disabled {
+  &:disabled,
+  &[aria-disabled='true'] {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    pointer-events: none;
+  }
+}
+
+// Icons as masks, so they take the current text colour in every theme.
+$icon-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+$icon-dash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8h8' stroke='black' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");
+$icon-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+$icon-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 4l8 8M12 4l-8 8' stroke='black' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+$icon-copy: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='5.5' y='5.5' width='8' height='8' rx='1.5' fill='none' stroke='black' stroke-width='1.6'/%3E%3Cpath d='M10.5 3.5V3A1.5 1.5 0 0 0 9 1.5H3A1.5 1.5 0 0 0 1.5 3v6A1.5 1.5 0 0 0 3 10.5h.5' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+$icon-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='7' cy='7' r='4.5' fill='none' stroke='black' stroke-width='1.7'/%3E%3Cpath d='M10.5 10.5L14 14' stroke='black' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E");
+$icon-upload: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 10.5V2.5M4.5 6L8 2.5 11.5 6M2.5 11.5v1A1.5 1.5 0 0 0 4 14h8a1.5 1.5 0 0 0 1.5-1.5v-1' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+$icon-eye: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1.5 8s2.5-4.5 6.5-4.5S14.5 8 14.5 8s-2.5 4.5-6.5 4.5S1.5 8 1.5 8z' fill='none' stroke='black' stroke-width='1.6' stroke-linejoin='round'/%3E%3Ccircle cx='8' cy='8' r='1.75' fill='black'/%3E%3C/svg%3E");
+
+@mixin icon($mask, $size: 1rem) {
+  content: '';
+  display: inline-block;
+  width: $size;
+  height: $size;
+  background: currentColor;
+  -webkit-mask: $mask center / contain no-repeat;
+  mask: $mask center / contain no-repeat;
+}
+
+// Fade + lift in, for things that appear (popovers, dialogs, toasts).
+@mixin enter($from: translateY(4px) scale(0.98)) {
+  transition:
+    opacity var(--og-motion-duration) var(--og-easing),
+    transform var(--og-motion-duration) var(--og-easing),
+    overlay var(--og-motion-duration) allow-discrete,
+    display var(--og-motion-duration) allow-discrete;
+  opacity: 0;
+  transform: $from;
+
+  &:popover-open,
+  &[open] {
+    opacity: 1;
+    transform: none;
+
+    @starting-style {
+      opacity: 0;
+      transform: $from;
+    }
+  }
+}

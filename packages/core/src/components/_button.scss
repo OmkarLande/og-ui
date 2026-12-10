@@ -1,0 +1,204 @@
+@use '../mixins' as *;
+
+// <button class="og-button">Save</button>
+// Variants: --primary --ghost --danger   Sizes: --sm --lg   Shape: --icon
+.og-button {
+  @include surface(raised);
+  @include interactive-transition;
+
+  --_h: var(--og-control-h-md);
+  --_px: var(--og-control-px);
+  --_fs: 0.875rem;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: var(--_h);
+  padding: 0 var(--_px);
+  border-radius: var(--og-radius-control);
+  color: var(--og-color-text);
+  font: inherit;
+  font-family: var(--og-font);
+  font-size: var(--_fs);
+  font-weight: var(--og-font-weight-strong);
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+
+  // Mixins with nested rules go after the declarations, or Sass splits the rule in two.
+  @include effect-slot(raised);
+  @include focus-ring;
+  @include disabled;
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background: color-mix(in oklab, var(--og-surface-raised-fill), var(--og-color-text) 5%);
+      transform: var(--og-motion-hover);
+    }
+  }
+
+  &:active {
+    box-shadow: var(--og-surface-inset-shadow);
+    transform: var(--og-motion-press);
+  }
+
+  // Variants -------------------------------------------------------------
+
+  &--primary {
+    background: var(--og-color-accent);
+    border-color: var(--og-color-accent-border);
+    box-shadow: var(--og-effect-glow), var(--og-surface-raised-shadow);
+    color: var(--og-color-accent-contrast);
+
+    &::before {
+      opacity: 0.36;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        background: color-mix(in oklab, var(--og-color-accent), var(--og-color-text) 12%);
+      }
+    }
+  }
+
+  &--danger {
+    background: var(--og-color-danger);
+    border-color: var(--og-color-accent-border);
+    // Page colour on danger reads well in both modes (dark ink on light red, white on deep red).
+    color: var(--og-color-bg);
+
+    &::before {
+      opacity: 0.36;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        background: color-mix(in oklab, var(--og-color-danger), #000 12%);
+      }
+    }
+  }
+
+  &--ghost {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+
+    &::before {
+      display: none;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        background: color-mix(in oklab, var(--og-color-text) 8%, transparent);
+        transform: none;
+      }
+    }
+
+    &:active {
+      box-shadow: none;
+      background: color-mix(in oklab, var(--og-color-text) 12%, transparent);
+    }
+  }
+
+  // Loading state --------------------------------------------------------
+
+  &--loading,
+  &[aria-busy='true'] {
+    position: relative;
+    cursor: wait;
+    pointer-events: none;
+    opacity: 0.85;
+  }
+
+  &__spinner {
+    display: inline-block;
+    flex: none;
+    width: 0.9em;
+    height: 0.9em;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: og-spin 650ms linear infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+      border-right-color: currentColor;
+      border-style: dotted;
+    }
+  }
+
+  // Touch target size on coarse pointers ---------------------------------
+
+  @media (pointer: coarse) {
+    min-height: 2.75rem;
+
+    &--icon {
+      min-width: 2.75rem;
+    }
+  }
+
+  // Sizes ------------------------------------------------------------------
+
+  &--sm {
+    --_h: var(--og-control-h-sm);
+    --_px: calc(var(--og-control-px) * 0.75);
+    --_fs: 0.8125rem;
+  }
+
+  &--lg {
+    --_h: var(--og-control-h-lg);
+    --_px: calc(var(--og-control-px) * 1.5);
+    --_fs: 1rem;
+  }
+
+  &--icon {
+    width: var(--_h);
+    padding: 0;
+  }
+
+  &--block {
+    display: flex;
+    width: 100%;
+  }
+
+  // A band of light sweeps across once on hover. For one call to action a page, usually
+  // with --primary. Mouse and pen only; off under reduced motion.
+  &--shine {
+    overflow: hidden;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.45) 50%, transparent 65%);
+      transform: translateX(-100%);
+      pointer-events: none;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover::after {
+        transform: translateX(100%);
+        transition: transform 700ms cubic-bezier(0.23, 1, 0.32, 1);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      &::after {
+        display: none;
+      }
+    }
+  }
+}
+
+@keyframes og-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

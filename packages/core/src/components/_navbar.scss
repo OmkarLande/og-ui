@@ -1,0 +1,95 @@
+@use '../mixins' as *;
+
+// <header class="og-navbar">
+//   <a class="og-navbar__brand" href="/">Brand</a>
+//   <nav class="og-navbar__links" aria-label="Primary">
+//     <a class="og-navbar__link" href="/work" aria-current="page">Work</a>
+//   </nav>
+//   <div class="og-navbar__actions">…buttons…</div>
+//   <button class="og-button og-button--icon og-navbar__toggle" data-og-open="menu" aria-label="Open menu">☰</button>
+// </header>
+// Below 48rem the links hide and the toggle shows: put the same links in an og-drawer.
+.og-navbar {
+  @include surface(raised);
+
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 1rem;
+  border-radius: var(--og-radius-lg);
+  font-family: var(--og-font);
+  color: var(--og-color-text);
+
+  &--sticky {
+    position: sticky;
+    top: 0.75rem;
+    z-index: 20;
+  }
+
+  &__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--og-font-display);
+    font-weight: var(--og-font-weight-strong);
+    font-size: 1.0625rem;
+    color: inherit;
+    text-decoration: none;
+
+    @include focus-ring;
+  }
+
+  &__links {
+    display: none;
+    align-items: center;
+    gap: 0.25rem;
+    margin-inline: auto;
+  }
+
+  &__link {
+    @include interactive-transition;
+
+    padding: 0.375rem 0.75rem;
+    border: var(--og-border-width) solid transparent;
+    border-radius: var(--og-radius-control);
+    color: var(--og-color-text-muted);
+    font-size: 0.9375rem;
+    text-decoration: none;
+
+    @include focus-ring;
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        background: color-mix(in oklab, var(--og-color-text) 8%, transparent);
+        color: var(--og-color-text);
+      }
+    }
+
+    &:active {
+      transform: scale(0.97);
+    }
+
+    &[aria-current='page'] {
+      @include surface(inset);
+      color: var(--og-color-text);
+      font-weight: var(--og-font-weight-strong);
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-inline-start: auto;
+  }
+
+  @media (min-width: 48rem) {
+    &__links {
+      display: flex;
+    }
+
+    &__toggle {
+      display: none;
+    }
+  }
+}

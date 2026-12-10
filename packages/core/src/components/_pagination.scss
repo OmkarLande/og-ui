@@ -1,0 +1,66 @@
+@use '../mixins' as *;
+
+// <nav class="og-pagination" aria-label="Pagination">
+//   <a class="og-pagination__item" href="?p=1" aria-label="Previous page">‹</a>
+//   <a class="og-pagination__item" href="?p=1">1</a>
+//   <a class="og-pagination__item" href="?p=2" aria-current="page">2</a>
+//   <span class="og-pagination__gap">…</span>
+// </nav>
+// On the first page mark Previous aria-disabled="true"; og-ui.js stops it activating.
+.og-pagination {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+  font-family: var(--og-font);
+
+  &__item {
+    @include interactive-transition;
+
+    display: inline-grid;
+    place-items: center;
+    min-width: var(--og-control-h-sm);
+    height: var(--og-control-h-sm);
+    padding: 0 0.5rem;
+    border: var(--og-border-width) solid transparent;
+    border-radius: var(--og-radius-control);
+    background: transparent;
+    color: var(--og-color-text-muted);
+    font: inherit;
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+    text-decoration: none;
+    cursor: pointer;
+    touch-action: manipulation;
+
+    @media (pointer: coarse) {
+      min-width: 2.75rem;
+      min-height: 2.75rem;
+    }
+
+    @include focus-ring;
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        background: color-mix(in oklab, var(--og-color-text) 8%, transparent);
+        color: var(--og-color-text);
+      }
+    }
+
+    &[aria-current='page'] {
+      @include surface(raised);
+      color: var(--og-color-text);
+      font-weight: var(--og-font-weight-strong);
+    }
+
+    &[aria-disabled='true'] {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+  }
+
+  &__gap {
+    padding: 0 0.25rem;
+    color: var(--og-color-text-muted);
+  }
+}

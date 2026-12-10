@@ -1,0 +1,119 @@
+@use '../mixins' as *;
+
+// <label class="og-check"><input type="checkbox" class="og-checkbox" /> Remember me</label>
+// <label class="og-check"><input type="radio" name="plan" class="og-radio" /> Monthly</label>
+// Native inputs, restyled: keyboard and forms behave exactly as the browser does.
+.og-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--og-color-text);
+  font-family: var(--og-font);
+  font-size: 0.875rem;
+  cursor: pointer;
+  touch-action: manipulation;
+
+  @media (pointer: coarse) {
+    min-height: 2.75rem;
+  }
+
+  &:has(:disabled) {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.og-checkbox,
+.og-radio {
+  @include surface(inset);
+  @include interactive-transition;
+
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: calc(var(--og-control-h-md) * 0.5);
+  height: calc(var(--og-control-h-md) * 0.5);
+  margin: 0;
+  // The inset border alone vanishes on light glass; pull it toward muted text so "off" reads.
+  border-color: color-mix(in oklab, var(--og-color-text-muted) 55%, var(--og-surface-inset-border));
+  color: var(--og-color-accent-contrast);
+  appearance: none;
+  cursor: inherit;
+  touch-action: manipulation;
+
+  @include focus-ring;
+
+  // Disabled and unchecked must not look alike: a filled grey box, no shadow.
+  &:disabled:not(:checked, :indeterminate) {
+    border-color: color-mix(in oklab, var(--og-color-text-muted) 35%, transparent);
+    background: color-mix(in oklab, var(--og-color-text-muted) 22%, var(--og-surface-inset-fill));
+    box-shadow: none;
+  }
+
+  &::before {
+    content: '';
+    transform: scale(0);
+    transition: transform var(--og-motion-duration) var(--og-easing);
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.92);
+  }
+
+  &:checked,
+  &:indeterminate {
+    background: var(--og-color-accent);
+    border-color: var(--og-color-accent-border);
+    box-shadow: var(--og-surface-raised-shadow);
+
+    &::before {
+      transform: scale(1);
+    }
+  }
+}
+
+.og-checkbox {
+  border-radius: calc(var(--og-radius-sm) * 0.75);
+
+  &::before {
+    @include icon($icon-check, 0.875rem);
+    transform: scale(0);
+  }
+
+  &:indeterminate::before {
+    -webkit-mask-image: $icon-dash;
+    mask-image: $icon-dash;
+  }
+}
+
+.og-radio {
+  border-radius: var(--og-radius-full);
+
+  &::before {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: var(--og-radius-full);
+    background: currentColor;
+  }
+}
+
+// <fieldset class="og-radio-group"><legend class="og-label">Billing</legend>…labels…</fieldset>
+.og-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  legend {
+    margin-bottom: 0.5rem;
+    padding: 0;
+  }
+
+  &--row {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+}

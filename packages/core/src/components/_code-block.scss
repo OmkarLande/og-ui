@@ -1,0 +1,114 @@
+@use '../mixins' as *;
+
+// <div class="og-code-block">
+//   <header class="og-code-block__header">
+//     <span class="og-code-block__title">Terminal</span>
+//     <span class="og-code-block__lang">bash</span>
+//     <button type="button" class="og-button og-button--ghost og-button--sm og-code-block__copy" data-og-copy>Copy</button>
+//   </header>
+//   <pre class="og-code-block__pre"><code>docker run -p 7070:7070 veronica</code></pre>
+// </div>
+.og-code-block {
+  @include surface(inset);
+
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--og-radius-lg);
+  color: var(--og-color-text);
+  font-family: var(--og-font);
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem 0.5rem 1rem;
+    border-bottom: var(--og-border-width) solid var(--og-color-divider);
+    background: color-mix(in oklab, var(--og-color-text) 3%, transparent);
+  }
+
+  &__title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--og-color-text);
+    font-size: 0.8125rem;
+    font-weight: var(--og-font-weight-strong);
+  }
+
+  &__lang {
+    color: var(--og-color-text-muted);
+    font-family: var(--og-font-mono);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  &__copy {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    height: var(--og-control-h-sm);
+    padding: 0 0.625rem;
+    border: var(--og-border-width) solid transparent;
+    border-radius: var(--og-radius-control);
+    background: transparent;
+    color: var(--og-color-text-muted);
+    font: inherit;
+    font-family: var(--og-font);
+    font-size: 0.75rem;
+    font-weight: var(--og-font-weight-strong);
+    cursor: pointer;
+
+    @include interactive-transition;
+    @include focus-ring;
+
+    &::before {
+      @include icon($icon-copy, 0.875rem);
+    }
+
+    &:hover {
+      background: color-mix(in oklab, var(--og-color-text) 8%, transparent);
+      color: var(--og-color-text);
+    }
+
+    &[data-copied] {
+      color: color-mix(in oklab, var(--og-color-success) 55%, var(--og-color-text));
+
+      &::before {
+        -webkit-mask-image: $icon-check;
+        mask-image: $icon-check;
+      }
+    }
+  }
+
+  &__pre {
+    margin: 0;
+    padding: 0.875rem 1rem;
+    overflow: auto;
+    color: var(--og-color-text);
+    font-family: var(--og-font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    tab-size: 2;
+
+    code {
+      font-family: inherit;
+      background: none;
+      padding: 0;
+      border: 0;
+    }
+  }
+
+  &--wrap &__pre {
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  &--terminal {
+    background: var(--og-surface-inset-bg-solid);
+  }
+}

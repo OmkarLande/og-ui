@@ -1,0 +1,29 @@
+// <kbd class="og-kbd">Ctrl</kbd> <kbd class="og-kbd">K</kbd>
+// A keyboard key, on the inset material.
+.og-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15em;
+  min-width: 1.65em;
+  height: 1.65em;
+  padding: 0 0.42em;
+  border: var(--og-border-width) solid var(--og-surface-inset-border);
+  border-radius: min(var(--og-radius-sm), 6px);
+  background: var(--og-surface-inset-fill);
+  box-shadow: 0 1px 0 var(--og-surface-inset-border);
+  color: var(--og-color-text);
+  font-family: var(--og-font-mono);
+  font-size: 0.75rem;
+  font-weight: var(--og-font-weight-strong);
+  line-height: 1;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.og-button--primary .og-kbd {
+  background: color-mix(in oklab, var(--og-color-accent-contrast) 18%, transparent);
+  border-color: color-mix(in oklab, var(--og-color-accent-contrast) 32%, transparent);
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--og-color-accent-contrast) 22%, transparent);
+  color: var(--og-color-accent-contrast);
+}

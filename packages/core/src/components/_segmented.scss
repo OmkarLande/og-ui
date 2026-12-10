@@ -1,0 +1,81 @@
+@use '../mixins' as *;
+
+// <div class="og-segmented" role="radiogroup" aria-label="Filter status" data-og-segmented>
+//   <button type="button" class="og-segmented__item" role="radio" aria-checked="true" data-value="all">
+//     All <span class="og-segmented__count">12</span>
+//   </button>
+//   <button type="button" class="og-segmented__item" role="radio" aria-checked="false" tabindex="-1" data-value="ok">
+//     Success <span class="og-segmented__count">10</span>
+//   </button>
+// </div>
+.og-segmented {
+  @include surface(inset);
+
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+  max-width: 100%;
+  padding: 0.25rem;
+  border-radius: calc(var(--og-radius-control) + 0.25rem);
+  font-family: var(--og-font);
+
+  &__item {
+    @include interactive-transition;
+    @include focus-ring;
+    @include disabled;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    height: calc(var(--og-control-h-md) - 0.5rem);
+    padding: 0 calc(var(--og-control-px) * 0.875);
+    border: var(--og-border-width) solid transparent;
+    border-radius: var(--og-radius-control);
+    background: transparent;
+    color: var(--og-color-text-muted);
+    font: inherit;
+    font-size: 0.8125rem;
+    font-weight: var(--og-font-weight-strong);
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+
+    &:hover {
+      color: var(--og-color-text);
+    }
+
+    &[aria-checked='true'],
+    &[aria-pressed='true'] {
+      @include surface(raised);
+      color: var(--og-color-text);
+
+      @include effect-slot(raised);
+    }
+  }
+
+  &__count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.25rem;
+    padding: 0.125rem 0.375rem;
+    border-radius: var(--og-radius-full);
+    background: color-mix(in oklab, var(--og-color-text) 10%, transparent);
+    color: var(--og-color-text);
+    font-family: var(--og-font-mono);
+    font-size: 0.6875rem;
+    line-height: 1;
+  }
+
+  &__item[aria-checked='true'] &__count,
+  &__item[aria-pressed='true'] &__count {
+    color: var(--og-color-text);
+  }
+
+  &--sm &__item {
+    height: calc(var(--og-control-h-sm) - 0.25rem);
+    padding: 0 calc(var(--og-control-px) * 0.65);
+    font-size: 0.75rem;
+  }
+}

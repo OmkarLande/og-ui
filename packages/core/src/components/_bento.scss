@@ -1,0 +1,63 @@
+// <div class="og-bento">
+//   <article class="og-card og-bento__item og-bento__item--wide">…</article>
+//   <article class="og-card og-bento__item og-bento__item--tall">…</article>
+//   <article class="og-card og-bento__item">…</article>
+// </div>
+// A feature grid of unequal tiles: four columns, two under 48rem (or container 44rem),
+// one under 30rem (or container 26rem). --wide spans two columns, --tall two rows, --large both.
+.og-bento {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: minmax(10rem, auto);
+  grid-auto-flow: dense;
+  gap: var(--og-gap);
+  width: 100%;
+  container-type: inline-size;
+
+  &__item {
+    min-width: 0;
+    transition:
+      transform var(--og-motion-duration) var(--og-easing),
+      border-color var(--og-motion-duration) var(--og-easing);
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        transform: translateY(-3px);
+      }
+    }
+
+    &--wide,
+    &--large {
+      grid-column: span 2;
+    }
+
+    &--tall,
+    &--large {
+      grid-row: span 2;
+    }
+  }
+
+  @media (max-width: 48rem) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 30rem) {
+    grid-template-columns: minmax(0, 1fr);
+
+    &__item {
+      grid-column: auto;
+    }
+  }
+
+  @container (max-width: 44rem) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @container (max-width: 26rem) {
+    grid-template-columns: minmax(0, 1fr);
+
+    &__item {
+      grid-column: auto;
+    }
+  }
+}

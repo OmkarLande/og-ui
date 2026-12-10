@@ -1,0 +1,64 @@
+@use '../mixins' as *;
+
+// <div class="og-empty-state">
+//   <div class="og-empty-state__icon" aria-hidden="true">…</div>
+//   <h3 class="og-empty-state__title">No deployments yet</h3>
+//   <p class="og-empty-state__description">Connect a repository and trigger your first build.</p>
+//   <div class="og-empty-state__actions">…</div>
+// </div>
+.og-empty-state {
+  @include surface(inset);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 2.5rem 1.5rem;
+  border-style: dashed;
+  border-color: color-mix(in oklab, var(--og-color-text-muted) 35%, var(--og-surface-inset-border));
+  border-radius: var(--og-radius-lg);
+  color: var(--og-color-text);
+  font-family: var(--og-font);
+  text-align: center;
+
+  &--compact {
+    padding: 1.5rem 1rem;
+  }
+
+  &__icon {
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-bottom: 0.25rem;
+    border: var(--og-border-width) solid var(--og-surface-raised-border);
+    border-radius: var(--og-radius-full);
+    background: var(--og-surface-raised-fill);
+    color: var(--og-color-text-muted);
+  }
+
+  &__title {
+    margin: 0;
+    font-family: var(--og-font-display);
+    font-size: 1rem;
+    font-weight: var(--og-font-weight-strong);
+    line-height: 1.3;
+  }
+
+  &__description {
+    margin: 0;
+    max-width: 34ch;
+    color: var(--og-color-text-muted);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+  }
+}

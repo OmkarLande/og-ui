@@ -1,0 +1,18 @@
+# Veronica pipeline: Checkout → Install → Check → Build + Deploy + Health → Stage publish. See docs/releasing.md.
+secrets: [NPM_TOKEN]
+stages:
+  - name: Install
+    # Node plus the browsers the Playwright tests need; keep in step with @playwright/test.
+    image: mcr.microsoft.com/playwright:v1.65.2-noble
+    run: npm i -g pnpm@12.26.0 && pnpm install --frozen-lockfile
+    timeout: 15m
+  - name: Check
+    image: mcr.microsoft.com/playwright:v1.65.2-noble
+    run: npm i -g pnpm@12.26.0 && pnpm check
+    timeout: 30m
+  - build
+  - deploy
+  - name: Stage publish
+    image: node:24
+    run: npm i -g npm@^11.15.0 pnpm@12.26.0 && pnpm release:stage
+    timeout: 15m

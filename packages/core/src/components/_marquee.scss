@@ -1,0 +1,83 @@
+// <div class="og-marquee" style="--og-marquee-duration: 30s">
+//   <ul class="og-marquee__track">…items…</ul>
+//   <ul class="og-marquee__track" aria-hidden="true">…the same items…</ul>
+// </div>
+// An endless row. The second track is a copy for the seamless loop, hidden from screen
+// readers. Pauses on hover and keyboard focus; [data-paused] (set by a pause button) stops it.
+// Modifiers: --reverse, --vertical. Rests under prefers-reduced-motion.
+.og-marquee {
+  --og-marquee-duration: 40s;
+  --og-marquee-gap: var(--og-gap);
+
+  display: flex;
+  gap: var(--og-marquee-gap);
+  overflow: hidden;
+  // Soft edges so items slide in and out instead of being cut.
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+
+  &__track {
+    display: flex;
+    flex-shrink: 0;
+    gap: var(--og-marquee-gap);
+    align-items: center;
+    // A short list still fills the row, spread evenly, so the loop has no gap.
+    justify-content: space-around;
+    min-width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    animation: og-marquee var(--og-marquee-duration) linear infinite;
+  }
+
+  &:hover &__track,
+  &:focus-within &__track,
+  &[data-paused] &__track {
+    animation-play-state: paused;
+  }
+
+  &--reverse &__track {
+    animation-direction: reverse;
+  }
+
+  &--vertical {
+    flex-direction: column;
+    mask-image: linear-gradient(180deg, transparent, #000 8%, #000 92%, transparent);
+  }
+
+  &--vertical &__track {
+    flex-direction: column;
+    min-width: 0;
+    min-height: 100%;
+    animation-name: og-marquee-y;
+  }
+}
+
+@keyframes og-marquee {
+  to {
+    transform: translateX(calc(-100% - var(--og-marquee-gap)));
+  }
+}
+
+@keyframes og-marquee-y {
+  to {
+    transform: translateY(calc(-100% - var(--og-marquee-gap)));
+  }
+}
+
+// Reduced motion: no movement; the row wraps so every item is still visible once.
+@media (prefers-reduced-motion: reduce) {
+  .og-marquee {
+    flex-wrap: wrap;
+    mask-image: none;
+  }
+
+  .og-marquee__track {
+    flex-wrap: wrap;
+    min-width: 0;
+    animation: none;
+
+    &[aria-hidden='true'] {
+      display: none;
+    }
+  }
+}

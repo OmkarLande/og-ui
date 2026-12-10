@@ -1,0 +1,31 @@
+{
+  "name": "@og-ui/tokens",
+  "version": "0.2.1",
+  "description": "OG UI theme contract and built-in themes, compiled to CSS variables and JSON.",
+  "license": "MIT",
+  "author": "OmkarLande",
+  "homepage": "https://ui.ogom.in",
+  "type": "module",
+  "sideEffects": ["*.css"],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./themes.css": "./dist/themes.css",
+    "./themes/*.css": "./dist/themes/*.css",
+    "./themes.json": "./dist/themes.json"
+  },
+  "files": ["dist"],
+  "publishConfig": { "access": "public" },
+  "scripts": {
+    "build": "tsx scripts/build.ts && tsc -p tsconfig.build.json",
+    "contrast": "tsx scripts/contrast.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "@types/node": "^22.0.0"
+  }
+}

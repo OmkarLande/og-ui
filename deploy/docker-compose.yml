@@ -1,0 +1,35 @@
+# OG UI docs and hosted MCP server, run behind a reverse proxy on the external `stack_default` network.
+# The docs nginx proxies /mcp to og-ui-mcp:3000.
+name: og-ui
+services:
+  docs:
+    build:
+      context: ..
+      dockerfile: apps/docs/Dockerfile
+    image: og-ui-docs:current
+    container_name: og-ui-docs
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    networks: [stack]
+  mcp:
+    build:
+      context: ..
+      dockerfile: packages/mcp/Dockerfile
+    image: og-ui-mcp:current
+    container_name: og-ui-mcp
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    networks: [stack]
+
+networks:
+  stack:
+    name: stack_default
+    external: true

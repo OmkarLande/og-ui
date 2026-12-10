@@ -1,0 +1,203 @@
+/* Layout for the playground page only. Not part of the library. */
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+/* Photo for the "Photo" backdrop option (Unsplash, free to use). */
+:root {
+  --og-backdrop-photo: url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1920&q=70');
+}
+
+.pg-bar {
+  position: sticky;
+  top: 0.75rem;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem 1rem;
+  margin: 0.75rem;
+  padding: 0.75rem 1rem;
+}
+
+.pg-logo {
+  align-self: center;
+  margin-right: auto;
+  font-family: var(--og-font-display);
+  font-size: 1.125rem;
+}
+
+.pg-control {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.pg-select {
+  height: 2rem;
+  min-width: 11rem;
+  padding-right: 0.5rem;
+  appearance: auto;
+}
+
+.pg-select--sm {
+  min-width: 7rem;
+}
+
+.pg-tints {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+
+.pg-seg,
+.pg-accent {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.pg-accent input[type='color'] {
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.pg-timing {
+  align-self: center;
+}
+
+.pg-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 4rem;
+}
+
+.pg-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.pg-title {
+  margin: 0;
+  font-family: var(--og-font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: var(--og-font-weight-strong);
+  letter-spacing: -0.02em;
+}
+
+.pg-lede {
+  margin: 0.25rem 0 0;
+  color: var(--og-color-text-muted);
+  font-size: 1.0625rem;
+}
+
+.pg-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.pg-showcase {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.pg-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.pg-stat {
+  margin: 0 0 0.5rem;
+  font-family: var(--og-font-display);
+  font-size: 2rem;
+  font-weight: var(--og-font-weight-strong);
+}
+
+.pg-well {
+  padding: 0.875rem 1rem;
+  border-radius: var(--og-radius-md);
+  color: var(--og-color-text-muted);
+  font-size: 0.8125rem;
+}
+
+.pg-h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 1rem;
+  font-family: var(--og-font-display);
+  font-size: 1.25rem;
+}
+
+.pg-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.25rem;
+  /* Off-screen cards skip layout and paint until scrolled near. */
+  content-visibility: auto;
+}
+
+.pg-grid > .og-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 210px;
+}
+
+code {
+  font-size: 0.85em;
+}
+
+.pg-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.pg-wide {
+  grid-column: span 2;
+}
+
+.pg-full {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 700px) {
+  .pg-wide {
+    grid-column: 1 / -1;
+  }
+}
+
+.pg-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.pg-grow {
+  flex: 1;
+}
+
+.pg-skel {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.pg-muted {
+  margin: 0.25rem 0 0.75rem;
+  color: var(--og-color-text-muted);
+}
