@@ -1,5 +1,9 @@
 # OG UI
 
+[![npm](https://img.shields.io/npm/v/@og-ui/core?label=%40og-ui%2Fcore)](https://www.npmjs.com/package/@og-ui/core)
+[![license](https://img.shields.io/github/license/OmkarLande/og-ui)](LICENSE)
+[![docs](https://img.shields.io/badge/docs-ui.ogom.in-black)](https://ui.ogom.in)
+
 One component library, many design themes. Switch between Clean SaaS, Glassmorphism, Liquid glass,
 Neumorphism, Claymorphism, Neubrutalism and Aurora by changing one attribute: no component code changes.
 
