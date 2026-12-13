@@ -4,6 +4,7 @@ import { Markdown } from '../../../../lib/markdown';
 import { TokenTable } from '../../../../components/token-table';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/docs/theming/' },
   title: 'Theming',
   description: 'The OG UI theme contract, every token, and how to write your own theme.',
 };

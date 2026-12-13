@@ -4,6 +4,7 @@ import { CodeBlock } from '../../../../components/code-block';
 import { DocsMotion } from '../../../../components/docs-motion';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/docs/cli/' },
   title: 'CLI & MCP Server',
   description:
     'Install OG UI components via CLI or connect Claude Code, Codex, Gemini CLI, Cursor, VS Code, and Windsurf via MCP.',
