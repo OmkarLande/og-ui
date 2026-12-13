@@ -29,12 +29,27 @@ export const metadata: Metadata = {
   openGraph: {
     siteName: 'OG UI',
     type: 'website',
+    url: '/',
     title,
     description:
       'One markup, seven themes: 47 open-source components for React, Next.js, Vue, Angular, Svelte, Astro and plain HTML.',
     images: ['/share.jpg'],
   },
   twitter: { card: 'summary_large_image', images: ['/share.jpg'] },
+};
+
+// Structured data: what OG UI is and where the code lives.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareSourceCode',
+  name: 'OG UI',
+  description,
+  url: 'https://ui.ogom.in/',
+  codeRepository: 'https://github.com/OmkarLande/og-ui',
+  programmingLanguage: ['CSS', 'TypeScript', 'JavaScript'],
+  runtimePlatform: ['React', 'Next.js', 'Vue', 'Angular', 'Svelte', 'Astro', 'HTML'],
+  license: 'https://opensource.org/licenses/MIT',
+  author: { '@type': 'Person', name: 'Omkar Lande', url: 'https://about.ogom.in/' },
 };
 
 export const viewport: Viewport = {
@@ -52,6 +67,7 @@ export default function HomeLayout({ children }: { children: ReactNode }) {
       suppressHydrationWarning
     >
       <body className="h-body" suppressHydrationWarning>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         {children}
       </body>
     </html>

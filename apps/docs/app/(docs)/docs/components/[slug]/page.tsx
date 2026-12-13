@@ -14,7 +14,9 @@ export const generateStaticParams = () => components.map((c) => ({ slug: c.slug 
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const doc = bySlug((await params).slug);
-  return doc ? { title: doc.title, description: doc.summary } : {};
+  return doc
+    ? { title: doc.title, description: doc.summary, alternates: { canonical: `/docs/components/${doc.slug}/` } }
+    : {};
 }
 
 export default async function ComponentPage({ params }: { params: Promise<{ slug: string }> }) {

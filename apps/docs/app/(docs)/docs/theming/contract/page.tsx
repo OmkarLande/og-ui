@@ -3,6 +3,7 @@ import { contract } from '../../../../../lib/guides';
 import { Markdown } from '../../../../../lib/markdown';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/docs/theming/contract/' },
   title: 'Theme contract',
   description: 'Every OG UI theme token (v1.0), its CSS variable, an example, and the 1.x stability promise.',
 };
