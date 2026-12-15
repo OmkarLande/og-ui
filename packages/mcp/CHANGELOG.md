@@ -1,5 +1,13 @@
 # @og-ui/mcp
 
+## 0.3.1
+
+### Patch Changes
+
+- Add repository, bugs and keywords to the package metadata so the npm pages link to GitHub and show up in npm search.
+- Updated dependencies
+  - @og-ui/cli@0.4.2
+
 ## 0.3.0
 
 ### Minor Changes
