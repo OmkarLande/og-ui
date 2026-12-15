@@ -1,5 +1,11 @@
 # @og-ui/cli
 
+## 0.4.2
+
+### Patch Changes
+
+- Add repository, bugs and keywords to the package metadata so the npm pages link to GitHub and show up in npm search.
+
 ## 0.4.1
 
 ### Patch Changes
