@@ -5,6 +5,22 @@
   "license": "MIT",
   "author": "OmkarLande",
   "homepage": "https://ui.ogom.in",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OmkarLande/og-ui.git",
+    "directory": "packages/mcp"
+  },
+  "bugs": {
+    "url": "https://github.com/OmkarLande/og-ui/issues"
+  },
+  "keywords": [
+    "og-ui",
+    "mcp",
+    "model-context-protocol",
+    "ai-agents",
+    "design-system",
+    "themes"
+  ],
   "type": "module",
   "bin": {
     "og-ui-mcp": "./src/index.js"
