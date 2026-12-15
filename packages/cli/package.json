@@ -5,14 +5,41 @@
   "license": "MIT",
   "author": "OmkarLande",
   "homepage": "https://ui.ogom.in",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OmkarLande/og-ui.git",
+    "directory": "packages/cli"
+  },
+  "bugs": {
+    "url": "https://github.com/OmkarLande/og-ui/issues"
+  },
+  "keywords": [
+    "og-ui",
+    "cli",
+    "design-system",
+    "themes",
+    "css",
+    "react",
+    "component-library"
+  ],
   "type": "module",
-  "bin": { "ogui": "./bin/ogui.js" },
-  "files": ["bin", "lib", "registry"],
+  "bin": {
+    "ogui": "./bin/ogui.js"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "registry"
+  ],
   "exports": {
     "./lib/registry.js": "./lib/registry.js"
   },
-  "publishConfig": { "access": "public" },
-  "engines": { "node": ">=20" },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "build": "node --check bin/ogui.js && node scripts/build-registry.mjs",
     "test": "node --test test/"

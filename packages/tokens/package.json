@@ -5,18 +5,42 @@
   "license": "MIT",
   "author": "OmkarLande",
   "homepage": "https://ui.ogom.in",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OmkarLande/og-ui.git",
+    "directory": "packages/tokens"
+  },
+  "bugs": {
+    "url": "https://github.com/OmkarLande/og-ui/issues"
+  },
+  "keywords": [
+    "og-ui",
+    "design-tokens",
+    "themes",
+    "css-variables",
+    "design-system"
+  ],
   "type": "module",
-  "sideEffects": ["*.css"],
+  "sideEffects": [
+    "*.css"
+  ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
-    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
     "./themes.css": "./dist/themes.css",
     "./themes/*.css": "./dist/themes/*.css",
     "./themes.json": "./dist/themes.json"
   },
-  "files": ["dist"],
-  "publishConfig": { "access": "public" },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "tsx scripts/build.ts && tsc -p tsconfig.build.json",
     "contrast": "tsx scripts/contrast.ts",
