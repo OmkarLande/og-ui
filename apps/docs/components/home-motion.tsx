@@ -50,7 +50,6 @@ export function HomeMotion({ children }: { children: ReactNode }) {
           .from('[data-gsap="hero-title"]', { autoAlpha: 0, y: 18, clearProps: 'transform,opacity,visibility' }, '-=0.38')
           .from('[data-gsap="hero-lead"]', { autoAlpha: 0, y: 14, clearProps: 'transform,opacity,visibility' }, '-=0.40')
           .from('[data-gsap="hero-actions"]', { autoAlpha: 0, y: 12, clearProps: 'transform,opacity,visibility' }, '-=0.38')
-          .from('[data-gsap="hero-logos"] > *', { autoAlpha: 0, y: 8, stagger: 0.04, duration: 0.35, clearProps: 'transform,opacity,visibility' }, '-=0.32')
           .from('[data-gsap="hero-stage"]', { autoAlpha: 0, y: 20, scale: 0.98, duration: 0.65, clearProps: 'transform,opacity,visibility' }, '-=0.48');
 
         const bands = gsap.utils.toArray<HTMLElement>('[data-gsap="band"]', scope.current);
@@ -59,14 +58,14 @@ export function HomeMotion({ children }: { children: ReactNode }) {
           if (!targets.length) return;
           gsap.fromTo(
             targets,
-            { opacity: 0.2, y: 16 },
+            // Rise only, no opacity: text sitting at 20% opacity below the fold fails WCAG contrast.
+            { y: 16 },
             {
-              opacity: 1,
               y: 0,
               duration: 0.48,
               stagger: 0.06,
               ease: 'power2.out',
-              clearProps: 'transform,opacity',
+              clearProps: 'transform',
               scrollTrigger: {
                 trigger: band,
                 start: 'top 88%',

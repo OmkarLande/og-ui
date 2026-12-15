@@ -100,7 +100,7 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className="h-hero__frameworks" data-gsap="hero-logos">
+              <div className="h-hero__frameworks">
                 <span>Works with</span>
                 {heroFrameworks.map((fw) => (
                   <span key={fw.id} className="h-fw-item">
