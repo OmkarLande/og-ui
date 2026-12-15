@@ -597,6 +597,9 @@ export default function Home() {
               <p style={{ margin: '0.75rem 0 0', color: 'var(--h-muted)', fontSize: '0.875rem', maxWidth: '28ch' }}>
                 One component library, seven design themes. Built for modern web apps and coding agents.
               </p>
+              <p style={{ margin: '0.5rem 0 0', color: 'var(--h-muted)', fontSize: '0.875rem' }}>
+                by <a href="https://about.ogom.in" rel="author">Omkar Lande</a>
+              </p>
             </div>
 
             <div className="h-footer__col">
