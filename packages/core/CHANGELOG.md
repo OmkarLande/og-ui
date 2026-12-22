@@ -1,5 +1,13 @@
 # @og-ui/core
 
+## 0.5.2
+
+### Patch Changes
+
+- 166045d: Select: the checkmark on the chosen option is now readable in every theme (it was yellow on white in Neubrutalism).
+- Updated dependencies [166045d]
+  - @og-ui/tokens@0.3.0
+
 ## 0.5.1
 
 ### Patch Changes

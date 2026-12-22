@@ -1,5 +1,11 @@
 # @og-ui/cli
 
+## 0.4.3
+
+### Patch Changes
+
+- 166045d: Registry: themes with `--og-color-accent-text` and the select checkmark fix.
+
 ## 0.4.2
 
 ### Patch Changes
