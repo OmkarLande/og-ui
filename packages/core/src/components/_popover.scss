@@ -12,6 +12,8 @@
   isolation: isolate;
   min-width: 12rem;
   max-width: min(22rem, calc(100vw - 1rem));
+  max-height: calc(100dvh - 1rem);
+  overflow: auto;
   margin: 0;
   padding: 0.75rem;
   border-radius: var(--og-radius-md);
@@ -99,6 +101,11 @@
     color: var(--og-color-text-muted);
     font-size: 0.75rem;
     white-space: nowrap;
+
+    // muted text is too faint on the item's highlight in some themes
+    .og-menu__item:is(:hover, :focus-visible) > & {
+      color: inherit;
+    }
   }
 
   // Names the items below it: <div class="og-menu__heading" role="presentation">Arrange</div>

@@ -314,9 +314,15 @@ test('stat: animates ticker and rests on target figure', async ({ page }) => {
 
 test('toolbar: one Tab stop, arrow keys move inside', async ({ page }) => {
   const item = (name) => page.locator('#demo-toolbar').getByRole('button', { name });
+  // the page's own shortcuts must not get the keys that move the focus
+  await page.evaluate(() => {
+    window.leaked = [];
+    document.addEventListener('keydown', (e) => window.leaked.push(e.key));
+  });
   await item('Draw').focus();
   await page.keyboard.press('ArrowRight');
   await expect(item('Rectangle')).toBeFocused();
+  expect(await page.evaluate(() => window.leaked)).toEqual([]);
   await page.keyboard.press('End');
   await expect(item('Undo')).toBeFocused();
   await page.keyboard.press('ArrowRight');

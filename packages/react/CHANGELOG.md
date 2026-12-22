@@ -1,5 +1,16 @@
 # @og-ui/react
 
+## 0.6.0
+
+### Minor Changes
+
+- 822aa48: New toolbar, swatches and panel. Buttons show `aria-pressed`. Tooltips open on the left or right, can show a shortcut, hide while their button's popup is open and no longer stay after a tap. Menu items can have a shortcut, a tick and a heading.
+
+### Patch Changes
+
+- Updated dependencies [822aa48]
+  - @og-ui/core@0.6.0
+
 ## 0.5.1
 
 ### Patch Changes

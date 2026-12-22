@@ -19,7 +19,7 @@
   font-family: var(--og-font);
 
   // Above the theme's gloss (clay, glass), which would wash the icons out.
-  > * {
+  > :not([popover]) {
     position: relative;
   }
 

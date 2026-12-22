@@ -88,6 +88,11 @@
     padding: var(--og-gap) var(--_pad) 0;
     font-size: 0.875rem;
     line-height: 1.6;
+
+    // without a footer, the room below is the body's
+    &:last-child {
+      padding-bottom: var(--_pad);
+    }
   }
 
   &__footer {

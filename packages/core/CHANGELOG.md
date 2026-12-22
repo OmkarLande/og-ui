@@ -1,5 +1,17 @@
 # @og-ui/core
 
+## 0.6.0
+
+### Minor Changes
+
+- 822aa48: New toolbar, swatches and panel. Buttons show `aria-pressed`. Tooltips open on the left or right, can show a shortcut, hide while their button's popup is open and no longer stay after a tap. Menu items can have a shortcut, a tick and a heading.
+
+### Patch Changes
+
+- Popovers opened from a vertical toolbar sit beside it, and every popover stays inside the window (a tall one scrolls).
+- Arrow keys, Home and End used by a menu or toolbar no longer reach the page's own shortcuts on `document`.
+- Danger button: its label is no longer fainter on hover in dark mode. Menu shortcuts are readable on the highlighted item. A dialog without a footer keeps its bottom padding.
+
 ## 0.5.2
 
 ### Patch Changes

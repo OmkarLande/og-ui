@@ -79,7 +79,8 @@
 
     @media (hover: hover) and (pointer: fine) {
       &:hover {
-        background: color-mix(in oklab, var(--og-color-danger), #000 12%);
+        // Away from the page colour, which is the label: never fainter than at rest.
+        background: color-mix(in oklab, var(--og-color-danger), var(--og-color-text) 12%);
       }
     }
   }

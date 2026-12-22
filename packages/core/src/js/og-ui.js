@@ -44,7 +44,8 @@ export function initOgUI(root = document) {
   document.addEventListener('click', rememberInteraction, true);
   document.addEventListener('keydown', rememberInteraction, true);
   document.addEventListener('click', onClick);
-  document.addEventListener('keydown', onKeydown);
+  // one step before document, so a page's own shortcuts there don't also get the keys used here
+  document.documentElement.addEventListener('keydown', onKeydown);
   document.addEventListener('focusout', onTooltipLeave);
   document.addEventListener('mouseout', onTooltipLeave);
   document.addEventListener('input', onInput);
@@ -203,7 +204,8 @@ function placePopover(el) {
 
   const gap = 6;
   const t = trigger.getBoundingClientRect();
-  const p = el.getBoundingClientRect();
+  // not its rect: that is still scaled down while it opens
+  const p = { width: el.offsetWidth, height: el.offsetHeight };
   const vw = document.documentElement.clientWidth;
   const vh = document.documentElement.clientHeight;
 
@@ -212,6 +214,12 @@ function placePopover(el) {
 
   let left = t.left;
   if (left + p.width > vw - 8) left = Math.max(8, t.right - p.width);
+
+  // Beside a column of tools, so it doesn't cover them.
+  if (trigger.closest('.og-toolbar[aria-orientation="vertical"]')) {
+    top = Math.max(8, Math.min(t.top, vh - 8 - p.height));
+    left = t.right + gap + p.width > vw - 8 ? t.left - gap - p.width : t.right + gap;
+  }
 
   el.style.top = `${Math.round(top)}px`;
   el.style.left = `${Math.round(left)}px`;
@@ -316,6 +324,7 @@ function onKeydown(event) {
     const i = items.indexOf(target);
     const go = (n) => {
       event.preventDefault();
+      event.stopPropagation();
       items[(n + items.length) % items.length]?.focus();
     };
     if (event.key === 'ArrowDown') go(i + 1);
@@ -339,6 +348,7 @@ function onKeydown(event) {
     else if (event.key === 'End') to = items.at(-1);
     if (to) {
       event.preventDefault();
+      event.stopPropagation();
       to.focus();
     }
     return;
