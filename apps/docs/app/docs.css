@@ -1261,6 +1261,10 @@ html:root {
   font-size: 0.875rem;
 }
 
+.d-footer a {
+  color: var(--d-text);
+}
+
 .d-footer__row {
   display: flex;
   flex-wrap: wrap;
