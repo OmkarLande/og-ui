@@ -642,15 +642,15 @@ export default function Home() {
             <span>&copy; 2026 OG UI · MIT licence</span>
             <span>
               Built by{' '}
-              <a href="https://about.ogom.in/" rel="author">
+              <a href="https://about.ogom.in/" target="_blank" rel="noopener noreferrer author">
                 Omkar Lande
               </a>{' '}
               · Powered by{' '}
-              <a href="https://veronica.ogom.in/">
+              <a href="https://veronica.ogom.in/" target="_blank" rel="noopener noreferrer">
                 Veronica
               </a>{' '}
               · Designed by{' '}
-              <a href="https://ui.ogom.in/">
+              <a href="https://ui.ogom.in/" target="_blank" rel="noopener noreferrer">
                 OG UI
               </a>
             </span>
