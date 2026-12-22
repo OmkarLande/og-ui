@@ -280,7 +280,7 @@ export default function Home() {
                         <p className="collage-mini-sub">Keyboard APG compliant</p>
                       </article>
                       <article className="og-card og-spotlight collage-mini-col">
-                        <span className="og-badge og-badge--success">Shipped · 47</span>
+                        <span className="og-badge og-badge--success">Shipped · 50</span>
                         <p className="collage-mini-item">Five framework docs</p>
                         <p className="collage-mini-sub">React · Next · Vue · Angular</p>
                       </article>

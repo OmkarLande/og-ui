@@ -1,0 +1,46 @@
+@use '../mixins' as *;
+
+// <div class="og-swatches" role="radiogroup" aria-label="Board colour">
+//   <input type="radio" class="og-swatches__item" name="board" aria-label="Slate" style="--og-swatch: #1f2a24" checked />
+//   …
+// </div>
+// Pick one colour. Native radios, so arrow keys work without any script.
+.og-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+
+  &__item {
+    appearance: none;
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    margin: 0;
+    // The muted text colour is readable on every surface, so any swatch has a visible edge.
+    border: 1px solid var(--og-color-text-muted);
+    border-radius: var(--og-radius-sm);
+    background: var(--og-swatch);
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+
+    // A ring with a gap, so the choice shows on a swatch of any colour.
+    &:checked {
+      box-shadow:
+        0 0 0 2px var(--og-surface-overlay-bg-solid),
+        0 0 0 4px var(--og-color-text);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--og-color-focus-ring);
+      outline-offset: 5px;
+    }
+
+    @include disabled;
+
+    @media (pointer: coarse) {
+      width: 2.75rem;
+      height: 2.75rem;
+    }
+  }
+}

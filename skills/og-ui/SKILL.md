@@ -81,14 +81,17 @@ Theme, mode and density are attributes on `<html>` or on any element (themes nes
 | Dialog | `<dialog class="og-dialog" aria-labelledby>` | `__header __title __description __close __body __footer`; `og-drawer` (+`--left --bottom`); open with `data-og-open="<id>"`, close with `data-og-close` |
 | Command | `<dialog class="og-dialog og-command" data-og-command aria-label>` | `__search __input __list __group __heading __item __label __meta __shortcut __empty __footer`; `data-og-command-hotkey="k"` |
 | Popover | `<button popovertarget="p">` + `<div popover id="p" class="og-popover">` | |
-| Menu | `<div popover class="og-popover og-menu" role="menu" aria-label>` | `og-menu__item` (`role="menuitem"`, `--danger`), `og-menu__separator`; trigger gets `aria-haspopup="menu"` |
-| Tooltip | `<span class="og-tooltip" data-tip="Copy link"><button aria-label="Copy link">` | `data-tip-side="bottom"` |
+| Menu | `<div popover class="og-popover og-menu" role="menu" aria-label>` | `og-menu__item` (`role="menuitem"`, `--danger`), `og-menu__separator`, `__shortcut`, `__heading`, `role="menuitemcheckbox\|menuitemradio"` with `aria-checked`; trigger gets `aria-haspopup="menu"` |
+| Tooltip | `<span class="og-tooltip" data-tip="Copy link"><button aria-label="Copy link">` | `data-tip-side="bottom\|left\|right"`, `data-tip-keys="Ctrl+C"` |
 | Toast | `ogToast('Saved', { variant: 'success', description })` | `useToast()` in React |
 | Alert | `<div class="og-alert og-alert--warning" role="status">` | `__title __description` |
 | Progress | `<progress class="og-progress" value="40" max="100" aria-label>` | no `value` = indeterminate |
 | Skeleton | `<div class="og-skeleton">` | `--text --circle`; `aria-busy` on the loading region |
 | Empty state | `<div class="og-empty-state"><h3 class="og-empty-state__title">…</h3></div>` | `__icon __description __actions`, `--compact` |
 | Tabs | `<div class="og-tabs" data-og-tabs>` | `__list` (`role="tablist"`), `__tab` (`role="tab"`, roving `tabindex`), `__panel` (`role="tabpanel"`, `tabindex="0"`) |
+| Toolbar | `<div class="og-toolbar" role="toolbar" aria-label>` + ghost icon buttons | `aria-orientation="vertical"`, `__separator`; toggles use `aria-pressed` |
+| Swatches | `<div class="og-swatches" role="radiogroup" aria-label>` | `<input type="radio" class="og-swatches__item" aria-label="Slate" style="--og-swatch: #1f2a24">` |
+| Panel | `<aside class="og-panel" id aria-labelledby hidden>` | `__header __title __close __body __footer`, `--left`; open with `data-og-open`, close with `data-og-close`; not modal |
 | Segmented | `<div class="og-segmented" role="radiogroup" aria-label data-og-segmented>` | `--sm`, `__item` (`role="radio"`, `aria-checked`), `__count` |
 | Breadcrumb | `<nav class="og-breadcrumb" aria-label="Breadcrumb"><ol class="og-breadcrumb__list">` | `__item __link __sep`, `aria-current="page"` |
 | Stepper | `<ol class="og-stepper" aria-label><li class="og-stepper__item" data-status="complete">` | `--vertical`, `__trigger __marker __content __title __meta`, `data-status="complete\|current\|error\|pending"` |

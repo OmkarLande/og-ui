@@ -2,6 +2,7 @@
 
 // <button class="og-button">Save</button>
 // Variants: --primary --ghost --danger   Sizes: --sm --lg   Shape: --icon
+// Toggle: aria-pressed="true" or "false"
 .og-button {
   @include surface(raised);
   @include interactive-transition;
@@ -104,6 +105,19 @@
     &:active {
       box-shadow: none;
       background: color-mix(in oklab, var(--og-color-text) 12%, transparent);
+    }
+  }
+
+  // A toggle that is on: a fill, not only a colour. Comes after the variants, to win over them.
+  &[aria-pressed='true'] {
+    background: var(--og-color-accent);
+    border-color: var(--og-color-accent-border);
+    color: var(--og-color-accent-contrast);
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        background: color-mix(in oklab, var(--og-color-accent), var(--og-color-text) 12%);
+      }
     }
   }
 

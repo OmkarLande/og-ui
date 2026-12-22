@@ -10,6 +10,7 @@
 @use 'components/status';
 @use 'components/stat';
 @use 'components/chip';
+@use 'components/toolbar';
 @use 'components/code-block';
 // Forms
 @use 'components/input';
@@ -17,12 +18,14 @@
 @use 'components/checkbox';
 @use 'components/switch';
 @use 'components/slider';
+@use 'components/swatches';
 @use 'components/copy-field';
 @use 'components/dropzone';
 // Overlays
 @use 'components/dialog';
 @use 'components/popover';
 @use 'components/tooltip';
+@use 'components/panel';
 @use 'components/command';
 // Feedback
 @use 'components/toast';

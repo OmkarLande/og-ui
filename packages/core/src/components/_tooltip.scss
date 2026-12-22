@@ -1,7 +1,8 @@
 // <span class="og-tooltip" data-tip="Copy link"><button aria-label="Copy link">…</button></span>
 // CSS-only: shows on hover and keyboard focus. Put the same text in aria-label so screen
 // readers announce it (the tooltip itself is decorative). og-ui.js lets Esc hide it.
-// Placement: data-tip-side="bottom" (default top).
+// Placement: data-tip-side="bottom", "left" or "right" (default top).
+// A shortcut after the text: data-tip-keys="Ctrl+C" (and aria-keyshortcuts on the button).
 .og-tooltip {
   position: relative;
   display: inline-flex;
@@ -29,24 +30,59 @@
     pointer-events: none;
   }
 
-  &:hover::after,
-  &:focus-within::after {
-    opacity: 1;
-    transform: translate(-50%, 0);
-    transition-delay: 300ms;
-  }
-
-  &:focus-within::after {
-    transition-delay: 0ms;
-  }
-
-  // Esc hides it until focus and the pointer leave (og-ui.js; WCAG 1.4.13).
-  &[data-og-tip-hidden]::after {
-    opacity: 0;
+  &[data-tip-keys]::after {
+    content: attr(data-tip) '\2003' attr(data-tip-keys);
   }
 
   &[data-tip-side='bottom']::after {
     top: calc(100% + 0.5rem);
     bottom: auto;
+  }
+
+  &[data-tip-side='left']::after,
+  &[data-tip-side='right']::after {
+    top: 50%;
+    bottom: auto;
+    transform: translate(0, -50%);
+  }
+
+  &[data-tip-side='left']::after {
+    right: calc(100% + 0.5rem);
+    left: auto;
+  }
+
+  &[data-tip-side='right']::after {
+    left: calc(100% + 0.5rem);
+  }
+
+  // Only a real pointer hovers: after a tap the tooltip would stay.
+  @media (hover: hover) {
+    &:hover::after {
+      opacity: 1;
+      transition-delay: 300ms;
+    }
+
+    &:not([data-tip-side='left'], [data-tip-side='right']):hover::after {
+      transform: translate(-50%, 0);
+    }
+  }
+
+  &:has(:focus-visible)::after {
+    opacity: 1;
+    transition-delay: 0ms;
+  }
+
+  &:not([data-tip-side='left'], [data-tip-side='right']):has(:focus-visible)::after {
+    transform: translate(-50%, 0);
+  }
+
+  // Out of the way of what the button opened.
+  &:has(:popover-open, [aria-expanded='true'])::after {
+    opacity: 0;
+  }
+
+  // Esc hides it until focus and the pointer leave (og-ui.js; WCAG 1.4.13).
+  &[data-og-tip-hidden]::after {
+    opacity: 0;
   }
 }

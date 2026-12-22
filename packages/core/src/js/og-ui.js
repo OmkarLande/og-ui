@@ -3,9 +3,9 @@
  *
  * Everything else is native: <dialog> traps focus, popovers light-dismiss, <details>
  * opens and closes, form inputs are real inputs. This file only adds:
- *   - data-og-open / data-og-close for dialogs and drawers, plus click-outside to close
+ *   - data-og-open / data-og-close for dialogs, drawers and panels, plus click-outside to close
  *   - placing popovers and menus next to the button that opened them
- *   - arrow-key navigation for menus (role="menu") and tabs ([data-og-tabs])
+ *   - arrow-key navigation for menus (role="menu"), tabs ([data-og-tabs]) and .og-toolbar
  *   - the filled part of range sliders (.og-slider)
  *   - sortable table columns (.og-table__sort) and row filters ([data-og-filter])
  *   - ogToast() notifications
@@ -36,6 +36,7 @@ export function initOgUI(root = document) {
   document.addEventListener('click', onCarouselClick);
   document.addEventListener('pointermove', onLinkPreviewMove, { passive: true });
   document.addEventListener('focusin', onLinkPreviewMove);
+  document.addEventListener('focusin', onToolbarFocus);
   // Screen readers only announce changes to a live region that already existed.
   toastRegion();
 
@@ -100,10 +101,21 @@ function onClick(event) {
   if (opener) {
     const dialog = document.getElementById(opener.getAttribute('data-og-open'));
     if (dialog instanceof HTMLDialogElement) openDialogEl(dialog);
+    else if (dialog?.matches('.og-panel')) {
+      dialog.hidden = false;
+      lastInvoker.set(dialog.id, opener);
+      dialog.querySelector('button, input, textarea, select, a[href]')?.focus();
+    }
     return;
   }
 
   const closer = target.closest('[data-og-close]');
+  const panel = closer?.closest('.og-panel');
+  if (panel) {
+    panel.hidden = true;
+    lastInvoker.get(panel.id)?.focus();
+    return;
+  }
   if (closer) {
     closer.closest('dialog')?.close(closer.getAttribute('data-og-close') || undefined);
     return;
@@ -134,7 +146,8 @@ function onClick(event) {
   }
 
   // Choosing a menu item closes its menu.
-  const item = target.closest('[role="menuitem"]');
+  // (A checkbox item leaves it open: people often change more than one.)
+  const item = target.closest('[role="menuitem"], [role="menuitemradio"]');
   const menu = item?.closest('[popover]');
   if (menu && !item.hasAttribute('aria-haspopup')) menu.hidePopover();
 
@@ -209,7 +222,27 @@ function repositionOpenPopovers() {
 }
 
 function menuItems(menu) {
-  return [...menu.querySelectorAll('[role="menuitem"]:not([disabled]):not([aria-disabled="true"])')];
+  return [...menu.querySelectorAll('[role^="menuitem"]:not([disabled]):not([aria-disabled="true"])')];
+}
+
+// ---------------------------------------------------------------------------
+// Toolbars: one Tab stop, the arrow keys move inside
+
+/** The toolbar a control belongs to; not for what's in a popover opened from it. */
+function toolbarOf(el) {
+  const bar = el.closest('.og-toolbar, [popover]');
+  return bar?.matches('.og-toolbar') ? bar : null;
+}
+
+function toolbarItems(bar) {
+  return [...bar.querySelectorAll('button, a[href], input, select')].filter(
+    (el) => !el.disabled && toolbarOf(el) === bar && el.checkVisibility(),
+  );
+}
+
+function onToolbarFocus(event) {
+  const bar = event.target instanceof Element && toolbarOf(event.target);
+  if (bar) for (const el of toolbarItems(bar)) el.tabIndex = el === event.target ? 0 : -1;
 }
 
 // ---------------------------------------------------------------------------
@@ -290,6 +323,24 @@ function onKeydown(event) {
     else if (event.key === 'Home') go(0);
     else if (event.key === 'End') go(items.length - 1);
     else if (event.key === 'Tab') menu.hidePopover?.();
+    return;
+  }
+
+  // Fields and radios keep their own arrow keys.
+  const bar = target.matches('button:not([role="radio"]), a') && toolbarOf(target);
+  if (bar) {
+    const items = toolbarItems(bar);
+    const i = items.indexOf(target);
+    const vertical = bar.getAttribute('aria-orientation') === 'vertical';
+    let to = null;
+    if (event.key === (vertical ? 'ArrowDown' : 'ArrowRight')) to = items[(i + 1) % items.length];
+    else if (event.key === (vertical ? 'ArrowUp' : 'ArrowLeft')) to = items.at(i - 1);
+    else if (event.key === 'Home') to = items[0];
+    else if (event.key === 'End') to = items.at(-1);
+    if (to) {
+      event.preventDefault();
+      to.focus();
+    }
     return;
   }
 

@@ -78,6 +78,35 @@
     &--danger {
       color: var(--og-color-danger);
     }
+
+    // role="menuitemcheckbox" or "menuitemradio": a column for the tick, filled when checked.
+    &[aria-checked]::before {
+      @include icon($icon-check);
+
+      flex: none;
+      visibility: hidden;
+    }
+
+    &[aria-checked='true']::before {
+      visibility: visible;
+    }
+  }
+
+  // The item's keys, on the right: <span class="og-menu__shortcut" aria-hidden="true">Ctrl+D</span>
+  &__shortcut {
+    margin-left: auto;
+    padding-left: 1.5rem;
+    color: var(--og-color-text-muted);
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+
+  // Names the items below it: <div class="og-menu__heading" role="presentation">Arrange</div>
+  &__heading {
+    padding: 0.5rem 0.625rem 0.25rem;
+    color: var(--og-color-text-muted);
+    font-size: 0.75rem;
+    font-weight: var(--og-font-weight-strong);
   }
 
   &__separator {

@@ -1,0 +1,99 @@
+@use '../mixins' as *;
+
+// <aside class="og-panel" id="code" aria-labelledby="code-title" hidden>
+//   <header class="og-panel__header">
+//     <h2 class="og-panel__title" id="code-title">Diagram code</h2>
+//     <button class="og-panel__close" data-og-close aria-label="Close"></button>
+//   </header>
+//   <div class="og-panel__body">…</div>
+//   <footer class="og-panel__footer">…</footer>
+// </aside>
+// Docked to the side of the window; the page behind it stays usable (a drawer blocks it).
+// Open with <button data-og-open="code">. Left side: --left.
+.og-panel {
+  @include surface(overlay);
+
+  position: fixed;
+  inset: 1rem 1rem 1rem auto;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  width: min(22rem, calc(100vw - 2rem));
+  border-radius: var(--og-radius-md);
+  color: var(--og-color-text);
+  font-family: var(--og-font);
+  font-size: 0.875rem;
+
+  // Above the theme's gloss (clay, glass), which would wash the icons out.
+  > * {
+    position: relative;
+  }
+
+  &[hidden] {
+    display: none;
+  }
+
+  &--left {
+    inset: 1rem auto 1rem 1rem;
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 0.75rem 0 1rem;
+  }
+
+  &__title {
+    margin: 0;
+    font-family: var(--og-font-display);
+    font-size: 1rem;
+    font-weight: var(--og-font-weight-strong);
+  }
+
+  &__close {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 0;
+    border-radius: var(--og-radius-sm);
+    background: transparent;
+    color: var(--og-color-text-muted);
+    cursor: pointer;
+
+    &::before {
+      @include icon($icon-close);
+    }
+
+    &:hover {
+      background: color-mix(in oklab, var(--og-color-text) 8%, transparent);
+      color: var(--og-color-text);
+    }
+
+    @include focus-ring;
+
+    @media (pointer: coarse) {
+      width: 2.75rem;
+      height: 2.75rem;
+    }
+  }
+
+  &__body {
+    flex: 1;
+    min-height: 0;
+    padding: 0.75rem 1rem 1rem;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  &__footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    padding: 0 1rem 1rem;
+  }
+}

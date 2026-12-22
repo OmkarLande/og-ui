@@ -311,3 +311,27 @@ test('stat: animates ticker and rests on target figure', async ({ page }) => {
   await statTicker.scrollIntoViewIfNeeded();
   await expect(statTicker).toHaveText('1,284');
 });
+
+test('toolbar: one Tab stop, arrow keys move inside', async ({ page }) => {
+  const item = (name) => page.locator('#demo-toolbar').getByRole('button', { name });
+  await item('Draw').focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(item('Rectangle')).toBeFocused();
+  await page.keyboard.press('End');
+  await expect(item('Undo')).toBeFocused();
+  await page.keyboard.press('ArrowRight');
+  await expect(item('Draw')).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(page.locator('#demo-toolbar :focus')).toHaveCount(0);
+});
+
+test('panel: takes the focus, leaves the page usable, gives the focus back', async ({ page }) => {
+  const opener = page.getByRole('button', { name: 'Open panel' });
+  await opener.click();
+  const panel = page.locator('#demo-panel');
+  await expect(panel).toBeVisible();
+  await expect(panel.getByRole('button', { name: 'Close' })).toBeFocused();
+  await panel.getByRole('button', { name: 'Close' }).click();
+  await expect(panel).toBeHidden();
+  await expect(opener).toBeFocused();
+});

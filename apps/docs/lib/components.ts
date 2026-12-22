@@ -40,6 +40,12 @@ const SVG_MENU =
   '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12"/></svg>';
 const SVG_FOLDER =
   '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5.5A1.5 1.5 0 0 1 4 4h3.5l1.5 1.75H16A1.5 1.5 0 0 1 17.5 7.25v7.25A1.5 1.5 0 0 1 16 16H4a1.5 1.5 0 0 1-1.5-1.5V5.5Z"/></svg>';
+const SVG_PEN =
+  '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13l.6-2.6L11 3l2 2-7.4 7.4L3 13z"/></svg>';
+const SVG_BOX =
+  '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h10v8H3z"/></svg>';
+const SVG_UNDO =
+  '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4 3 7l3 3M3 7h6.5a3 3 0 0 1 0 6H8"/></svg>';
 
 export const components: ComponentDoc[] = [
   // Actions & display -------------------------------------------------------
@@ -606,6 +612,40 @@ export function DeploySnippet() {
     keyboard: ['Tab focuses the copy button; Enter or Space copies the snippet and toggles data-copied.'],
   },
 
+  {
+    slug: 'toolbar',
+    title: 'Toolbar',
+    group: 'Actions & display',
+    summary: 'A floating strip of icon buttons and toggles, across or down.',
+    tileLayout: 'grid',
+    variants: [
+      {
+        label: 'Toolbar',
+        html: `<div class="og-toolbar" role="toolbar" aria-label="Drawing tools">
+  <button type="button" class="og-button og-button--ghost og-button--icon" aria-pressed="true" aria-label="Draw">${SVG_PEN}</button>
+  <button type="button" class="og-button og-button--ghost og-button--icon" aria-pressed="false" aria-label="Rectangle">${SVG_BOX}</button>
+  <span class="og-toolbar__separator" role="separator"></span>
+  <button type="button" class="og-button og-button--ghost og-button--icon" aria-label="Undo">${SVG_UNDO}</button>
+</div>`,
+        react: `import { OgButton, OgToolbar, OgToolbarSeparator } from '@og-ui/react';
+
+<OgToolbar label="Drawing tools" vertical>
+  <OgButton variant="ghost" icon aria-pressed={tool === 'draw'} aria-label="Draw"><PenIcon /></OgButton>
+  <OgToolbarSeparator />
+  <OgButton variant="ghost" icon aria-label="Undo"><UndoIcon /></OgButton>
+</OgToolbar>`,
+      },
+    ],
+    react: `import { OgButton, OgToolbar, OgToolbarSeparator } from '@og-ui/react';
+
+<OgToolbar label="Drawing tools" vertical>
+  <OgButton variant="ghost" icon aria-pressed={tool === 'draw'} aria-label="Draw"><PenIcon /></OgButton>
+  <OgToolbarSeparator />
+  <OgButton variant="ghost" icon aria-label="Undo"><UndoIcon /></OgButton>
+</OgToolbar>`,
+    keyboard: ['One Tab stop: arrow keys move between controls (up and down when vertical), Home and End jump to the ends.'],
+    notes: ['Set aria-pressed on toggles; it also fills the button. Add aria-orientation="vertical" for a column.'],
+  },
   // Forms --------------------------------------------------------------------
   {
     slug: 'input',
@@ -825,6 +865,47 @@ export function AudioSliders() {
 <OgSlider label="Output gain" defaultValue={62} />`,
     keyboard: ['Arrow keys step by 1; Page Up/Down by 10%; Home and End jump to the ends.'],
     notes: ['Add aria-valuetext when the number needs a unit (“62 percent”).', 'og-ui.js keeps the fill in sync while dragging.'],
+  },
+  {
+    slug: 'swatches',
+    title: 'Swatches',
+    group: 'Forms',
+    summary: 'Pick one colour from a short list, as native radio buttons.',
+    tileLayout: 'grid',
+    variants: [
+      {
+        label: 'Swatches',
+        html: `<div class="og-swatches" role="radiogroup" aria-label="Board colour">
+  <input type="radio" class="og-swatches__item" name="{id}" aria-label="Slate" style="--og-swatch: #1f2a24" checked />
+  <input type="radio" class="og-swatches__item" name="{id}" aria-label="Navy" style="--og-swatch: #1c2740" />
+  <input type="radio" class="og-swatches__item" name="{id}" aria-label="White" style="--og-swatch: #ffffff" />
+</div>`,
+        react: `import { OgSwatches } from '@og-ui/react';
+
+<OgSwatches
+  label="Board colour"
+  defaultValue="#1f2a24"
+  options={[
+    { value: '#1f2a24', label: 'Slate' },
+    { value: '#1c2740', label: 'Navy' },
+    { value: '#ffffff', label: 'White' },
+  ]}
+/>`,
+      },
+    ],
+    react: `import { OgSwatches } from '@og-ui/react';
+
+<OgSwatches
+  label="Board colour"
+  defaultValue="#1f2a24"
+  options={[
+    { value: '#1f2a24', label: 'Slate' },
+    { value: '#1c2740', label: 'Navy' },
+    { value: '#ffffff', label: 'White' },
+  ]}
+/>`,
+    keyboard: ['Tab reaches the chosen colour; arrow keys change it (native radios).'],
+    notes: ['Name every colour in aria-label: a colour alone says nothing to a screen reader.'],
   },
   {
     slug: 'copy-field',
@@ -1154,6 +1235,49 @@ export function ProjectMenu() {
       'Tab closes a menu and moves on.',
     ],
     install: 'popover (menu: ogui add menu)',
+  },
+  {
+    slug: 'panel',
+    title: 'Panel',
+    group: 'Overlays',
+    summary: 'Docked beside the page, which stays usable. A drawer blocks it.',
+    tileLayout: 'grid',
+    tileHtml: `<aside class="og-panel" id="{id}" aria-labelledby="{id}-title" style="position: static; width: 100%">
+  <header class="og-panel__header">
+    <h2 class="og-panel__title" id="{id}-title">Diagram code</h2>
+    <button type="button" class="og-panel__close" data-og-close aria-label="Close"></button>
+  </header>
+  <div class="og-panel__body">Edit a line and the board redraws.</div>
+</aside>`,
+    variants: [
+      {
+        label: 'Panel',
+        html: `<button type="button" class="og-button" data-og-open="{id}">Diagram code</button>
+<aside class="og-panel" id="{id}" aria-labelledby="{id}-title" hidden>
+  <header class="og-panel__header">
+    <h2 class="og-panel__title" id="{id}-title">Diagram code</h2>
+    <button type="button" class="og-panel__close" data-og-close aria-label="Close"></button>
+  </header>
+  <div class="og-panel__body">Edit a line and the board redraws.</div>
+</aside>`,
+        react: `import { OgPanel } from '@og-ui/react';
+
+{open && (
+  <OgPanel title="Diagram code" onClose={() => setOpen(false)}>
+    Edit a line and the board redraws.
+  </OgPanel>
+)}`,
+      },
+    ],
+    react: `import { OgPanel } from '@og-ui/react';
+
+{open && (
+  <OgPanel title="Diagram code" onClose={() => setOpen(false)}>
+    Edit a line and the board redraws.
+  </OgPanel>
+)}`,
+    keyboard: ['Opening moves the focus into the panel and closing returns it. Tab can leave: it isn’t modal.'],
+    notes: ['Label it with its title (aria-labelledby), so it is a named landmark.'],
   },
   {
     slug: 'tooltip',

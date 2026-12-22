@@ -245,8 +245,11 @@
             </div>
             <div popover id="demo-menu" class="og-popover og-menu" role="menu" aria-label="Project actions">
               <button class="og-menu__item" role="menuitem">Rename</button>
-              <button class="og-menu__item" role="menuitem">Duplicate</button>
+              <button class="og-menu__item" role="menuitem">Duplicate<span class="og-menu__shortcut" aria-hidden="true">Ctrl+D</span></button>
               <button class="og-menu__item" role="menuitem">Move to…</button>
+              <hr class="og-menu__separator" />
+              <div class="og-menu__heading" role="presentation">View</div>
+              <button class="og-menu__item" role="menuitemcheckbox" aria-checked="true">Show archived</button>
               <hr class="og-menu__separator" />
               <button class="og-menu__item og-menu__item--danger" role="menuitem">Delete</button>
             </div>
@@ -560,6 +563,26 @@
               <div class="og-stat__meta"><span>2 servers</span></div>
             </article>
           </div>
+
+          <div class="og-toolbar" role="toolbar" aria-label="Drawing tools" id="demo-toolbar">
+            <button type="button" class="og-button og-button--ghost og-button--icon" aria-pressed="true" aria-label="Draw"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13l.6-2.6L11 3l2 2-7.4 7.4L3 13z"/></svg></button>
+            <button type="button" class="og-button og-button--ghost og-button--icon" aria-pressed="false" aria-label="Rectangle"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h10v8H3z"/></svg></button>
+            <span class="og-toolbar__separator" role="separator"></span>
+            <button type="button" class="og-button og-button--ghost og-button--icon" aria-label="Undo"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4 3 7l3 3M3 7h6.5a3 3 0 0 1 0 6H8"/></svg></button>
+          </div>
+          <div class="og-swatches" role="radiogroup" aria-label="Board colour">
+            <input type="radio" class="og-swatches__item" name="demo-swatch" aria-label="Slate" style="--og-swatch: #1f2a24" checked />
+            <input type="radio" class="og-swatches__item" name="demo-swatch" aria-label="Navy" style="--og-swatch: #1c2740" />
+            <input type="radio" class="og-swatches__item" name="demo-swatch" aria-label="White" style="--og-swatch: #ffffff" />
+          </div>
+          <button type="button" class="og-button" data-og-open="demo-panel">Open panel</button>
+          <aside class="og-panel" id="demo-panel" aria-labelledby="demo-panel-title" hidden>
+            <header class="og-panel__header">
+              <h2 class="og-panel__title" id="demo-panel-title">Diagram code</h2>
+              <button type="button" class="og-panel__close" data-og-close aria-label="Close"></button>
+            </header>
+            <div class="og-panel__body">Edit a line and the board redraws.</div>
+          </aside>
 
           <div class="og-segmented" role="radiogroup" aria-label="Deployment status" data-og-segmented id="demo-segmented">
             <button type="button" class="og-segmented__item" role="radio" aria-checked="true" data-value="all">All <span class="og-segmented__count">12</span></button>

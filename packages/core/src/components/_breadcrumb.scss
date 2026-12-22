@@ -29,6 +29,8 @@
   }
 
   &__link {
+    display: inline-block;
+    min-height: 1.5rem; // 24px targets in every theme
     padding: 0.125rem 0.375rem;
     border-radius: var(--og-radius-sm);
     color: var(--og-color-text-muted);
