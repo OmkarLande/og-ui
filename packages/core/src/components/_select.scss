@@ -88,7 +88,7 @@
         &::checkmark {
           order: 1;
           margin-left: auto;
-          color: var(--og-color-accent);
+          color: $accent-text;
         }
       }
     }

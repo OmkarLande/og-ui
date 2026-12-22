@@ -12,7 +12,7 @@
  */
 
 /** Version of the theme contract. Minor: tokens added. Major: tokens removed or renamed. */
-export const CONTRACT_VERSION = '1.0.0';
+export const CONTRACT_VERSION = '1.1.0';
 
 /** Any valid CSS value for the property it is used in. */
 export type Css = string;

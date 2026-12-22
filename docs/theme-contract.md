@@ -1,4 +1,4 @@
-The theme contract is the API between themes and components. Components only read the `--og-*` CSS variables listed here; every theme fills in every one of them. This page is the reference for contract **v1.0.0** (`CONTRACT_VERSION` in `@og-ui/tokens`, also in `dist/themes.json` and the header of `themes.css`).
+The theme contract is the API between themes and components. Components only read the `--og-*` CSS variables listed here; every theme fills in every one of them. This page is the reference for contract **v1.1.0** (`CONTRACT_VERSION` in `@og-ui/tokens`, also in `dist/themes.json` and the header of `themes.css`).
 
 ## Stability promise
 
@@ -76,6 +76,7 @@ OG UI also emits variables that themes don't set. Components read these instead 
 
 - `--og-surface-<name>-fill`: `bg`, or `bgSolid` under `prefers-reduced-transparency`
 - `--og-surface-<name>-filter`: `backdrop`, or `none` under `prefers-reduced-transparency`
+- `--og-color-accent-text` (since 1.1): the accent as readable text or a line icon: links, selected items; 4.5:1 on `bg`, on every `bgSolid` and on an accent tint of up to 16%. Follows `--og-accent`. Use `accent` itself only for fills
 - `--og-motion-hover`, `--og-motion-press`, `--og-motion-duration`: `--og-hover`, `--og-press` and `--og-duration`, switched off under `prefers-reduced-motion`
 - `--og-control-h-sm`, `--og-control-h-md`, `--og-control-h-lg`, `--og-control-px`, `--og-card-pad`, `--og-gap`: sizes set by `data-og-density="comfortable"` (default) or `"compact"`
 

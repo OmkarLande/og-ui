@@ -119,12 +119,15 @@ for (const t of themes) {
     check('textMuted / bg', parse(c.textMuted), bg);
     check('accentContrast / accent', parse(c.accentContrast), parse(c.accent));
     check('focusRing / bg', parse(c.focusRing), bg, 3);
-    // Accent used as text (section eyebrow, links), mixed as _mixins.scss $accent-text does.
+    // Accent used as text (links, selected icons), mixed as --og-color-accent-text in build.ts and
+    // $accent-text in _mixins.scss do.
     const accentText = mix(parse(c.accent), parse(c.text), 0.55);
     check('accentText / bg', accentText, bg);
-    check('accentText / raised.bgSolid', accentText, parse(surface.raised.bgSolid));
     for (const s of ['raised', 'inset', 'overlay'] as const) {
       const solid = parse(surface[s].bgSolid);
+      check(`accentText / ${s}.bgSolid`, accentText, solid);
+      // Selected rows and buttons: the accent tint components paint, 16% at most.
+      check(`accentText / ${s} selected`, accentText, over(mix(parse(c.accent), [0, 0, 0, 0], 0.16), solid));
       check(`text / ${s}.bgSolid`, parse(c.text), solid);
       check(`textMuted / ${s}.bgSolid`, parse(c.textMuted), solid);
     }

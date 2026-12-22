@@ -123,6 +123,8 @@ function derivedCss(): string {
     reduced.push(`--og-surface-${s}-fill: var(--og-surface-${s}-bg-solid);`);
     reduced.push(`--og-surface-${s}-filter: none;`);
   }
+  // The raw accent is only guaranteed under accentContrast; leaning it towards the text colour makes it readable.
+  normal.push(`--og-color-accent-text: color-mix(in oklab, var(--og-color-accent) 55%, var(--og-color-text));`);
   normal.push(
     `--og-motion-hover: var(--og-hover);`,
     `--og-motion-press: var(--og-press);`,
