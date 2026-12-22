@@ -71,7 +71,21 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <footer className="d-footer">
               <div className="d-wrap d-footer__row">
                 <span>
-                  OG UI · MIT licence · by <a href="https://about.ogom.in" rel="author">Omkar Lande</a>
+                  OG UI · MIT licence
+                </span>
+                <span>
+                  Built by{' '}
+                  <a href="https://about.ogom.in/" rel="author">
+                    Omkar Lande
+                  </a>{' '}
+                  · Powered by{' '}
+                  <a href="https://veronica.ogom.in/">
+                    Veronica
+                  </a>{' '}
+                  · Designed by{' '}
+                  <a href="https://ui.ogom.in/">
+                    OG UI
+                  </a>
                 </span>
                 <span>
                   <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a> ·{' '}

@@ -597,9 +597,6 @@ export default function Home() {
               <p style={{ margin: '0.75rem 0 0', color: 'var(--h-muted)', fontSize: '0.875rem', maxWidth: '28ch' }}>
                 One component library, seven design themes. Built for modern web apps and coding agents.
               </p>
-              <p style={{ margin: '0.5rem 0 0', color: 'var(--h-muted)', fontSize: '0.875rem' }}>
-                by <a href="https://about.ogom.in" rel="author">Omkar Lande</a>
-              </p>
             </div>
 
             <div className="h-footer__col">
@@ -643,6 +640,20 @@ export default function Home() {
 
           <div className="h-footer__legal">
             <span>&copy; 2026 OG UI · MIT licence</span>
+            <span>
+              Built by{' '}
+              <a href="https://about.ogom.in/" rel="author">
+                Omkar Lande
+              </a>{' '}
+              · Powered by{' '}
+              <a href="https://veronica.ogom.in/">
+                Veronica
+              </a>{' '}
+              · Designed by{' '}
+              <a href="https://ui.ogom.in/">
+                OG UI
+              </a>
+            </span>
             <span>Product names and logos are trademarks of their respective owners.</span>
           </div>
         </div>
