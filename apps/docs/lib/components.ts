@@ -1044,7 +1044,7 @@ export function AssetDropzone() {
 />`,
       },
       {
-        label: 'Without',
+        label: 'Without a histogram',
         html: `<div class="og-field" style="width: 100%; max-width: 22rem">
   <span class="og-label" id="{id}-label">Year built</span>
   <div class="og-range" role="group" aria-labelledby="{id}-label" style="--_from: 0.4; --_to: 0.8">
@@ -2328,10 +2328,6 @@ export function DeployStepper() {
     group: 'Navigation & data',
     summary: 'A small trend line for a stat or a table row, drawn as inline SVG.',
     tileLayout: 'wide',
-    tileHtml: `<svg class="og-sparkline" viewBox="0 12 7 19" preserveAspectRatio="none" role="img" aria-label="Signups, last 8 weeks: up from 12 to 31">
-  <polyline class="og-sparkline__line" points="0,12 1,18 2,15 3,22 4,19 5,26 6,24 7,31" />
-  <path class="og-sparkline__end" d="M7 31h0" />
-</svg>`,
     variants: [
       {
         label: 'In a stat',
