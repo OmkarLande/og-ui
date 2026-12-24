@@ -309,7 +309,7 @@
             </details>
             <details name="faq">
               <summary>Does it need a framework?</summary>
-              <div class="og-accordion__content">No. It's CSS (about 16 KB gzipped) plus a 7 KB behaviour script. React wrappers are optional.</div>
+              <div class="og-accordion__content">No. It's CSS (about 18 KB gzipped) plus a 7 KB behaviour script. React wrappers are optional.</div>
             </details>
             <details name="faq">
               <summary>Is it accessible?</summary>
@@ -627,6 +627,105 @@
             <span class="og-dropzone__title">Drop files here or click to browse</span>
             <span class="og-dropzone__description">Upload archives or assets</span>
           </label>
+
+          <div class="pg-gallery">
+            <article class="og-card" id="demo-data-forms">
+              <h3 class="og-card__title">Range, number, rating, code</h3>
+              <div class="og-field">
+                <span class="og-label" id="demo-range-label">Price per night</span>
+                <div class="og-range" id="demo-range" role="group" aria-labelledby="demo-range-label">
+                  <div class="og-range__histogram" aria-hidden="true">
+                    <span class="og-range__bar" style="height: 12%"></span>
+                    <span class="og-range__bar" style="height: 20%"></span>
+                    <span class="og-range__bar" style="height: 34%"></span>
+                    <span class="og-range__bar" style="height: 48%"></span>
+                    <span class="og-range__bar" style="height: 66%"></span>
+                    <span class="og-range__bar" style="height: 82%"></span>
+                    <span class="og-range__bar" style="height: 100%"></span>
+                    <span class="og-range__bar" style="height: 88%"></span>
+                    <span class="og-range__bar" style="height: 70%"></span>
+                    <span class="og-range__bar" style="height: 52%"></span>
+                    <span class="og-range__bar" style="height: 40%"></span>
+                    <span class="og-range__bar" style="height: 26%"></span>
+                    <span class="og-range__bar" style="height: 18%"></span>
+                    <span class="og-range__bar" style="height: 10%"></span>
+                  </div>
+                  <input type="range" class="og-range__input" min="0" max="700" step="10" value="150" aria-label="Minimum price" />
+                  <input type="range" class="og-range__input" min="0" max="700" step="10" value="450" aria-label="Maximum price" />
+                  <div class="og-range__values" aria-hidden="true">
+                    <span>$<span data-og-range-value>150</span></span>
+                    <span>$<span data-og-range-value>450</span></span>
+                  </div>
+                </div>
+              </div>
+              <div class="og-field">
+                <label class="og-label" for="demo-seats">Seats</label>
+                <div class="og-number-input" id="demo-number">
+                  <button type="button" class="og-number-input__button" data-og-step="-1" tabindex="-1" aria-label="Fewer seats"></button>
+                  <input type="number" class="og-number-input__field" id="demo-seats" min="1" max="8" value="2" />
+                  <button type="button" class="og-number-input__button" data-og-step="1" tabindex="-1" aria-label="More seats"></button>
+                </div>
+              </div>
+              <fieldset class="og-rating" id="demo-rating">
+                <legend class="og-label">Rate your stay</legend>
+                <input type="radio" class="og-rating__star" name="demo-rating" value="1" aria-label="1 star" />
+                <input type="radio" class="og-rating__star" name="demo-rating" value="2" aria-label="2 stars" />
+                <input type="radio" class="og-rating__star" name="demo-rating" value="3" aria-label="3 stars" checked />
+                <input type="radio" class="og-rating__star" name="demo-rating" value="4" aria-label="4 stars" />
+                <input type="radio" class="og-rating__star" name="demo-rating" value="5" aria-label="5 stars" />
+              </fieldset>
+              <div class="pg-row">
+                <span class="og-rating og-rating--display" role="img" aria-label="4.3 out of 5 stars" style="--og-rating: 4.3"></span>
+                <span class="og-hint">4.3 from 128 stays</span>
+              </div>
+              <div class="og-field">
+                <label class="og-label" for="demo-otp">Code from your phone</label>
+                <div class="og-otp">
+                  <input class="og-otp__input" id="demo-otp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" />
+                  <span class="og-otp__box" aria-hidden="true"></span>
+                  <span class="og-otp__box" aria-hidden="true"></span>
+                  <span class="og-otp__box" aria-hidden="true"></span>
+                  <span class="og-otp__box" aria-hidden="true"></span>
+                  <span class="og-otp__box" aria-hidden="true"></span>
+                  <span class="og-otp__box" aria-hidden="true"></span>
+                </div>
+              </div>
+            </article>
+
+            <article class="og-card" id="demo-data-marks">
+              <h3 class="og-card__title">Rings and sparklines</h3>
+              <div class="pg-row">
+                <div class="og-ring og-ring--sm og-ring--success" role="progressbar" aria-valuenow="100" aria-label="Backup" style="--og-ring: 100">100%</div>
+                <div class="og-ring" id="demo-ring" role="progressbar" aria-valuenow="72" aria-label="Storage used" style="--og-ring: 72">72%</div>
+                <div class="og-ring og-ring--lg og-ring--warning" role="meter" aria-valuenow="38" aria-label="Battery" style="--og-ring: 38">38%</div>
+              </div>
+              <article class="og-stat">
+                <div class="og-stat__head"><span class="og-stat__label">Signups</span></div>
+                <div class="og-stat__value">31</div>
+                <svg class="og-sparkline og-sparkline--block" viewBox="0 12 7 19" preserveAspectRatio="none" role="img" aria-label="Signups, last 8 weeks: up from 12 to 31">
+                  <polyline class="og-sparkline__line" points="0,12 1,18 2,15 3,22 4,19 5,26 6,24 7,31" />
+                  <path class="og-sparkline__end" d="M7 31h0" />
+                </svg>
+              </article>
+              <div class="og-table-wrap">
+                <table class="og-table">
+                  <thead><tr><th>Page</th><th>7 days</th><th class="og-table__num">Visits</th></tr></thead>
+                  <tbody>
+                    <tr>
+                      <td>Pricing</td>
+                      <td><svg class="og-sparkline og-sparkline--success" viewBox="0 210 6 190" preserveAspectRatio="none" role="img" aria-label="Up from 210 to 400 a day"><polyline class="og-sparkline__line" points="0,210 1,240 2,235 3,290 4,320 5,310 6,400" /><path class="og-sparkline__end" d="M6 400h0" /></svg></td>
+                      <td class="og-table__num">2,005</td>
+                    </tr>
+                    <tr>
+                      <td>Docs</td>
+                      <td><svg class="og-sparkline og-sparkline--danger" viewBox="0 90 6 170" preserveAspectRatio="none" role="img" aria-label="Down from 260 to 90 a day"><polyline class="og-sparkline__line" points="0,260 1,240 2,250 3,180 4,190 5,120 6,90" /><path class="og-sparkline__end" d="M6 90h0" /></svg></td>
+                      <td class="og-table__num">1,330</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+          </div>
 
           <div class="og-empty-state og-empty-state--compact">
             <h3 class="og-empty-state__title">No alerts</h3>

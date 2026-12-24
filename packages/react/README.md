@@ -65,10 +65,10 @@ function Example() {
 
 - **Theming & hooks:** `ThemeProvider`, `useTheme`, `useToast`
 - **Actions & display:** `Button`, `Card`, `Badge`, `Avatar`, `AvatarGroup`, `Surface`, `Kbd`, `Status`, `Stat`, `Chip`, `CodeBlock`, `Toolbar`, `ToolbarSeparator`
-- **Forms:** `Input`, `Textarea`, `Select`, `Checkbox`, `Radio`, `RadioGroup`, `Switch`, `Slider`, `Swatches`, `CopyField`, `Dropzone`
+- **Forms:** `Input`, `Textarea`, `Select`, `Checkbox`, `Radio`, `RadioGroup`, `Switch`, `Slider`, `Swatches`, `CopyField`, `Dropzone`, `Range`, `NumberInput`, `Rating`, `RatingDisplay`, `Otp`
 - **Overlays:** `Dialog`, `Popover`, `Menu`, `MenuItem`, `MenuHeading`, `MenuSeparator`, `Panel`, `Tooltip`, `Command`
-- **Feedback:** `Alert`, `Progress`, `Skeleton`, `EmptyState`
-- **Navigation & data:** `Tabs`, `Accordion`, `AccordionItem`, `Table`, `Pagination`, `Segmented`, `Breadcrumb`, `Stepper`, `Sidebar`, `SidebarGroup`, `SidebarItem`, `SidebarTrigger`
+- **Feedback:** `Alert`, `Progress`, `Ring`, `Skeleton`, `EmptyState`
+- **Navigation & data:** `Tabs`, `Accordion`, `AccordionItem`, `Table`, `Pagination`, `Segmented`, `Breadcrumb`, `Stepper`, `Sidebar`, `SidebarGroup`, `SidebarItem`, `SidebarTrigger`, `Sparkline`
 - **AI & chat:** `Prompt`, `MessageList`, `Message`, `Steps`, `Step`
 - **Motion & layout:** `Marquee`, `Ticker`, `Spotlight`, `Beam`, `Bento`, `BentoItem`
 - **Site & pages:** `Navbar`, `Footer`, `Section`, `Prose`, `TextLink`, `Timeline`, `Carousel`, `Frame`, `HoverList`, `LinkPreview`

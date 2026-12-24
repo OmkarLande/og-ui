@@ -79,3 +79,15 @@ test('react prompt, message, step and sidebar: each action takes effect once', a
   await expect(sidebar).not.toHaveAttribute('data-collapsed', '');
   expect(await calls(page)).toEqual(['sent hi', 'copied answer', 'approved', 'collapsed true', 'collapsed false']);
 });
+
+test('react number input: its buttons follow readOnly, and a press changes the value once', async ({ page }) => {
+  const more = page.getByRole('button', { name: 'Increase' });
+  const lock = page.getByRole('button', { name: 'Lock or unlock' });
+  await expect(more).toBeDisabled();
+  await lock.click();
+  await more.click();
+  await expect(page.getByRole('spinbutton', { name: 'Seats' })).toHaveValue('3');
+  expect(await calls(page)).toEqual(['seats 3']);
+  await lock.click();
+  await expect(more).toBeDisabled();
+});

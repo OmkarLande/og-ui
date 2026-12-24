@@ -1,0 +1,149 @@
+@use '../mixins' as *;
+
+// <div class="og-range" role="group" aria-label="Price per night">
+//   <div class="og-range__histogram" aria-hidden="true">
+//     <span class="og-range__bar" style="height: 40%"></span>
+//     …
+//   </div>
+//   <input type="range" class="og-range__input" min="0" max="500" value="80" aria-label="Minimum price" />
+//   <input type="range" class="og-range__input" min="0" max="500" value="320" aria-label="Maximum price" />
+//   <div class="og-range__values" aria-hidden="true">
+//     <span>$<span data-og-range-value>80</span></span>
+//     <span>$<span data-og-range-value>320</span></span>
+//   </div>
+// </div>
+// The histogram and the values are optional. Give both inputs the same min, max and step.
+// og-ui.js stops the handles from crossing and keeps the fill, the bars and the values in sync.
+// Two handles are harder to tell from the card than one, so these are outlined.
+@mixin outlined-thumb {
+  border: 2px solid $accent-text;
+}
+
+.og-range {
+  --_from: 0;
+  --_to: 1;
+  --_track: calc(var(--og-control-h-md) * 0.15);
+  --_thumb: calc(var(--og-control-h-md) * 0.45);
+  // The middle of each handle: native handles stop half their width short of both ends.
+  --_lo: calc(var(--_thumb) / 2 + var(--_from) * (100% - var(--_thumb)));
+  --_hi: calc(var(--_thumb) / 2 + var(--_to) * (100% - var(--_thumb)));
+
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  isolation: isolate;
+
+  @media (pointer: coarse) {
+    --_thumb: 1.75rem;
+  }
+
+  // Track, then the part between the handles
+  &::before,
+  &::after {
+    content: '';
+    grid-area: 2 / 1;
+    align-self: center;
+    height: var(--_track);
+    border-radius: var(--og-radius-full);
+    // Tinted, because in some themes the inset fill is the colour of the card.
+    background: color-mix(in oklab, var(--og-color-text-muted) 18%, var(--og-surface-inset-fill));
+    box-shadow: var(--og-surface-inset-shadow);
+  }
+
+  &::after {
+    margin-left: var(--_lo);
+    margin-right: calc(100% - var(--_hi));
+    background: var(--og-color-accent);
+    box-shadow: none;
+  }
+
+  &__input {
+    --_mid: calc((var(--_lo) + var(--_hi)) / 2);
+
+    grid-area: 2 / 1;
+    z-index: 1;
+    width: 100%;
+    height: max(var(--_thumb), 1.5rem);
+    margin: 0;
+    background: transparent;
+    appearance: none;
+    cursor: pointer;
+    touch-action: pan-y;
+    // The inputs lie on top of each other, and each one owns its side of the middle. A press on the track
+    // moves the nearer handle, and handles at the same value can still be pulled apart.
+    clip-path: inset(-1rem calc(100% - var(--_mid)) -1rem -1rem);
+
+    & + & {
+      clip-path: inset(-1rem -1rem -1rem var(--_mid));
+    }
+
+    &::-webkit-slider-thumb {
+      @include slider-thumb;
+      @include outlined-thumb;
+
+      appearance: none;
+    }
+
+    &::-moz-range-thumb {
+      @include slider-thumb;
+      @include outlined-thumb;
+    }
+
+    &::-moz-range-track {
+      background: transparent;
+    }
+
+    &:focus-visible {
+      outline: 0;
+    }
+
+    &:focus-visible::-webkit-slider-thumb {
+      outline: 2px solid var(--og-color-focus-ring);
+      outline-offset: 2px;
+    }
+
+    &:focus-visible::-moz-range-thumb {
+      outline: 2px solid var(--og-color-focus-ring);
+      outline-offset: 2px;
+    }
+  }
+
+  &:has(:disabled) {
+    opacity: 0.5;
+
+    .og-range__input {
+      cursor: not-allowed;
+    }
+  }
+
+  &__histogram {
+    grid-area: 1 / 1;
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 3.5rem;
+    margin-inline: calc(var(--_thumb) / 2);
+  }
+
+  &__bar {
+    flex: 1;
+    min-height: 2px;
+    border-radius: min(var(--og-radius-sm), 3px) min(var(--og-radius-sm), 3px) 0 0;
+    background: color-mix(in oklab, var(--og-color-text-muted) 35%, transparent);
+
+    &[data-in-range] {
+      background: var(--og-color-accent);
+    }
+  }
+
+  &__values {
+    grid-area: 3 / 1;
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.25rem;
+    color: var(--og-color-text);
+    font-family: var(--og-font);
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+  }
+}

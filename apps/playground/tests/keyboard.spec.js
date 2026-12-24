@@ -695,3 +695,158 @@ test('bento: columns follow the width of the grid, not only of the window', asyn
   });
   expect(columns).toEqual([4, 4, 2, 2, 1, 1]);
 });
+
+// ---------------------------------------------------------------------------
+// Range, number input, rating, one-time code, ring and sparkline
+
+const rangeHandles = (page) => ({
+  lo: page.getByRole('slider', { name: 'Minimum price' }),
+  hi: page.getByRole('slider', { name: 'Maximum price' }),
+  lit: page.locator('#demo-range [data-in-range]'),
+});
+
+test('range: two Tab stops, arrow keys move a handle, handles stop at each other', async ({ page }) => {
+  const { lo, hi, lit } = rangeHandles(page);
+  const values = page.locator('#demo-range [data-og-range-value]');
+  // What the page's own listeners see must never be crossed.
+  await page.evaluate(() => {
+    window.crossed = 0;
+    const [a, b] = document.querySelectorAll('#demo-range input');
+    for (const el of [a, b]) el.addEventListener('input', () => (window.crossed += a.valueAsNumber > b.valueAsNumber));
+  });
+  await expect(lit).toHaveCount(6);
+  await lo.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(lo).toHaveValue('160');
+  await expect(values).toHaveText(['160', '450']);
+  await page.keyboard.press('End');
+  await expect(lo).toHaveValue('450');
+  await expect(lit).toHaveCount(0);
+  await page.keyboard.press('Tab');
+  await expect(hi).toBeFocused();
+  await page.keyboard.press('Home');
+  await expect(hi).toHaveValue('450');
+  await page.keyboard.press('End');
+  await expect(hi).toHaveValue('700');
+  await expect(values).toHaveText(['450', '700']);
+  expect(await page.evaluate(() => window.crossed)).toBe(0);
+});
+
+test('range: a press on the track moves the nearer handle, and handles that meet come apart', async ({ page }) => {
+  const { lo, hi } = rangeHandles(page);
+  await lo.scrollIntoViewIfNeeded();
+  const box = await lo.boundingBox();
+  const at = (value) => box.x + 9 + (box.width - 18) * (value / 700);
+  const y = box.y + box.height / 2;
+  const drag = async (from, to) => {
+    await page.mouse.move(at(from), y);
+    await page.mouse.down();
+    await page.mouse.move(at(to), y, { steps: 5 });
+    await page.mouse.up();
+  };
+  await page.mouse.click(at(600), y);
+  await expect(hi).toHaveValue('600');
+  await page.mouse.click(at(50), y);
+  await expect(lo).toHaveValue('50');
+  await drag(50, 690); // past the other handle: stops there
+  await expect(lo).toHaveValue('600');
+  await expect(hi).toHaveValue('600');
+  await drag(603, 680);
+  await expect(hi).toHaveValue('680');
+  await drag(600, 300);
+  await expect(lo).toHaveValue('300');
+});
+
+test('number input: one Tab stop, arrow keys, buttons that turn off at the limits', async ({ page }) => {
+  const input = page.getByRole('spinbutton', { name: 'Seats' });
+  const fewer = page.getByRole('button', { name: 'Fewer seats' });
+  const more = page.getByRole('button', { name: 'More seats' });
+  await input.evaluate((el) => {
+    window.events = [];
+    for (const type of ['input', 'change']) el.addEventListener(type, () => window.events.push(`${type} ${el.value}`));
+  });
+  await more.click();
+  await expect(input).toHaveValue('3');
+  expect(await page.evaluate(() => window.events)).toEqual(['input 3', 'change 3']);
+  await input.focus();
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('ArrowDown');
+  await expect(input).toHaveValue('1');
+  await expect(fewer).toBeDisabled();
+  await expect(more).toBeEnabled();
+  await input.fill('8');
+  await expect(more).toBeDisabled();
+  await expect(fewer).toBeEnabled();
+  await page.keyboard.press('Tab');
+  await expect(page.locator('#demo-number :focus')).toHaveCount(0);
+});
+
+test('number input: read-only keeps its value, also when it is set after the page loaded', async ({ page }) => {
+  const input = page.locator('#demo-seats');
+  const more = page.locator('#demo-number [data-og-step="1"]');
+  await input.evaluate((el) => {
+    window.changes = 0;
+    el.addEventListener('change', () => window.changes++);
+    el.readOnly = true;
+  });
+  await more.click(); // og-ui.js can't know yet, so the button still looks active
+  await expect(input).toHaveValue('2');
+  expect(await page.evaluate(() => window.changes)).toBe(0);
+  await expect(more).toBeDisabled();
+});
+
+test('number input and range: a form reset and step="any"', async ({ page }) => {
+  const number = (attrs) => `<div class="og-number-input"><button type="button" data-og-step="-1">Less</button>
+    <input class="og-number-input__field" type="number" ${attrs}><button type="button" data-og-step="1">More</button></div>`;
+  await openWith(
+    page,
+    `${number('step="any" value="1"')}<form id="f">${number('min="0" max="10" step="3" value="6"')}
+      <div class="og-range"><input type="range" class="og-range__input" value="20"><input type="range" class="og-range__input" value="60"></div></form>`,
+  );
+  const form = page.locator('#f');
+  const more = form.getByRole('button', { name: 'More' });
+  await more.click();
+  await expect(form.getByRole('spinbutton')).toHaveValue('9');
+  await expect(more).toBeDisabled(); // 12 is over the maximum
+  await form.getByRole('slider').first().fill('50');
+  await form.evaluate((el) => el.reset());
+  await expect(more).toBeEnabled();
+  await expect(form.locator('.og-range')).toHaveAttribute('style', /--_from: 0\.2; --_to: 0\.6/);
+});
+
+test('rating: arrow keys choose a star, as native radios', async ({ page }) => {
+  const star = (n) => page.locator('#demo-rating').getByRole('radio', { name: n === 1 ? '1 star' : `${n} stars` });
+  await expect(page.getByRole('group', { name: 'Rate your stay' })).toBeVisible();
+  await star(3).focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(star(4)).toBeChecked();
+  await expect(star(4)).toBeFocused();
+  await page.keyboard.press('ArrowLeft');
+  await page.keyboard.press('ArrowLeft');
+  await expect(star(2)).toBeChecked();
+  await page.keyboard.press('Tab');
+  await expect(page.locator('#demo-rating :focus')).toHaveCount(0);
+});
+
+test('one-time code: one input, native editing, a pasted code loses its space', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  const code = page.getByRole('textbox', { name: 'Code from your phone' });
+  await expect(code).toHaveAttribute('autocomplete', 'one-time-code');
+  await code.focus();
+  await page.keyboard.type('12345678');
+  await expect(code).toHaveValue('123456');
+  expect(await code.evaluate((el) => el.scrollLeft)).toBe(0); // the digits stay on their boxes
+  await page.keyboard.press('Backspace');
+  await expect(code).toHaveValue('12345');
+  await page.keyboard.press('ControlOrMeta+A');
+  await page.evaluate(() => navigator.clipboard.writeText('987 654'));
+  await page.keyboard.press('ControlOrMeta+V');
+  await expect(code).toHaveValue('987654');
+});
+
+test('ring, sparkline and rating display have a name and a value', async ({ page }) => {
+  await expect(page.getByRole('progressbar', { name: 'Storage used' })).toHaveAttribute('aria-valuenow', '72');
+  await expect(page.getByRole('meter', { name: 'Battery' })).toBeVisible();
+  await expect(page.getByRole('img', { name: 'Signups, last 8 weeks: up from 12 to 31' })).toBeVisible();
+  await expect(page.getByRole('img', { name: '4.3 out of 5 stars' })).toBeVisible();
+});

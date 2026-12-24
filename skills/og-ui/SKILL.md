@@ -76,6 +76,10 @@ Theme, mode and density are attributes on `<html>` or on any element (themes nes
 | Checkbox, radio | `<label class="og-check"><input type="checkbox" class="og-checkbox"> …</label>` | `og-radio`, `<fieldset class="og-radio-group">` (+`--row`) |
 | Switch | `<input type="checkbox" role="switch" class="og-switch">` | inside `og-check` |
 | Slider | `<input type="range" class="og-slider">` | |
+| Range | `<div class="og-range" role="group" aria-labelledby>` + two `<input type="range" class="og-range__input" aria-label>`, low then high, same `min max step` | `__histogram` (`aria-hidden`) with `<span class="og-range__bar" style="height: 40%">`; `__values` with `data-og-range-value` spans |
+| Number input | `<div class="og-number-input"><button type="button" class="og-number-input__button" data-og-step="-1" tabindex="-1" aria-label="Fewer seats"></button><input type="number" class="og-number-input__field" min max>…` + the same button with `data-og-step="1"` | a quantity; for process steps use Stepper |
+| Rating | `<fieldset class="og-rating"><legend class="og-label">` + five `<input type="radio" class="og-rating__star" name value aria-label="1 star">` | read only: `<span class="og-rating og-rating--display" role="img" aria-label="4.3 out of 5 stars" style="--og-rating: 4.3">` |
+| One-time code | `<div class="og-otp"><input class="og-otp__input" inputmode="numeric" autocomplete="one-time-code" maxlength="6">` + six `<span class="og-otp__box" aria-hidden="true">` | one input, never one per digit |
 | Copy field | `<div class="og-copy-field"><code class="og-copy-field__value">…</code><div class="og-copy-field__actions">…</div></div>` | `--secret`, `data-masked`, `__button` with `data-og-copy` / `data-og-reveal` |
 | Dropzone | `<label class="og-dropzone" data-og-dropzone><input type="file" class="og-dropzone__input">…</label>` | `__icon __title __description __hint`, `data-dragging` |
 | Dialog | `<dialog class="og-dialog" aria-labelledby>` | `__header __title __description __close __body __footer`; `og-drawer` (+`--left --bottom`); open with `data-og-open="<id>"`, close with `data-og-close` |
@@ -86,6 +90,7 @@ Theme, mode and density are attributes on `<html>` or on any element (themes nes
 | Toast | `ogToast('Saved', { variant: 'success', description })` | `useToast()` in React |
 | Alert | `<div class="og-alert og-alert--warning" role="status">` | `__title __description` |
 | Progress | `<progress class="og-progress" value="40" max="100" aria-label>` | no `value` = indeterminate |
+| Progress ring | `<div class="og-ring" role="progressbar" aria-valuenow="72" aria-label style="--og-ring: 72">72%</div>` | `role="meter"` for a level; `--sm --lg`, `--success --warning --danger`; `--og-ring` is 0–100 |
 | Skeleton | `<div class="og-skeleton">` | `--text --circle`; `aria-busy` on the loading region |
 | Empty state | `<div class="og-empty-state"><h3 class="og-empty-state__title">…</h3></div>` | `__icon __description __actions`, `--compact` |
 | Tabs | `<div class="og-tabs" data-og-tabs>` | `__list` (`role="tablist"`), `__tab` (`role="tab"`, roving `tabindex`), `__panel` (`role="tabpanel"`, `tabindex="0"`) |
@@ -99,6 +104,7 @@ Theme, mode and density are attributes on `<html>` or on any element (themes nes
 | Prompt box | `<form class="og-prompt"><textarea class="og-prompt__input" rows="1" aria-label enterkeyhint="send"></textarea><div class="og-prompt__tools">…<button type="submit" class="og-button og-button--primary og-button--icon og-prompt__send"><span>Send</span><span>Stop</span></button></div></form>` | `__attachments` (chips); listen for `submit`; while answering set `data-busy` and listen for `og-stop` |
 | Chat message | `<div class="og-message-list" role="log" aria-label>` + `<article class="og-message" aria-label="Assistant"><div class="og-message__main"><div class="og-message__body og-prose">` | `--user`, `__header __name __time __actions`, `__copy` (`data-og-copy="source text"`); thinking = `og-status og-status--pulse` with `role="status"`; writing = `aria-busy="true"` on the body |
 | Agent steps | `<ol class="og-steps" aria-label aria-live="polite"><li class="og-steps__item" data-status="running"><div class="og-steps__row" aria-atomic="true">` | `data-status="done\|running\|waiting\|failed"`, `__title`, `__state` (the state in words), `<details>` + `<summary class="og-steps__row">` + `__detail`, `__actions` on a waiting step with `tabindex="-1"`; for fixed stages use the stepper |
+| Sparkline | `<svg class="og-sparkline" viewBox="0 12 5 19" preserveAspectRatio="none" role="img" aria-label="Signups: up from 12 to 31"><polyline class="og-sparkline__line" points="0,12 1,18 …"><path class="og-sparkline__end" d="M5 31h0"></svg>` | points are raw `index,value`; `viewBox="0 lowest last-index highest-minus-lowest"`; `--block`, `--success --warning --danger` |
 | Accordion | `<div class="og-accordion"><details name="g"><summary>` | `og-accordion__content`; same `name` = one open |
 | Table | `<div class="og-table-wrap"><table class="og-table">` | `og-table__num` for numbers |
 | Pagination | `<nav class="og-pagination" aria-label="Pagination">` | `__item` (`aria-current="page"`, `aria-disabled="true"`), `__gap` |
