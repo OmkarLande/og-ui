@@ -1,5 +1,19 @@
 # @og-ui/mcp
 
+## 0.4.0
+
+### Minor Changes
+
+- 4b22cf8: Six new components: range (two handles, with an optional histogram), number input (minus and plus buttons), rating (choose, or show a fraction), one-time code, progress ring and sparkline.
+
+### Patch Changes
+
+- 92dffb9: Smaller stylesheet and behaviour script, with the same classes, attributes, events and exports. The docs now give the script's real size: about 7 KB gzipped, not 3 KB.
+- Updated dependencies [ed5ee2d]
+- Updated dependencies [92dffb9]
+- Updated dependencies [4b22cf8]
+  - @og-ui/cli@0.6.0
+
 ## 0.3.2
 
 ### Patch Changes

@@ -1,5 +1,18 @@
 # @og-ui/tokens
 
+## 0.4.0
+
+### Minor Changes
+
+- f012228: Themes no longer use purple gradients or indigo accents. Set `--og-accent` to keep a colour of your own; `--og-light` and `--og-dark` still set the page.
+  
+  - Clean: the accent is ink (`#1e1e1e`), and off-white in dark mode. It was indigo.
+  - Glass: the accent is cyan (`#0e7490`, dark `#22d3ee`), and the dark page glows amber and sky.
+  - Neumorphism: the accent is blue (`#2463c9`, dark `#7fb0ff`).
+  - Claymorphism: warm coral on a peach page instead of violet, with a yellower warning colour.
+  - Aurora: emerald through cyan to lime.
+- a7d5b7f: Contract 1.2: new inputs `--og-light` and `--og-dark` set the page colour for each mode in every theme. Cards, inputs and overlays are mixed from it. Clean now uses an off-white (`#faf9f6`) and a soft dark (`#1e1e1e`) page, and brutal, glass, liquid-glass, clay and aurora have lighter dark pages. No token was removed or renamed.
+
 ## 0.3.0
 
 ### Minor Changes
