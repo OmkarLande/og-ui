@@ -1,0 +1,73 @@
+@use '../mixins' as *;
+
+// <div class="og-ring" role="progressbar" aria-valuenow="72" aria-label="Storage used" style="--og-ring: 72">72%</div>
+// --og-ring is a percentage, 0 to 100. Use role="meter" for a level (a score, disk space) and "progressbar" for a task.
+// Sizes: --sm --lg   Colours: --accent --success --warning --danger
+
+// Registered so that the browser can animate it.
+@property --og-ring {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+.og-ring {
+  --_c: var(--og-color-accent);
+  --_size: 5rem;
+  --_w: calc(var(--_size) * 0.11);
+  --_angle: calc(var(--og-ring) * 3.6deg);
+
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: var(--_size);
+  height: var(--_size);
+  color: var(--og-color-text);
+  font-family: var(--og-font);
+  font-size: calc(var(--_size) * 0.225);
+  font-weight: var(--og-font-weight-strong);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  transition: --og-ring var(--og-motion-duration) var(--og-easing);
+
+  // Track, then the filled arc
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    // Tinted, because in some themes the inset fill is the colour of the card.
+    background: color-mix(in oklab, var(--og-color-text-muted) 18%, var(--og-surface-inset-fill));
+    box-shadow: var(--og-surface-inset-shadow);
+    -webkit-mask: radial-gradient(closest-side, transparent calc(100% - var(--_w) - 0.5px), black calc(100% - var(--_w)));
+    mask: radial-gradient(closest-side, transparent calc(100% - var(--_w) - 0.5px), black calc(100% - var(--_w)));
+  }
+
+  // A round cap at each end of the arc; none at 0.
+  &::after {
+    --_cap: calc(min(var(--og-ring), 1) * var(--_w) / 2);
+    --_dot: var(--_c) calc(var(--_cap) - 0.5px), transparent var(--_cap);
+
+    background:
+      radial-gradient(circle at 50% calc(var(--_w) / 2), var(--_dot)),
+      radial-gradient(
+        circle at calc(50% + sin(var(--_angle)) * (50% - var(--_w) / 2))
+          calc(50% - cos(var(--_angle)) * (50% - var(--_w) / 2)),
+        var(--_dot)
+      ),
+      conic-gradient(var(--_c) var(--_angle), transparent 0);
+    box-shadow: none;
+  }
+
+  &--sm {
+    --_size: 3rem;
+  }
+
+  &--lg {
+    --_size: 8rem;
+  }
+
+  @include status-colors;
+}

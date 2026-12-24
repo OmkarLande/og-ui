@@ -9,6 +9,7 @@
  *     tabs ([data-og-tabs]) and segmented controls ([data-og-segmented])
  *   - Enter to send in .og-prompt, collapsing .og-sidebar, and focus after approving a step in .og-steps
  *   - the filled part of range sliders (.og-slider)
+ *   - two-handle ranges (.og-range), the buttons of number inputs ([data-og-step]) and pasting into .og-otp
  *   - sortable table columns (.og-table__sort) and row filters ([data-og-filter])
  *   - ogToast() notifications
  *   - the pointer light of .og-spotlight, count-up tickers ([data-og-ticker]) and
@@ -41,6 +42,7 @@ function rememberInteraction(event) {
 /** Start listening. Safe to call more than once. */
 export function initOgUI(root = document) {
   syncSliders(root);
+  syncFormControls(root);
   watchTickers(root);
   watchCarousels(root);
   watchTimelines(root);
@@ -63,6 +65,11 @@ export function initOgUI(root = document) {
   on(document, 'pointermove', onPointerMove, { passive: true });
   on(document, 'focusout mouseout', onTooltipLeave);
   on(document, 'input', onInput);
+  // Before the page's own listeners, so they never see handles that have crossed.
+  on(document, 'input', onRangeInput, true);
+  on(document, 'click', onStep);
+  on(document, 'paste', onCodePaste);
+  on(document, 'reset', () => setTimeout(() => (syncSliders(document), syncFormControls(document))));
   on(document, 'toggle', onToggle, true);
   on(document, 'dragenter dragover', onDragOver);
   on(document, 'dragleave', onDragLeave);
@@ -427,6 +434,7 @@ function onInput(event) {
   const input = event.target;
   if (!(input instanceof HTMLInputElement)) return;
   if (input.matches('.og-slider')) syncSlider(input);
+  if (input.matches('.og-number-input__field')) syncNumberInput(input.closest('.og-number-input'));
   if (input.hasAttribute('data-og-filter')) filterTable(input);
   const cmd = input.matches('.og-command__input') && input.closest('dialog[data-og-command]');
   if (cmd) filterCommand(cmd, input.value);
@@ -596,15 +604,85 @@ export function filterTable(input) {
   }
 }
 
-function syncSlider(input) {
+/** How far along a range input is, from 0 to 1. */
+function sliderFraction(input) {
   const min = Number(input.min || 0);
   const max = Number(input.max || 100);
-  const pct = max === min ? 0 : ((Number(input.value) - min) / (max - min)) * 100;
-  input.style.setProperty('--_value', `${pct}%`);
+  return max === min ? 0 : (Number(input.value) - min) / (max - min);
+}
+
+function syncSlider(input) {
+  input.style.setProperty('--_value', `${sliderFraction(input) * 100}%`);
 }
 
 function syncSliders(root) {
   root.querySelectorAll?.('.og-slider').forEach(syncSlider);
+}
+
+// ---------------------------------------------------------------------------
+// Two-handle ranges, number inputs and one-time codes
+
+function syncFormControls(root) {
+  root.querySelectorAll?.('.og-range').forEach((range) => syncRange(range));
+  root.querySelectorAll?.('.og-number-input').forEach(syncNumberInput);
+}
+
+function onRangeInput(event) {
+  const range = closest(event, '.og-range');
+  if (range) syncRange(range, event.target);
+}
+
+function syncRange(range, moved) {
+  const [lo, hi] = range.querySelectorAll('input');
+  if (!hi) return;
+  // The moved handle stops at the other one. valueAsNumber, because React misses changes made through value.
+  if (lo.valueAsNumber > hi.valueAsNumber) {
+    if (moved === lo) lo.valueAsNumber = hi.valueAsNumber;
+    else hi.valueAsNumber = lo.valueAsNumber;
+  }
+  const from = sliderFraction(lo);
+  const to = sliderFraction(hi);
+  range.style.setProperty('--_from', from);
+  range.style.setProperty('--_to', to);
+  range.querySelectorAll('.og-range__bar').forEach((bar, i, { length }) => {
+    const middle = (i + 0.5) / length;
+    bar.toggleAttribute('data-in-range', middle >= from && middle <= to);
+  });
+  range.querySelectorAll('[data-og-range-value]').forEach((el, i) => (el.textContent = (i ? hi : lo).value));
+}
+
+function onStep(event) {
+  const button = closest(event, '[data-og-step]');
+  const input = button?.closest('.og-number-input')?.querySelector('input');
+  if (!input) return;
+  step(input, button);
+  for (const type of ['input', 'change']) input.dispatchEvent(new Event(type, { bubbles: true }));
+}
+
+/** step="any" has nothing to step by (the browser throws), so its buttons end up disabled. */
+function step(input, button) {
+  if (input.step === 'any') return;
+  if (button.dataset.ogStep < 0) input.stepDown();
+  else input.stepUp();
+}
+
+/** Turns off the button that would change nothing. A copy of the input is stepped to find out: the browser knows the limits. */
+function syncNumberInput(box) {
+  const input = box.querySelector('input');
+  if (!input) return;
+  for (const button of box.querySelectorAll('[data-og-step]')) {
+    const copy = input.cloneNode();
+    step(copy, button);
+    button.disabled = input.disabled || copy.value === input.value;
+  }
+}
+
+/** "123 456" and "123-456" are one code; maxlength would cut off the end. */
+function onCodePaste(event) {
+  const text = closest(event, '.og-otp__input') && event.clipboardData?.getData('text');
+  if (!text || !/[\s-]/.test(text)) return;
+  event.preventDefault();
+  document.execCommand('insertText', false, text.replace(/[\s-]/g, ''));
 }
 
 // ---------------------------------------------------------------------------

@@ -21,6 +21,10 @@
 @use 'components/swatches';
 @use 'components/copy-field';
 @use 'components/dropzone';
+@use 'components/range';
+@use 'components/number-input';
+@use 'components/rating';
+@use 'components/otp';
 // Overlays
 @use 'components/dialog';
 @use 'components/popover';
@@ -31,6 +35,7 @@
 @use 'components/toast';
 @use 'components/alert';
 @use 'components/progress';
+@use 'components/ring';
 @use 'components/skeleton';
 @use 'components/empty-state';
 // Navigation & data
@@ -42,6 +47,7 @@
 @use 'components/breadcrumb';
 @use 'components/stepper';
 @use 'components/sidebar';
+@use 'components/sparkline';
 // Motion & layout
 @use 'components/bento';
 @use 'components/marquee';

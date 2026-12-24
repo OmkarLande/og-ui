@@ -1,0 +1,104 @@
+@use '../mixins' as *;
+
+// <div class="og-number-input">
+//   <button type="button" class="og-number-input__button" data-og-step="-1" tabindex="-1" aria-label="Fewer seats"></button>
+//   <input type="number" class="og-number-input__field" min="1" max="8" value="2" aria-label="Seats" />
+//   <button type="button" class="og-number-input__button" data-og-step="1" tabindex="-1" aria-label="More seats"></button>
+// </div>
+// A native number input, so arrow keys, min, max, step and forms work as the browser does them. The buttons are
+// for the pointer: one Tab stop, on the input. og-ui.js runs them and disables them at the limits.
+.og-number-input {
+  @include surface(inset);
+
+  display: inline-flex;
+  align-self: flex-start;
+  max-width: 100%;
+  height: var(--og-control-h-md);
+  border-radius: var(--og-radius-control);
+  color: var(--og-color-text);
+  font-family: var(--og-font);
+
+  &:has(:focus-visible) {
+    outline: 2px solid var(--og-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  &:has([aria-invalid='true']) {
+    border-color: var(--og-color-danger);
+    box-shadow: var(--og-surface-inset-shadow), 0 0 0 2px var(--og-color-danger);
+  }
+
+  &:has(:disabled.og-number-input__field) {
+    opacity: 0.5;
+  }
+
+  @media (pointer: coarse) {
+    height: 2.75rem;
+  }
+
+  &__field {
+    flex: 1;
+    width: 3rem;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    appearance: textfield;
+
+    &:focus-visible {
+      outline: 0;
+    }
+
+    &::-webkit-inner-spin-button {
+      display: none;
+    }
+
+    @media (pointer: coarse) {
+      font-size: 1rem;
+    }
+  }
+
+  &__button {
+    @include interactive-transition;
+
+    display: grid;
+    place-items: center;
+    flex: none;
+    aspect-ratio: 1;
+    margin: 2px;
+    padding: 0;
+    border: 0;
+    border-radius: max(0px, var(--og-radius-control) - 3px);
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+
+    @include disabled;
+
+    &::before {
+      @include icon($icon-dash);
+    }
+
+    &[data-og-step='1']::before {
+      --_icon: #{$icon-plus};
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        background: color-mix(in oklab, var(--og-color-text) 8%, transparent);
+      }
+    }
+
+    &:active {
+      background: color-mix(in oklab, var(--og-color-text) 14%, transparent);
+    }
+  }
+}

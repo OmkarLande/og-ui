@@ -1,0 +1,79 @@
+@use '../mixins' as *;
+
+// <div class="og-otp">
+//   <input class="og-otp__input" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" aria-label="6-digit code" />
+//   <span class="og-otp__box" aria-hidden="true"></span>
+//   … one box for each character
+// </div>
+// One real input over a row of empty boxes, so paste, autofill, selection and backspace are the browser's own.
+// The letters line up with the boxes because they are monospace and spaced by one box and one gap.
+// og-ui.js takes the spaces and dashes out of a pasted code.
+.og-otp {
+  --_box: var(--og-control-h-md);
+  --_gap: 0.5rem;
+  --_size: 1.25rem;
+
+  position: relative;
+  display: inline-grid;
+  grid-auto-columns: var(--_box);
+  grid-auto-flow: column;
+  gap: var(--_gap);
+  align-self: flex-start;
+  justify-content: start;
+  height: calc(var(--_box) * 1.2);
+  // Cuts off the part of the input that sticks out on the right. Not hidden: that would scroll as you type.
+  overflow: clip;
+  border-radius: min(var(--og-radius-control), var(--_box) / 3);
+  font-family: var(--og-font-mono);
+  font-size: var(--_size);
+
+  &:has(:focus-visible) {
+    outline: 2px solid var(--og-color-focus-ring);
+    outline-offset: 3px;
+  }
+
+  &:has(:disabled) {
+    opacity: 0.5;
+  }
+
+  &__box {
+    @include surface(inset);
+
+    // As on the checkbox: the inset border alone vanishes on light glass.
+    border-color: color-mix(in oklab, var(--og-color-text-muted) 55%, var(--og-surface-inset-border));
+    border-radius: inherit;
+  }
+
+  &:has([aria-invalid='true']) &__box {
+    border-color: var(--og-color-danger);
+    box-shadow: var(--og-surface-inset-shadow), inset 0 0 0 1px var(--og-color-danger);
+  }
+
+  &__input {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    // Wider than the boxes: the last letter's spacing and the caret after it need room, or the text scrolls.
+    width: calc(100% + var(--_box) + var(--_gap));
+    height: 100%;
+    margin: 0;
+    padding: 0 0 0 calc((var(--_box) - 1ch) / 2);
+    border: 0;
+    background: transparent;
+    color: var(--og-color-text);
+    font: inherit;
+    letter-spacing: calc(var(--_box) + var(--_gap) - 1ch);
+    appearance: none;
+
+    &:focus-visible {
+      outline: 0;
+    }
+
+    // Keeps the browser's autofill colour from covering the boxes.
+    &:autofill {
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: var(--og-color-text);
+    }
+  }
+}

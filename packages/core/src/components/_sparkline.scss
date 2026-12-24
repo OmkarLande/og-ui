@@ -1,0 +1,44 @@
+@use '../mixins' as *;
+
+// <svg class="og-sparkline" viewBox="0 12 5 19" preserveAspectRatio="none" role="img" aria-label="Signups, last 6 weeks: up from 12 to 31">
+//   <polyline class="og-sparkline__line" points="0,12 1,18 2,15 3,22 4,26 5,31" />
+//   <path class="og-sparkline__end" d="M5 31h0" />
+// </svg>
+// The points are the data as it is: index,value. viewBox is "0 lowest last-index highest-minus-lowest".
+// Say what the line shows in aria-label. Colours: --accent --success --warning --danger. --block fills the width.
+.og-sparkline {
+  --_c: var(--og-color-accent);
+
+  display: inline-block;
+  width: 6rem;
+  height: 1.75rem;
+  // Room for the line's thickness and the dot, which are drawn over the edge.
+  padding: 4px;
+  overflow: visible;
+  vertical-align: middle;
+  // Values grow upwards; SVG's y axis points down.
+  transform: scaleY(-1);
+  fill: none;
+  // Leans towards the text colour like $accent-text, so a thin line shows in every theme.
+  stroke: color-mix(in oklab, var(--_c) 55%, var(--og-color-text));
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  &__line,
+  &__end {
+    stroke-width: 2px;
+    vector-effect: non-scaling-stroke;
+  }
+
+  // A line of no length with round caps: a dot that the stretched viewBox can't squash.
+  &__end {
+    stroke-width: 7px;
+  }
+
+  &--block {
+    display: block;
+    width: 100%;
+  }
+
+  @include status-colors;
+}
