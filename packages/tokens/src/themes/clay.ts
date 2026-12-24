@@ -39,6 +39,8 @@ export default defineTheme({
         accentBorder: 'transparent',
         focusRing: accent('#9a3412'),
         ...status.light,
+        // Yellower than the shared one, which looks like the coral accent.
+        warning: '#a66f00',
         palette: [...palettes.light],
       },
       effect: { glow: noGlow },
@@ -87,6 +89,7 @@ export default defineTheme({
         accentBorder: 'transparent',
         focusRing: accent('#ffc9b0'),
         ...status.dark,
+        warning: '#facc15',
         palette: [...palettes.dark],
       },
       effect: { glow: noGlow },
