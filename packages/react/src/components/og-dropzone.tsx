@@ -1,6 +1,6 @@
 'use client';
 
-import { forwardRef, useState, type ComponentPropsWithoutRef, type ReactNode } from 'react';
+import { forwardRef, type ComponentPropsWithoutRef, type ReactNode } from 'react';
 import { cx, useOgUI } from '../util.js';
 
 export interface OgDropzoneProps extends Omit<ComponentPropsWithoutRef<'label'>, 'title' | 'onDrop'> {
@@ -21,31 +21,13 @@ export const OgDropzone = forwardRef<HTMLLabelElement, OgDropzoneProps>(function
   ref,
 ) {
   useOgUI();
-  const [dragging, setDragging] = useState(false);
 
   return (
     <label
       ref={ref}
       className={cx('og-dropzone', className)}
       data-og-dropzone=""
-      data-dragging={dragging ? '' : undefined}
       suppressHydrationWarning
-      onDragOver={(e) => {
-        if (disabled) return;
-        e.preventDefault();
-        setDragging(true);
-      }}
-      onDragLeave={(e) => {
-        if (e.relatedTarget instanceof Node && e.currentTarget.contains(e.relatedTarget)) return;
-        setDragging(false);
-      }}
-      onDrop={(e) => {
-        if (disabled) return;
-        e.preventDefault();
-        setDragging(false);
-        const files = Array.from(e.dataTransfer.files || []);
-        if (files.length) onFiles?.(files);
-      }}
       {...props}
     >
       <input
@@ -54,6 +36,7 @@ export const OgDropzone = forwardRef<HTMLLabelElement, OgDropzoneProps>(function
         accept={accept}
         multiple={multiple}
         disabled={disabled}
+        // og-ui.js puts dropped files in this input and fires its change event.
         onChange={(e) => {
           const files = Array.from(e.target.files || []);
           if (files.length) onFiles?.(files);

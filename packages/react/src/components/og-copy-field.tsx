@@ -71,7 +71,10 @@ export const OgCopyField = forwardRef<HTMLDivElement, OgCopyFieldProps>(function
             data-og-reveal=""
             aria-label={revealed ? 'Hide value' : 'Reveal value'}
             aria-pressed={revealed}
-            onClick={() => setRevealed((r) => !r)}
+            onClick={(e) => {
+              e.preventDefault(); // tells og-ui.js not to toggle it back
+              setRevealed((r) => !r);
+            }}
           />
         )}
         <button

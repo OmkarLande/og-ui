@@ -1,3 +1,4 @@
+import { readFile, writeFile } from 'node:fs/promises';
 import { defineConfig } from 'tsup';
 
 export default defineConfig({
@@ -7,7 +8,12 @@ export default defineConfig({
   clean: true,
   minify: true,
   treeshake: true,
-  // Every component may use hooks or the DOM; mark the bundle for the Next.js app router.
-  banner: { js: '"use client";' },
   external: ['react', 'react-dom', '@og-ui/core'],
+  // Every component may use hooks or the DOM; mark the bundle for the Next.js app router.
+  // Not a `banner`: treeshake runs after it and drops the directive.
+  async onSuccess() {
+    for (const file of ['dist/index.js', 'dist/index.cjs']) {
+      await writeFile(file, `"use client";${await readFile(file, 'utf8')}`);
+    }
+  },
 });

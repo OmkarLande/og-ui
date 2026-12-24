@@ -157,7 +157,8 @@ function onClick(event) {
   if (copyBtn) return handleCopy(copyBtn);
 
   const revealBtn = target.closest('[data-og-reveal]');
-  if (revealBtn) return handleReveal(revealBtn);
+  // defaultPrevented: the React component has already toggled it
+  if (revealBtn && !event.defaultPrevented) return handleReveal(revealBtn);
 
   // Choosing a menu item closes its menu.
   // (A checkbox item leaves it open: people often change more than one.)
@@ -465,17 +466,19 @@ async function handleCopy(btn) {
     '';
   if (!sourceText) return;
   try {
-    await navigator.clipboard?.writeText(sourceText);
+    await navigator.clipboard.writeText(sourceText);
   } catch {
+    // No permission, or no navigator.clipboard at all: the page is not on HTTPS.
     const ta = document.createElement('textarea');
     ta.value = sourceText;
     ta.setAttribute('readonly', '');
     ta.style.position = 'fixed';
     ta.style.opacity = '0';
-    document.body.append(ta);
+    btn.after(ta); // not on the body, which is inert behind an open dialog
     ta.select();
-    document.execCommand?.('copy');
+    const copied = document.execCommand('copy');
     ta.remove();
+    if (!copied) return;
   }
   btn.setAttribute('data-copied', '');
   clearTimeout(copyTimers.get(btn));
