@@ -651,3 +651,47 @@ test('sidebar on a phone: a drawer that Esc, a link and its button close', async
   await expect(nav).toBeHidden();
   await expect(nav).not.toHaveAttribute('data-collapsed');
 });
+
+test('copy: without navigator.clipboard (plain http) it still copies, also inside a dialog', async ({ page }) => {
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, 'clipboard', { value: undefined });
+    document.body.insertAdjacentHTML(
+      'beforeend',
+      '<dialog id="copy-dialog"><button data-og-copy="from-dialog">Copy</button><textarea></textarea></dialog>',
+    );
+    document.getElementById('copy-dialog').showModal();
+  });
+  const button = page.locator('#copy-dialog button');
+  await button.click();
+  await expect(button).toHaveAttribute('data-copied', '');
+  const box = page.locator('#copy-dialog textarea');
+  await box.press('ControlOrMeta+v');
+  await expect(box).toHaveValue('from-dialog');
+});
+
+test('copy: not marked copied when nothing could be copied', async ({ page }) => {
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, 'clipboard', { value: undefined });
+    document.execCommand = () => false;
+  });
+  const button = page.locator('#demo-copy-field [data-og-copy]');
+  await button.click();
+  // read it once: the mark goes away by itself after 1.8 s
+  expect(await button.getAttribute('data-copied')).toBeNull();
+});
+
+test('bento: columns follow the width of the grid, not only of the window', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  const columns = await page.evaluate(() => {
+    document.body.insertAdjacentHTML(
+      'beforeend',
+      '<div id="bento-box"><div class="og-bento"><div class="og-bento__item og-bento__item--wide"></div><div class="og-bento__item"></div></div></div>',
+    );
+    const box = document.getElementById('bento-box');
+    return [1000, 705, 700, 417, 410, 300].map((width) => {
+      box.style.width = `${width}px`;
+      return getComputedStyle(box.firstChild).gridTemplateColumns.split(' ').length;
+    });
+  });
+  expect(columns).toEqual([4, 4, 2, 2, 1, 1]);
+});

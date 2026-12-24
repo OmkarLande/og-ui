@@ -7,7 +7,20 @@
 // one under 30rem (or container 26rem). --wide spans two columns, --tall two rows, --large both.
 .og-bento {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  // The grid can't match its own container query, so its columns come from its width (100%):
+  // each min() is hugely negative above its limit and otherwise the width of a half or a full row.
+  --_column: calc((100% - 3 * var(--og-gap)) / 4 - 1px);
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(
+      max(
+        var(--_column),
+        min((100% - var(--og-gap)) / 2 - 1px, (44rem - 100%) * 999),
+        min(100%, (26rem - 100%) * 999)
+      ),
+      1fr
+    )
+  );
   grid-auto-rows: minmax(10rem, auto);
   grid-auto-flow: dense;
   gap: var(--og-gap);
@@ -38,24 +51,18 @@
   }
 
   @media (max-width: 48rem) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    --_column: calc((100% - var(--og-gap)) / 2 - 1px);
   }
 
   @media (max-width: 30rem) {
-    grid-template-columns: minmax(0, 1fr);
+    --_column: 100%;
 
     &__item {
       grid-column: auto;
     }
   }
 
-  @container (max-width: 44rem) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   @container (max-width: 26rem) {
-    grid-template-columns: minmax(0, 1fr);
-
     &__item {
       grid-column: auto;
     }

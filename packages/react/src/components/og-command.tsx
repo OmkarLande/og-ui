@@ -124,9 +124,14 @@ export const OgCommand = forwardRef<HTMLDialogElement, OgCommandProps>(function 
     return [...map.entries()];
   }, [filtered]);
 
+  const close = () => {
+    onOpenChange?.(false);
+    inner.current?.close(); // it may have been opened by data-og-open, not by the open prop
+  };
+
   const activate = (item: OgCommandItem) => {
     if (item.disabled) return;
-    onOpenChange?.(false);
+    close();
     item.onSelect?.();
   };
 
@@ -149,7 +154,7 @@ export const OgCommand = forwardRef<HTMLDialogElement, OgCommandProps>(function 
       if (item) {
         e.preventDefault();
         if (item.href && !item.onSelect) {
-          onOpenChange?.(false);
+          close();
           window.location.href = item.href;
         } else {
           activate(item);
@@ -158,12 +163,12 @@ export const OgCommand = forwardRef<HTMLDialogElement, OgCommandProps>(function 
     }
   };
 
+  // No data-og-command: og-ui.js would filter, move and select a second time.
   return (
     <dialog
       ref={mergeRefs(ref, inner)}
       aria-label={label}
       className={cx('og-dialog', 'og-command', className)}
-      data-og-command=""
       suppressHydrationWarning
       onClose={(e) => {
         onClose?.(e);
