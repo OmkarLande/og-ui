@@ -51,20 +51,20 @@ Works seamlessly with **HTML, React, Vue, Angular, Svelte, and Astro**.
 | `@og-ui/core/scss/*` | Raw SCSS source files |
 | `@og-ui/core/og-ui.js` | Behaviour script (`initOgUI`, `ogToast`, `sortTable`, `filterTable`, `animateTicker`, `parseTicker`) + TypeScript declarations |
 
-## Components (54)
+## Components (60)
 
 - **Actions & display:** `button`, `badge`, `avatar`, `card`, `surface`, `kbd`, `status`, `stat`, `chip`, `code-block`, `toolbar`
-- **Forms:** `input`, `select`, `checkbox` (includes radio), `switch`, `slider`, `swatches`, `copy-field`, `dropzone`
+- **Forms:** `input`, `select`, `checkbox` (includes radio), `switch`, `slider`, `swatches`, `copy-field`, `dropzone`, `range`, `number-input`, `rating`, `otp`
 - **Overlays:** `dialog` (includes drawer), `popover` (includes dropdown menu), `panel`, `tooltip`, `command`
-- **Feedback:** `toast`, `alert`, `progress`, `skeleton`, `empty-state`
-- **Navigation & data:** `tabs`, `accordion`, `table`, `pagination`, `segmented`, `breadcrumb`, `stepper`, `sidebar`
+- **Feedback:** `toast`, `alert`, `progress`, `ring`, `skeleton`, `empty-state`
+- **Navigation & data:** `tabs`, `accordion`, `table`, `pagination`, `segmented`, `breadcrumb`, `stepper`, `sidebar`, `sparkline`
 - **AI & chat:** `prompt`, `message`, `steps`
 - **Motion & layout:** `marquee`, `ticker`, `spotlight`, `beam`, `bento`
 - **Site & pages:** `navbar`, `footer`, `section`, `prose`, `timeline`, `carousel`, `frame`, `hover-list`, `link-preview`
 
 ## Behaviours (`og-ui.js`)
 
-- `initOgUI(root?)`: Wires `data-og-open` / `data-og-close` dialogs & drawers, command palettes (`[data-og-command]`, `Ctrl/⌘+K`), popover placement, WAI-ARIA menu, tab & segmented (`[data-og-segmented]`) keyboard navigation, copy/reveal buttons (`data-og-copy`, `data-og-reveal`), dropzones (`data-og-dropzone`), range slider track fill, spotlight pointer tracking, intersection-observed tickers, pause toggles (`data-og-pause`), Enter to send in `og-prompt` (with `og-stop` while busy), collapsing `og-sidebar` (`data-og-sidebar-toggle`), and focus after a choice in `og-steps`.
+- `initOgUI(root?)`: Wires `data-og-open` / `data-og-close` dialogs & drawers, command palettes (`[data-og-command]`, `Ctrl/⌘+K`), popover placement, WAI-ARIA menu, tab & segmented (`[data-og-segmented]`) keyboard navigation, copy/reveal buttons (`data-og-copy`, `data-og-reveal`), dropzones (`data-og-dropzone`), range slider track fill, two-handle ranges (`.og-range`), number input buttons (`data-og-step`), codes pasted into `.og-otp`, spotlight pointer tracking, intersection-observed tickers, pause toggles (`data-og-pause`), Enter to send in `og-prompt` (with `og-stop` while busy), collapsing `og-sidebar` (`data-og-sidebar-toggle`), and focus after a choice in `og-steps`.
 - `ogToast(title, { description?, variant?, duration?, theme?, mode?, source? })`: Shows an accessible notification in a polite `aria-live` region (or `role="alert"` for `danger`) and returns a dismiss function.
 - Table sorting and search (opt-in per column): a `<button class="og-table__sort">` inside `<th aria-sort="none">` sorts that column, ascending then descending, and keeps `aria-sort` in step. An `<input data-og-filter="table-id">` hides rows that don't contain its text; add `data-og-filter-col="1"` to search one column. `sortTable(button)` and `filterTable(input)` are exported for manual use.
 

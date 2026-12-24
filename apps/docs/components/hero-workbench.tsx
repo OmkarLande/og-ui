@@ -148,7 +148,7 @@ const COLUMNS: ShowcaseCard[][] = [
             </div>
           </div>
           <p className="hw-mini__headline">Design with tokens your team already ships.</p>
-          <p className="og-card__description">Zero CSS rewrites across 54 primitives and 7 themes.</p>
+          <p className="og-card__description">Zero CSS rewrites across 60 primitives and 7 themes.</p>
           <div className="hw-mini__plan">
             <div>
               <span className="hw-mini__price">$29</span>
@@ -201,7 +201,7 @@ const COLUMNS: ShowcaseCard[][] = [
           <p className="og-card__description">420 WCAG contrast pairs verified across every mode.</p>
           <div className="hw-mini__row">
             <span className="og-badge og-badge--success og-badge--solid">AA PASS</span>
-            <span className="og-badge og-badge--accent">54 UI</span>
+            <span className="og-badge og-badge--accent">60 UI</span>
             <span className="og-button og-button--sm">Audit</span>
           </div>
         </div>

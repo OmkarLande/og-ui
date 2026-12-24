@@ -10,6 +10,7 @@ const RENAME: Record<string, string> = {
   readonly: 'readOnly',
   maxlength: 'maxLength',
   autocomplete: 'autoComplete',
+  inputmode: 'inputMode',
   spellcheck: 'spellCheck',
   colspan: 'colSpan',
   rowspan: 'rowSpan',

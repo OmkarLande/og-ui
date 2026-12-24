@@ -45,10 +45,13 @@ const NEEDS_OG_INIT = new Set([
   'prompt',
   'message',
   'steps',
+  'range',
+  'number-input',
+  'otp',
 ]);
 
 const CLIENT_INTERACTIVE_REACT =
-  /\b(useState|useEffect|useRef|useOgToast|onClick|onChange|onFiles|onRemove|onValueChange|onPageChange|OgDialog|OgCommand|OgTabs|OgSegmented|OgSlider|OgCopyField|OgDropzone|OgCarousel|OgHoverList|OgTicker|OgStat|OgCodeBlock|OgPopover|OgMenu|OgTooltip|OgLinkPreview|OgPanel|OgToolbar|OgSwatches|OgSidebar|OgPrompt|OgMessage|OgSteps)\b/;
+  /\b(useState|useEffect|useRef|useOgToast|onClick|onChange|onFiles|onRemove|onValueChange|onPageChange|OgDialog|OgCommand|OgTabs|OgSegmented|OgSlider|OgCopyField|OgDropzone|OgCarousel|OgHoverList|OgTicker|OgStat|OgCodeBlock|OgPopover|OgMenu|OgTooltip|OgLinkPreview|OgPanel|OgToolbar|OgSwatches|OgSidebar|OgPrompt|OgMessage|OgSteps|OgRange|OgNumberInput|OgRating|OgOtp)\b/;
 
 function toPascal(slug: string): string {
   return slug

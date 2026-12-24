@@ -997,6 +997,267 @@ export function AssetDropzone() {
     keyboard: ['Tab focuses the hidden native file input and lights the dashed container focus ring; Enter or Space opens the picker.'],
   },
 
+  {
+    slug: 'range',
+    title: 'Range',
+    group: 'Forms',
+    summary: 'Two handles pick a low and a high value, with an optional histogram above.',
+    tileLayout: 'wide',
+    variants: [
+      {
+        label: 'With a histogram',
+        html: `<div class="og-field" style="width: 100%; max-width: 22rem">
+  <span class="og-label" id="{id}-label">Price per night</span>
+  <div class="og-range" role="group" aria-labelledby="{id}-label" style="--_from: 0.2; --_to: 0.7">
+    <div class="og-range__histogram" aria-hidden="true">
+      <span class="og-range__bar" style="height: 14%"></span>
+      <span class="og-range__bar" style="height: 30%"></span>
+      <span class="og-range__bar" style="height: 52%" data-in-range></span>
+      <span class="og-range__bar" style="height: 80%" data-in-range></span>
+      <span class="og-range__bar" style="height: 100%" data-in-range></span>
+      <span class="og-range__bar" style="height: 86%" data-in-range></span>
+      <span class="og-range__bar" style="height: 58%" data-in-range></span>
+      <span class="og-range__bar" style="height: 34%"></span>
+      <span class="og-range__bar" style="height: 18%"></span>
+      <span class="og-range__bar" style="height: 10%"></span>
+    </div>
+    <input type="range" class="og-range__input" min="0" max="500" step="10" value="100" aria-label="Minimum price" />
+    <input type="range" class="og-range__input" min="0" max="500" step="10" value="350" aria-label="Maximum price" />
+    <div class="og-range__values" aria-hidden="true">
+      <span>$<span data-og-range-value>100</span></span>
+      <span>$<span data-og-range-value>350</span></span>
+    </div>
+  </div>
+</div>`,
+        react: `import { OgRange } from '@og-ui/react';
+
+<OgRange
+  label="Price per night"
+  min={0}
+  max={500}
+  step={10}
+  defaultValue={[100, 350]}
+  histogram={[14, 30, 52, 80, 100, 86, 58, 34, 18, 10]}
+  formatValue={(n) => '$' + n}
+  minLabel="Minimum price"
+  maxLabel="Maximum price"
+/>`,
+      },
+      {
+        label: 'Without',
+        html: `<div class="og-field" style="width: 100%; max-width: 22rem">
+  <span class="og-label" id="{id}-label">Year built</span>
+  <div class="og-range" role="group" aria-labelledby="{id}-label" style="--_from: 0.4; --_to: 0.8">
+    <input type="range" class="og-range__input" min="1950" max="2025" step="1" value="1980" aria-label="Earliest year" />
+    <input type="range" class="og-range__input" min="1950" max="2025" step="1" value="2010" aria-label="Latest year" />
+    <div class="og-range__values" aria-hidden="true">
+      <span><span data-og-range-value>1980</span></span>
+      <span><span data-og-range-value>2010</span></span>
+    </div>
+  </div>
+</div>`,
+        react: `import { OgRange } from '@og-ui/react';
+
+<OgRange label="Year built" min={1950} max={2025} defaultValue={[1980, 2010]} minLabel="Earliest year" maxLabel="Latest year" />`,
+      },
+    ],
+    react: `import { useState } from 'react';
+import { OgRange } from '@og-ui/react';
+
+export function PriceFilter({ counts }: { counts: number[] }) {
+  const [price, setPrice] = useState<[number, number]>([100, 350]);
+  return (
+    <OgRange
+      label="Price per night"
+      max={500}
+      step={10}
+      value={price}
+      onValueChange={setPrice}
+      histogram={counts}
+      formatValue={(n) => '$' + n}
+      minLabel="Minimum price"
+      maxLabel="Maximum price"
+    />
+  );
+}`,
+    keyboard: [
+      'Each handle is its own Tab stop. Arrow keys move it by one step, Page Up and Page Down by more, Home and End as far as it can go.',
+      'A handle stops at the other one; they can’t cross.',
+    ],
+    notes: [
+      'Two native range inputs: give both the same min, max and step, and name each one in aria-label. Two inputs with one name send both values with a form.',
+      'Pressing the track moves the nearer handle, so a thumb doesn’t have to hit the handle itself.',
+      'The histogram and the values are extras for the eye, so they are aria-hidden: the inputs already say their value.',
+      'For plain HTML, style="--_from: 0.2; --_to: 0.7" shows the right fill before og-ui.js starts.',
+    ],
+  },
+  {
+    slug: 'number-input',
+    title: 'Number input',
+    group: 'Forms',
+    summary: 'A quantity with a minus and a plus button, held between a minimum and a maximum.',
+    tileLayout: 'grid',
+    variants: [
+      {
+        label: 'Seats',
+        html: `<div class="og-field">
+  <label class="og-label" for="{id}">Seats</label>
+  <div class="og-number-input">
+    <button type="button" class="og-number-input__button" data-og-step="-1" tabindex="-1" aria-label="Fewer seats"></button>
+    <input type="number" class="og-number-input__field" id="{id}" min="1" max="8" value="2" />
+    <button type="button" class="og-number-input__button" data-og-step="1" tabindex="-1" aria-label="More seats"></button>
+  </div>
+</div>`,
+        react: `import { OgNumberInput } from '@og-ui/react';
+
+<OgNumberInput label="Seats" min={1} max={8} defaultValue={2} decreaseLabel="Fewer seats" increaseLabel="More seats" />`,
+      },
+      {
+        label: 'Decimal steps, at the limit',
+        html: `<div class="og-field">
+  <label class="og-label" for="{id}">Weight (kg)</label>
+  <div class="og-number-input">
+    <button type="button" class="og-number-input__button" data-og-step="-1" tabindex="-1" aria-label="Less"></button>
+    <input type="number" class="og-number-input__field" id="{id}" min="0" max="5" step="0.5" value="5" />
+    <button type="button" class="og-number-input__button" data-og-step="1" tabindex="-1" aria-label="More"></button>
+  </div>
+</div>`,
+        react: `import { OgNumberInput } from '@og-ui/react';
+
+<OgNumberInput label="Weight (kg)" min={0} max={5} step={0.5} defaultValue={5} decreaseLabel="Less" increaseLabel="More" />`,
+      },
+    ],
+    react: `import { useState } from 'react';
+import { OgNumberInput } from '@og-ui/react';
+
+export function SeatPicker() {
+  const [seats, setSeats] = useState(2);
+  return (
+    <OgNumberInput
+      label="Seats"
+      min={1}
+      max={8}
+      value={seats}
+      onChange={(event) => setSeats(event.target.valueAsNumber || 1)}
+      decreaseLabel="Fewer seats"
+      increaseLabel="More seats"
+    />
+  );
+}`,
+    keyboard: [
+      'One Tab stop, on the input: Arrow Up and Arrow Down change it by one step, and typing works.',
+      'The buttons are for the mouse and touch, so Tab skips them.',
+    ],
+    notes: [
+      'A native number input keeps min, max and step. A button that can’t change the value any more is disabled.',
+      'Name each button by what it does (“Fewer seats”).',
+      'This is a quantity. For the steps of a process, use Stepper.',
+    ],
+  },
+  {
+    slug: 'rating',
+    title: 'Rating',
+    group: 'Forms',
+    summary: 'One to five stars to choose from, and a read-only version that shows fractions.',
+    tileLayout: 'grid',
+    variants: [
+      {
+        label: 'Choose',
+        html: `<fieldset class="og-rating">
+  <legend class="og-label">Rate your stay</legend>
+  <input type="radio" class="og-rating__star" name="{id}" value="1" aria-label="1 star" />
+  <input type="radio" class="og-rating__star" name="{id}" value="2" aria-label="2 stars" />
+  <input type="radio" class="og-rating__star" name="{id}" value="3" aria-label="3 stars" />
+  <input type="radio" class="og-rating__star" name="{id}" value="4" aria-label="4 stars" checked />
+  <input type="radio" class="og-rating__star" name="{id}" value="5" aria-label="5 stars" />
+</fieldset>`,
+        react: `import { OgRating } from '@og-ui/react';
+
+<OgRating label="Rate your stay" defaultValue={4} />`,
+      },
+      {
+        label: 'Show an average',
+        html: `<div style="display: flex; align-items: center; gap: 0.5rem">
+  <span class="og-rating og-rating--display" role="img" aria-label="4.3 out of 5 stars" style="--og-rating: 4.3"></span>
+  <span class="og-hint">4.3 from 128 stays</span>
+</div>`,
+        react: `import { OgRatingDisplay } from '@og-ui/react';
+
+<OgRatingDisplay value={4.3} />`,
+      },
+    ],
+    react: `import { useState } from 'react';
+import { OgRating, OgRatingDisplay } from '@og-ui/react';
+
+export function StayRating({ average }: { average: number }) {
+  const [stars, setStars] = useState(0);
+  return (
+    <>
+      <OgRatingDisplay value={average} />
+      <OgRating label="Rate your stay" value={stars} onValueChange={setStars} />
+    </>
+  );
+}`,
+    keyboard: [
+      'Tab reaches the chosen star, arrow keys change it (native radios).',
+    ],
+    notes: [
+      'Empty stars are outlines, so the rating doesn’t depend on colour.',
+      'The read-only version is one image: put the number in its aria-label.',
+    ],
+  },
+  {
+    slug: 'otp',
+    title: 'One-time code',
+    group: 'Forms',
+    summary: 'A code from a text message or an app, in one real input that looks like separate boxes.',
+    tileLayout: 'grid',
+    variants: [
+      {
+        label: 'Six digits',
+        html: `<div class="og-field">
+  <label class="og-label" for="{id}">Code from your phone</label>
+  <div class="og-otp">
+    <input class="og-otp__input" id="{id}" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" />
+    <span class="og-otp__box" aria-hidden="true"></span>
+    <span class="og-otp__box" aria-hidden="true"></span>
+    <span class="og-otp__box" aria-hidden="true"></span>
+    <span class="og-otp__box" aria-hidden="true"></span>
+    <span class="og-otp__box" aria-hidden="true"></span>
+    <span class="og-otp__box" aria-hidden="true"></span>
+  </div>
+  <span class="og-hint">We sent 6 digits to the number ending in 42.</span>
+</div>`,
+        react: `import { OgOtp } from '@og-ui/react';
+
+<OgOtp label="Code from your phone" hint="We sent 6 digits to the number ending in 42." />`,
+      },
+    ],
+    react: `import { useState } from 'react';
+import { OgOtp } from '@og-ui/react';
+
+export function VerifyPhone({ onCode }: { onCode: (code: string) => void }) {
+  const [code, setCode] = useState('');
+  return (
+    <OgOtp
+      label="Code from your phone"
+      value={code}
+      onChange={(event) => {
+        setCode(event.target.value);
+        if (event.target.value.length === 6) onCode(event.target.value);
+      }}
+    />
+  );
+}`,
+    keyboard: [
+      'One Tab stop. Typing, Backspace, arrow keys, select all, paste and undo are the browser’s own.',
+    ],
+    notes: [
+      'autocomplete="one-time-code" lets phones offer the code from a text message.',
+      'One box for each character of maxlength. The boxes are decoration, so they are aria-hidden.',
+      'A pasted “123 456” or “123-456” loses its space or dash.',
+    ],
+  },
   // Overlays -------------------------------------------------------------------
   {
     slug: 'dialog',
@@ -1548,6 +1809,46 @@ export function ProgressBars() {
     keyboard: ['Not focusable. Give it an aria-label.'],
   },
   {
+    slug: 'ring',
+    title: 'Progress ring',
+    group: 'Feedback',
+    summary: 'A circular gauge with the value in the middle.',
+    tileLayout: 'grid',
+    variants: [
+      {
+        label: 'Progress',
+        html: `<div class="og-ring" role="progressbar" aria-valuenow="72" aria-label="Upload" style="--og-ring: 72">72%</div>`,
+        react: `import { OgRing } from '@og-ui/react';
+
+<OgRing label="Upload" value={72} />`,
+      },
+      {
+        label: 'Sizes and colours',
+        html: `<div class="og-ring og-ring--sm og-ring--success" role="meter" aria-valuenow="94" aria-label="Uptime" style="--og-ring: 94">94%</div>
+<div class="og-ring" role="meter" aria-valuenow="58" aria-label="Storage used" style="--og-ring: 58">58%</div>
+<div class="og-ring og-ring--lg og-ring--warning" role="meter" aria-valuenow="31" aria-label="Battery" style="--og-ring: 31">31%</div>`,
+        react: `import { OgRing } from '@og-ui/react';
+
+<OgRing role="meter" label="Uptime" value={94} size="sm" variant="success" />
+<OgRing role="meter" label="Storage used" value={58} />
+<OgRing role="meter" label="Battery" value={31} size="lg" variant="warning" />`,
+      },
+    ],
+    react: `import { OgRing } from '@og-ui/react';
+
+<OgRing role="meter" label="Storage used" value={11.6} max={20}>
+  11.6 GB
+</OgRing>`,
+    keyboard: [
+      'Not interactive.',
+    ],
+    notes: [
+      'role="progressbar" for a task that is running, role="meter" for a level such as disk space or a score.',
+      '--og-ring is a percentage from 0 to 100. Set it together with aria-valuenow.',
+      'A new value moves the arc; it jumps under reduced motion.',
+    ],
+  },
+  {
     slug: 'skeleton',
     title: 'Skeleton',
     group: 'Feedback',
@@ -2020,6 +2321,86 @@ export function DeployStepper() {
   ]}
 />`,
     keyboard: ['Read-only steps are plain list items with aria-current="step"; clickable steps use __trigger buttons.'],
+  },
+  {
+    slug: 'sparkline',
+    title: 'Sparkline',
+    group: 'Navigation & data',
+    summary: 'A small trend line for a stat or a table row, drawn as inline SVG.',
+    tileLayout: 'wide',
+    tileHtml: `<svg class="og-sparkline" viewBox="0 12 7 19" preserveAspectRatio="none" role="img" aria-label="Signups, last 8 weeks: up from 12 to 31">
+  <polyline class="og-sparkline__line" points="0,12 1,18 2,15 3,22 4,19 5,26 6,24 7,31" />
+  <path class="og-sparkline__end" d="M7 31h0" />
+</svg>`,
+    variants: [
+      {
+        label: 'In a stat',
+        html: `<article class="og-stat" style="width: 100%; max-width: 16rem">
+  <div class="og-stat__head"><span class="og-stat__label">Signups</span></div>
+  <div class="og-stat__value">31</div>
+  <svg class="og-sparkline og-sparkline--block" viewBox="0 12 7 19" preserveAspectRatio="none" role="img" aria-label="Signups, last 8 weeks: up from 12 to 31">
+    <polyline class="og-sparkline__line" points="0,12 1,18 2,15 3,22 4,19 5,26 6,24 7,31" />
+    <path class="og-sparkline__end" d="M7 31h0" />
+  </svg>
+</article>`,
+        react: `import { OgSparkline } from '@og-ui/react';
+
+<article className="og-stat" style={{ width: '100%', maxWidth: '16rem' }}>
+  <div className="og-stat__head"><span className="og-stat__label">Signups</span></div>
+  <div className="og-stat__value">31</div>
+  <OgSparkline block data={[12, 18, 15, 22, 19, 26, 24, 31]} label="Signups, last 8 weeks: up from 12 to 31" />
+</article>`,
+      },
+      {
+        label: 'In a table',
+        html: `<div class="og-table-wrap">
+  <table class="og-table">
+    <thead><tr><th>Page</th><th>7 days</th><th class="og-table__num">Visits</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>Pricing</td>
+        <td>
+          <svg class="og-sparkline og-sparkline--success" viewBox="0 210 6 190" preserveAspectRatio="none" role="img" aria-label="Up from 210 to 400 a day">
+            <polyline class="og-sparkline__line" points="0,210 1,240 2,235 3,290 4,320 5,310 6,400" />
+            <path class="og-sparkline__end" d="M6 400h0" />
+          </svg>
+        </td>
+        <td class="og-table__num">2,005</td>
+      </tr>
+      <tr>
+        <td>Docs</td>
+        <td>
+          <svg class="og-sparkline og-sparkline--danger" viewBox="0 90 6 170" preserveAspectRatio="none" role="img" aria-label="Down from 260 to 90 a day">
+            <polyline class="og-sparkline__line" points="0,260 1,240 2,250 3,180 4,190 5,120 6,90" />
+            <path class="og-sparkline__end" d="M6 90h0" />
+          </svg>
+        </td>
+        <td class="og-table__num">1,330</td>
+      </tr>
+    </tbody>
+  </table>
+</div>`,
+        react: `import { OgSparkline } from '@og-ui/react';
+
+<td>
+  <OgSparkline data={[210, 240, 235, 290, 320, 310, 400]} variant="success" label="Up from 210 to 400 a day" />
+</td>
+<td>
+  <OgSparkline data={[260, 240, 250, 180, 190, 120, 90]} variant="danger" label="Down from 260 to 90 a day" />
+</td>`,
+      },
+    ],
+    react: `import { OgSparkline } from '@og-ui/react';
+
+<OgSparkline data={[12, 18, 15, 22, 19, 26, 24, 31]} label="Signups, last 8 weeks: up from 12 to 31" />`,
+    keyboard: [
+      'Not interactive.',
+    ],
+    notes: [
+      'The points are your data as it is: “index,value”. viewBox is “0 lowest last-index highest-minus-lowest”; the CSS turns it the right way up.',
+      'Say what the line shows in aria-label: the start, the end and the direction.',
+      'Keep the number it belongs to beside it as text. A sparkline shows a shape, not values.',
+    ],
   },
 
   {
