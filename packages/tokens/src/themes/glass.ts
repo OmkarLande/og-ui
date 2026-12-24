@@ -78,7 +78,7 @@ export default defineTheme({
       color: {
         bg: dark,
         bgImage:
-          'radial-gradient(55% 48% at 18% 12%, rgba(217, 70, 239, 0.26) 0, transparent 52%), radial-gradient(52% 46% at 86% 18%, rgba(249, 115, 22, 0.20) 0, transparent 48%), radial-gradient(58% 50% at 55% 95%, rgba(99, 102, 241, 0.28) 0, transparent 52%)',
+          'radial-gradient(55% 48% at 18% 12%, rgba(251, 146, 60, 0.24) 0, transparent 52%), radial-gradient(52% 46% at 86% 18%, rgba(56, 189, 248, 0.20) 0, transparent 48%), radial-gradient(58% 50% at 55% 95%, rgba(245, 158, 11, 0.16) 0, transparent 52%)',
         bgSize: 'auto',
         text: '#e2e8f0',
         onTint: '#e2e8f0',

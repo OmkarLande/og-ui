@@ -97,7 +97,7 @@ Default page colours:
 - glass: `#f5ebe4` light, `#191d2e` dark
 - liquid-glass: `#d4e4f7` light, `#151e2e` dark
 - neumorphism: `#eceff4` light, `#2a2d34` dark
-- clay: `#e7e0f7` light, `#1e1a30` dark
+- clay: `#fbdccf` light, `#2a1d19` dark
 - brutal: `#fffbea` light, `#1e1e1e` dark
 - aurora: `#ecfbf6` light, `#161f27` dark
 
