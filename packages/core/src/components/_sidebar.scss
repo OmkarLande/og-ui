@@ -1,0 +1,316 @@
+@use '../mixins' as *;
+
+// <button type="button" class="og-button og-button--icon og-sidebar__trigger" popovertarget="nav" aria-label="Open menu">☰</button>
+// <nav class="og-sidebar" id="nav" popover aria-label="Workspace">
+//   <header class="og-sidebar__header">
+//     <a class="og-sidebar__brand" href="/"><span class="og-sidebar__icon" aria-hidden="true">…</span><span class="og-sidebar__label">Acme</span></a>
+//     <button type="button" class="og-button og-button--ghost og-button--icon og-sidebar__toggle" data-og-sidebar-toggle aria-expanded="true" aria-label="Sidebar"></button>
+//   </header>
+//   <div class="og-sidebar__body">
+//     <details class="og-sidebar__group" open>
+//       <summary class="og-sidebar__heading"><span class="og-sidebar__label">Projects</span></summary>
+//       <ul class="og-sidebar__list">
+//         <li><a class="og-sidebar__link" href="/inbox" aria-current="page">
+//           <span class="og-sidebar__icon" aria-hidden="true">…</span><span class="og-sidebar__label">Inbox</span><span class="og-badge og-sidebar__count">4</span>
+//         </a></li>
+//       </ul>
+//     </details>
+//   </div>
+//   <footer class="og-sidebar__footer">…</footer>
+// </nav>
+// A group that stays open is <div class="og-sidebar__group"><div class="og-sidebar__heading" id="g">…</div><ul aria-labelledby="g">.
+// Below 48rem the popover attribute makes it a drawer that __trigger opens; the browser adds Esc, click-outside and focus return.
+// data-collapsed narrows it to icons. The names stay for screen readers and show beside the icon on hover and focus.
+.og-sidebar {
+  @include surface(raised);
+
+  inset: auto;
+  z-index: 1; // a collapsed link's name shows over the page beside it
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: var(--og-sidebar-width, 16rem);
+  height: auto;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 0.5rem;
+  overflow: visible;
+  border-radius: var(--og-radius-lg);
+  color: var(--og-color-text);
+  font-family: var(--og-font);
+  font-size: 0.875rem;
+
+  @include effect-slot(raised);
+
+  &__header,
+  &__footer {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  &__brand {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 0.625rem;
+    min-width: 0;
+    padding: 0.375rem 0.625rem;
+    border-radius: var(--og-radius-control);
+    color: inherit;
+    font-family: var(--og-font-display);
+    font-size: 1rem;
+    font-weight: var(--og-font-weight-strong);
+    text-decoration: none;
+
+    @include focus-ring;
+  }
+
+  &__toggle::after {
+    @include icon($icon-sidebar);
+  }
+
+  &__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-height: 0;
+    // room for the focus ring, which the scroll box would cut off
+    margin: -0.25rem;
+    padding: 0.25rem;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+  }
+
+  &__heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-height: 1.75rem;
+    padding: 0 0.625rem;
+    border-radius: var(--og-radius-sm);
+    color: var(--og-color-text-muted);
+    font-size: 0.75rem;
+    font-weight: var(--og-font-weight-strong);
+    list-style: none;
+
+    @at-root summary#{&} {
+      cursor: pointer;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      &::after {
+        @include icon($icon-chevron, 0.875rem);
+
+        flex: none;
+        transition: transform var(--og-motion-duration) var(--og-easing);
+      }
+
+      @include focus-ring;
+
+      @media (hover: hover) and (pointer: fine) {
+        &:hover {
+          color: var(--og-color-text);
+        }
+      }
+
+      @media (pointer: coarse) {
+        min-height: 2.75rem;
+      }
+    }
+  }
+
+  &__group:not([open]) > summary::after {
+    transform: rotate(-90deg);
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  // A link, or a button for something that isn't a page.
+  &__link {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    width: 100%;
+    min-height: 2.25rem;
+    padding: 0.25rem 0.625rem;
+    border: var(--og-border-width) solid transparent;
+    border-radius: var(--og-radius-control);
+    background: transparent;
+    color: var(--og-color-text-muted);
+    font: inherit;
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+    touch-action: manipulation;
+
+    @include focus-ring;
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        background: color-mix(in oklab, var(--og-color-text) 8%, transparent);
+        color: var(--og-color-text);
+      }
+    }
+
+    @media (pointer: coarse) {
+      min-height: 2.75rem;
+    }
+
+    &[aria-current='page'] {
+      @include surface(inset);
+      color: var(--og-color-text);
+      font-weight: var(--og-font-weight-strong);
+    }
+  }
+
+  &__icon {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  &__label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  // On an og-badge.
+  &__count {
+    flex: none;
+    margin-inline-start: auto;
+    font-variant-numeric: tabular-nums;
+  }
+
+  // Collapsed: icons only. Never in the drawer, which has the room.
+  &[data-collapsed]:not(:popover-open) {
+    // icon, link padding and border, own padding and border
+    width: calc(3.5rem + 4 * var(--og-border-width));
+
+    .og-sidebar__label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      clip-path: inset(50%);
+    }
+
+    .og-sidebar__header,
+    .og-sidebar__footer {
+      flex-direction: column;
+    }
+
+    .og-sidebar__brand {
+      flex: none;
+    }
+
+    .og-sidebar__heading {
+      justify-content: center;
+    }
+
+    // A heading that is only a label becomes a line between the groups.
+    div.og-sidebar__heading {
+      min-height: 0;
+      height: 1px;
+      margin: 0.25rem 0.5rem;
+      padding: 0;
+      background: var(--og-color-divider);
+    }
+
+    .og-sidebar__link {
+      position: relative;
+      justify-content: center;
+      padding-inline: 0;
+    }
+
+    // The count is a dot on the icon's corner.
+    .og-sidebar__count {
+      position: absolute;
+      inset-block-start: 0.25rem;
+      inset-inline-end: 0.25rem;
+      width: 0.5rem;
+      height: 0.5rem;
+      padding: 0;
+      overflow: hidden;
+      border: 0;
+      background: var(--og-color-accent);
+      text-indent: 1rem;
+    }
+
+    // The name appears beside the icon. It is fixed, so the scrolling body doesn't cut it off.
+    @supports (anchor-scope: --_link) {
+      .og-sidebar__link {
+        anchor-name: --_link;
+        anchor-scope: --_link;
+      }
+
+      .og-sidebar__link:is(:hover, :focus-visible):not([data-og-tip-hidden]) .og-sidebar__label {
+        @include surface(overlay);
+
+        position: fixed;
+        position-anchor: --_link;
+        inset-block-start: anchor(center);
+        inset-inline-start: calc(anchor(end) + 0.75rem);
+        width: auto;
+        height: auto;
+        padding: 0.375rem 0.625rem;
+        border-radius: var(--og-radius-sm);
+        clip-path: none;
+        color: var(--og-color-text);
+        font-size: 0.8125rem;
+        font-weight: var(--og-font-weight-strong);
+        transform: translateY(-50%);
+        pointer-events: none;
+      }
+    }
+  }
+
+  // The drawer on small screens --------------------------------------------
+
+  &:popover-open {
+    @include surface(overlay);
+
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: min(18rem, 85vw);
+    height: 100dvh;
+    border-radius: 0 var(--og-radius-lg) var(--og-radius-lg) 0;
+  }
+
+  &::backdrop {
+    background: var(--og-color-scrim);
+  }
+
+  @media (max-width: 47.99rem) {
+    &[popover] {
+      @include enter(translateX(-100%));
+
+      &:not(:popover-open) {
+        display: none;
+      }
+    }
+  }
+
+  @media (min-width: 48rem) {
+    &__trigger {
+      display: none;
+    }
+  }
+}

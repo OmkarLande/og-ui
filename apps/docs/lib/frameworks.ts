@@ -41,10 +41,14 @@ const NEEDS_OG_INIT = new Set([
   'carousel',
   'hover-list',
   'link-preview',
+  'sidebar',
+  'prompt',
+  'message',
+  'steps',
 ]);
 
 const CLIENT_INTERACTIVE_REACT =
-  /\b(useState|useEffect|useRef|useOgToast|onClick|onChange|onFiles|onRemove|onValueChange|onPageChange|OgDialog|OgCommand|OgTabs|OgSegmented|OgSlider|OgCopyField|OgDropzone|OgCarousel|OgHoverList|OgTicker|OgStat|OgCodeBlock|OgPopover|OgMenu|OgTooltip|OgLinkPreview|OgPanel|OgToolbar|OgSwatches)\b/;
+  /\b(useState|useEffect|useRef|useOgToast|onClick|onChange|onFiles|onRemove|onValueChange|onPageChange|OgDialog|OgCommand|OgTabs|OgSegmented|OgSlider|OgCopyField|OgDropzone|OgCarousel|OgHoverList|OgTicker|OgStat|OgCodeBlock|OgPopover|OgMenu|OgTooltip|OgLinkPreview|OgPanel|OgToolbar|OgSwatches|OgSidebar|OgPrompt|OgMessage|OgSteps)\b/;
 
 function toPascal(slug: string): string {
   return slug
@@ -56,11 +60,11 @@ function toPascal(slug: string): string {
 function toNextjs(doc: ComponentDoc, reactCode: string): string {
   let code = reactCode.trim();
   const isClient = CLIENT_INTERACTIVE_REACT.test(code);
-  const needsLink = ['navbar', 'footer', 'hover-list'].includes(doc.slug) && !code.includes('linkComponent');
+  const needsLink = ['navbar', 'footer', 'hover-list', 'sidebar'].includes(doc.slug) && !code.includes('linkComponent');
 
   if (needsLink) {
     code = `import Link from 'next/link';\n${code}`;
-    code = code.replace(/<(OgNavbar|OgFooter|OgHoverList)\b/, '<$1 linkComponent={Link}');
+    code = code.replace(/<(OgNavbar|OgFooter|OgHoverList|OgSidebarItem)\b/g, '<$1 linkComponent={Link}');
   }
 
   if (isClient && !code.startsWith("'use client'") && !code.startsWith('"use client"')) {

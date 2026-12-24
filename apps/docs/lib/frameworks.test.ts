@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { components } from './components.ts';
 import { FRAMEWORKS, buildFrameworkExamples } from './frameworks.ts';
 
-test('all 47 components generate valid examples for all 5 frameworks', () => {
+test('every component generates valid examples for all 5 frameworks', () => {
   assert.equal(FRAMEWORKS.length, 5);
   for (const doc of components) {
     for (const v of doc.variants) {

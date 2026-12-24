@@ -493,3 +493,161 @@ test('toast: takes the theme, mode, density and accent of the part of the page i
   await toast.getByRole('button', { name: 'Dismiss' }).click();
   await expect(toast).toHaveCount(0);
 });
+
+test('prompt: Enter sends, Shift+Enter adds a line, an empty prompt never sends', async ({ page }) => {
+  const form = page.locator('#demo-prompt');
+  const input = form.getByRole('textbox', { name: 'Message' });
+  await input.focus();
+  const oneLine = (await input.boundingBox()).height;
+
+  await page.keyboard.type('   ');
+  await page.keyboard.press('Enter');
+  await form.getByRole('button', { name: 'Send' }).click();
+  await expect(form).not.toHaveAttribute('data-sent');
+
+  await input.fill('First');
+  await page.keyboard.press('Shift+Enter');
+  await page.keyboard.type('second');
+  await expect(input).toHaveValue('First\nsecond');
+  expect((await input.boundingBox()).height).toBeGreaterThan(oneLine); // grows with the text
+  await page.keyboard.press('Enter');
+  await expect(form).toHaveAttribute('data-sent', 'First\nsecond');
+  await expect(input).toHaveValue('');
+});
+
+test('prompt: Enter that ends an input method composition does not send', async ({ page }) => {
+  const form = page.locator('#demo-prompt');
+  const input = form.getByRole('textbox');
+  await input.fill('にほん');
+  for (const init of [{ isComposing: true }, { keyCode: 229 }]) {
+    const prevented = await input.evaluate(
+      (el, i) => !el.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true, ...i })),
+      init,
+    );
+    expect(prevented).toBe(false);
+  }
+  await expect(form).not.toHaveAttribute('data-sent');
+});
+
+test('prompt: while busy the same button stops and keeps the focus, and Enter keeps the draft', async ({ page }) => {
+  const form = page.locator('#demo-prompt');
+  const input = form.getByRole('textbox');
+  await input.fill('Hello');
+  await form.getByRole('button', { name: 'Send' }).focus();
+  await page.keyboard.press('Enter');
+  const stop = form.getByRole('button', { name: 'Stop' });
+  await expect(stop).toBeFocused();
+  await expect(form.getByRole('button', { name: 'Send' })).toHaveCount(0);
+
+  await input.fill('Next');
+  await page.keyboard.press('Enter');
+  await expect(input).toHaveValue('Next');
+  await expect(form).toHaveAttribute('data-sent', 'Hello');
+
+  await stop.focus();
+  await page.keyboard.press('Space');
+  await expect(form.getByRole('button', { name: 'Send' })).toBeFocused();
+  await expect(form).not.toHaveAttribute('data-busy');
+});
+
+test('prompt: an attachment can be sent without text and removed with the keyboard', async ({ page }) => {
+  const form = page.locator('#demo-prompt');
+  const input = form.getByRole('textbox');
+  await form.getByRole('button', { name: 'Attach a file' }).press('Enter');
+  await form.getByRole('button', { name: 'Remove deploy-log.txt' }).press('Enter');
+  await expect(form.locator('.og-chip')).toHaveCount(0);
+  await expect(input).toBeFocused();
+  await form.getByRole('button', { name: 'Attach a file' }).press('Enter');
+  await input.press('Enter');
+  await expect(form).toHaveAttribute('data-sent', '');
+});
+
+test('message: the copy button works from the keyboard; writing and thinking are marked', async ({ page }) => {
+  const chat = page.getByRole('log', { name: 'Conversation' });
+  const copy = chat.getByRole('button', { name: 'Copy answer' });
+  await copy.press('Enter');
+  await expect(copy).toHaveAttribute('data-copied', '');
+  await expect(chat.getByRole('article', { name: 'You' })).toContainText('Why did the last deploy fail?');
+  await expect(chat.getByRole('status')).toHaveText('Thinking…');
+  await expect(chat.locator('.og-message__body[aria-busy="true"]')).toHaveCount(1);
+});
+
+test('steps: details open with Enter, and the focus stays on a step after its approval', async ({ page }) => {
+  const steps = page.locator('#demo-steps');
+  const summary = steps.locator('summary').first();
+  await summary.focus();
+  await page.keyboard.press('Enter');
+  await expect(steps.getByText('schema.sql, routes.ts and deploy.yml')).toBeVisible();
+
+  const step = steps.locator('[data-status="waiting"]');
+  await steps.getByRole('button', { name: 'Approve' }).focus();
+  await page.keyboard.press('Tab');
+  await expect(steps.getByRole('button', { name: 'Decline' })).toBeFocused();
+  const li = await step.elementHandle();
+  await page.keyboard.press('Enter');
+  expect(await li.evaluate((el) => el === document.activeElement)).toBe(true);
+  expect(await li.getAttribute('data-status')).toBe('failed');
+  await expect(steps.getByRole('button', { name: 'Approve' })).toHaveCount(0);
+  await expect(steps.getByText('Declined')).toBeVisible();
+});
+
+test('sidebar: collapses to icons, keeps the names and shows them on focus; Esc hides one', async ({ page }) => {
+  const nav = page.getByRole('navigation', { name: 'Workspace' });
+  const toggle = nav.getByRole('button', { name: 'Sidebar' });
+  const inbox = nav.getByRole('link', { name: 'Inbox 4 unread' });
+  await expect(inbox).toHaveAttribute('aria-current', 'page');
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+
+  await toggle.press('Enter');
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  expect((await nav.boundingBox()).width).toBeLessThan(80);
+  const label = inbox.locator('.og-sidebar__label');
+  const width = async () => (await label.boundingBox()).width;
+  expect(await width()).toBeLessThan(2);
+  await page.keyboard.press('Tab');
+  await expect(inbox).toBeFocused();
+  const [box, link] = [await label.boundingBox(), await inbox.boundingBox()];
+  expect(box.width).toBeGreaterThan(30);
+  expect(box.x).toBeGreaterThan(link.x + link.width); // beside the icon
+  await page.keyboard.press('Escape');
+  await expect.poll(width).toBeLessThan(2);
+  await expect(inbox).toBeFocused();
+
+  await toggle.press('Space');
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+});
+
+test('sidebar: a group closes and opens from its heading', async ({ page }) => {
+  const nav = page.getByRole('navigation', { name: 'Workspace' });
+  const link = nav.getByRole('link', { name: 'Why the deploy failed' });
+  await nav.locator('summary').focus();
+  await page.keyboard.press('Space');
+  await expect(link).toBeHidden();
+  await page.keyboard.press('Enter');
+  await expect(link).toBeVisible();
+});
+
+test('sidebar on a phone: a drawer that Esc, a link and its button close', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  const nav = page.locator('#demo-sidebar');
+  const opener = page.locator('[popovertarget="demo-sidebar"]');
+  await expect(nav).toBeHidden();
+
+  await opener.focus();
+  await page.keyboard.press('Enter');
+  await expect(nav).toBeVisible();
+  await page.keyboard.press('Tab');
+  expect(await nav.evaluate((el) => el.contains(document.activeElement))).toBe(true);
+  await page.keyboard.press('Escape');
+  await expect(nav).toBeHidden();
+  await expect(opener).toBeFocused();
+
+  await page.keyboard.press('Enter');
+  await nav.getByRole('link', { name: 'Projects' }).press('Enter');
+  await expect(nav).toBeHidden();
+
+  await opener.press('Enter');
+  await nav.getByRole('button', { name: 'Sidebar' }).press('Enter');
+  await expect(nav).toBeHidden();
+  await expect(nav).not.toHaveAttribute('data-collapsed');
+});

@@ -98,7 +98,8 @@
     font-size: 0.875em;
   }
 
-  pre {
+  // An og-code-block inside keeps its own look.
+  pre:not(.og-code-block__pre) {
     @include surface(inset);
 
     padding: 1rem 1.25rem;
@@ -106,12 +107,16 @@
     border-radius: var(--og-radius-md);
     font-size: 0.875rem;
     line-height: 1.6;
+  }
 
-    code {
-      padding: 0;
-      border: 0;
-      background: none;
-    }
+  pre code {
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .og-code-block__pre code {
+    font-size: inherit;
   }
 
   hr {

@@ -7,6 +7,7 @@
  *   - placing popovers and menus next to the button that opened them
  *   - arrow-key navigation for menus (role="menu"), command palettes ([data-og-command]), .og-toolbar,
  *     tabs ([data-og-tabs]) and segmented controls ([data-og-segmented])
+ *   - Enter to send in .og-prompt, collapsing .og-sidebar, and focus after approving a step in .og-steps
  *   - the filled part of range sliders (.og-slider)
  *   - sortable table columns (.og-table__sort) and row filters ([data-og-filter])
  *   - ogToast() notifications
@@ -50,6 +51,9 @@ export function initOgUI(root = document) {
   toastRegion();
 
   on(document, 'pointerdown click keydown', rememberInteraction, true);
+  // Capture: before the page's own handlers, which may stop the event or remove the button.
+  on(document, 'submit', onPromptSubmit, true);
+  on(document, 'click', onStepAction, true);
   on(document, 'click', onCarouselClick);
   on(document, 'click', onClick);
   // one step before document, so a page's own shortcuts there don't also get the keys used here
@@ -138,6 +142,17 @@ function onClick(event) {
     return;
   }
 
+  const collapse = target.closest('[data-og-sidebar-toggle]');
+  if (collapse) {
+    const bar = collapse.closest('.og-sidebar');
+    // In the drawer there is nothing to collapse: it closes.
+    if (bar.matches(':popover-open')) bar.hidePopover();
+    else collapse.setAttribute('aria-expanded', String(!bar.toggleAttribute('data-collapsed')));
+    return;
+  }
+  // Following a link closes the drawer, for apps that change page without a reload.
+  target.closest('.og-sidebar__link')?.closest('[popover]')?.hidePopover();
+
   const copyBtn = target.closest('[data-og-copy]');
   if (copyBtn) return handleCopy(copyBtn);
 
@@ -172,6 +187,26 @@ function onClick(event) {
     const paused = moving.toggleAttribute('data-paused');
     pause.setAttribute('aria-pressed', String(paused));
   }
+}
+
+// ---------------------------------------------------------------------------
+// Prompt boxes and agent steps
+
+/** An empty prompt doesn't submit. A busy one asks to stop instead (og-stop on the form). */
+function onPromptSubmit(event) {
+  const form = event.target;
+  if (!form.matches('.og-prompt')) return;
+  const busy = form.hasAttribute('data-busy');
+  const empty = !form.querySelector('.og-prompt__input')?.value.trim() && !form.querySelector('.og-prompt__attachments > *');
+  if (!busy && !empty) return;
+  event.preventDefault();
+  event.stopPropagation();
+  if (busy) form.dispatchEvent(new CustomEvent('og-stop', { bubbles: true }));
+}
+
+/** The answer removes the buttons, which would drop the focus: keep it on the step. */
+function onStepAction(event) {
+  closest(event, '.og-steps__actions button')?.closest('.og-steps__item')?.focus();
 }
 
 // ---------------------------------------------------------------------------
@@ -283,10 +318,19 @@ function onKeydown(event) {
     }
   }
 
+  // Enter sends a prompt, unless the page used the key first or it is choosing a word in an input method
+  // (Safari ends the composition before the key arrives, but still marks it 229).
+  if (event.key === 'Enter' && !event.shiftKey && target.matches('.og-prompt__input')) {
+    if (event.defaultPrevented || event.isComposing || event.keyCode === 229) return;
+    event.preventDefault();
+    if (!target.form?.hasAttribute('data-busy')) target.form?.requestSubmit();
+    return;
+  }
+
   // Esc hides an open tooltip without moving focus (WCAG 1.4.13).
   if (event.key === 'Escape') {
     document
-      .querySelectorAll('.og-tooltip:hover, .og-tooltip:focus-within')
+      .querySelectorAll(':is(.og-tooltip, .og-sidebar__link):is(:hover, :focus-within)')
       .forEach((tip) => tip.setAttribute('data-og-tip-hidden', ''));
   }
 
@@ -359,7 +403,7 @@ function onKeydown(event) {
 
 /** A tooltip hidden with Esc shows again once focus and the pointer have left it. */
 function onTooltipLeave(event) {
-  const tip = closest(event, '.og-tooltip[data-og-tip-hidden]');
+  const tip = closest(event, '[data-og-tip-hidden]');
   if (tip && !tip.contains(event.relatedTarget)) tip.removeAttribute('data-og-tip-hidden');
 }
 

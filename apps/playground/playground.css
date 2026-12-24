@@ -181,10 +181,27 @@ code {
   }
 }
 
+.pg-chat {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (min-width: 48rem) {
+  .pg-chat {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+}
+
 .pg-stack {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+}
+
+.pg-chat > .pg-stack {
+  gap: 1.5rem;
 }
 
 .pg-grow {

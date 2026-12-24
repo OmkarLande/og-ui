@@ -68,7 +68,8 @@ function Example() {
 - **Forms:** `Input`, `Textarea`, `Select`, `Checkbox`, `Radio`, `RadioGroup`, `Switch`, `Slider`, `Swatches`, `CopyField`, `Dropzone`
 - **Overlays:** `Dialog`, `Popover`, `Menu`, `MenuItem`, `MenuHeading`, `MenuSeparator`, `Panel`, `Tooltip`, `Command`
 - **Feedback:** `Alert`, `Progress`, `Skeleton`, `EmptyState`
-- **Navigation & data:** `Tabs`, `Accordion`, `AccordionItem`, `Table`, `Pagination`, `Segmented`, `Breadcrumb`, `Stepper`
+- **Navigation & data:** `Tabs`, `Accordion`, `AccordionItem`, `Table`, `Pagination`, `Segmented`, `Breadcrumb`, `Stepper`, `Sidebar`, `SidebarGroup`, `SidebarItem`, `SidebarTrigger`
+- **AI & chat:** `Prompt`, `MessageList`, `Message`, `Steps`, `Step`
 - **Motion & layout:** `Marquee`, `Ticker`, `Spotlight`, `Beam`, `Bento`, `BentoItem`
 - **Site & pages:** `Navbar`, `Footer`, `Section`, `Prose`, `TextLink`, `Timeline`, `Carousel`, `Frame`, `HoverList`, `LinkPreview`
 - **Utilities:** `cx`, `pageList`, `useOgUI`
