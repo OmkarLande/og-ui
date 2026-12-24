@@ -1,5 +1,16 @@
 # @og-ui/cli
 
+## 0.6.0
+
+### Minor Changes
+
+- ed5ee2d: New components for AI apps: a prompt box (`og-prompt`), chat messages (`og-message`), agent steps with approval (`og-steps`), and a sidebar (`og-sidebar`) that collapses to icons and becomes a drawer on small screens. An `og-code-block` inside `og-prose` now keeps its own look.
+- 4b22cf8: Six new components: range (two handles, with an optional histogram), number input (minus and plus buttons), rating (choose, or show a fraction), one-time code, progress ring and sparkline.
+
+### Patch Changes
+
+- 92dffb9: Smaller stylesheet and behaviour script, with the same classes, attributes, events and exports. The docs now give the script's real size: about 7 KB gzipped, not 3 KB.
+
 ## 0.5.0
 
 ### Minor Changes

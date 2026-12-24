@@ -1,5 +1,30 @@
 # @og-ui/react
 
+## 0.7.0
+
+### Minor Changes
+
+- ed5ee2d: New components for AI apps: a prompt box (`og-prompt`), chat messages (`og-message`), agent steps with approval (`og-steps`), and a sidebar (`og-sidebar`) that collapses to icons and becomes a drawer on small screens. An `og-code-block` inside `og-prose` now keeps its own look.
+- 4b22cf8: Six new components: range (two handles, with an optional histogram), number input (minus and plus buttons), rating (choose, or show a fraction), one-time code, progress ring and sparkline.
+- a7d5b7f: `OgThemeProvider` takes `lightColor` and `darkColor`, and `useOgTheme()` returns `setLightColor` and `setDarkColor`, to choose the page colour for each mode.
+
+### Patch Changes
+
+- 92dffb9: Smaller stylesheet and behaviour script, with the same classes, attributes, events and exports. The docs now give the script's real size: about 7 KB gzipped, not 3 KB.
+- e78d2d8: Bug fixes.
+  
+  - The built `@og-ui/react` starts with `"use client"` again, so Next.js server components can import it.
+  - `OgCommand` calls `onSelect` once on Enter, moves one option per arrow key and finds items by `keywords`.
+  - `OgDropzone` calls `onFiles` once per drop.
+  - `OgCopyField` unmasks the value when it is revealed.
+  - Copy buttons also copy on pages without HTTPS, and are not marked copied when nothing was copied.
+  - `.og-bento` picks its columns from its own width, so it no longer keeps four in a narrow container.
+- Updated dependencies [ed5ee2d]
+- Updated dependencies [92dffb9]
+- Updated dependencies [4b22cf8]
+- Updated dependencies [e78d2d8]
+  - @og-ui/core@0.7.0
+
 ## 0.6.0
 
 ### Minor Changes
