@@ -14,7 +14,7 @@ const grotesk = Space_Grotesk({ subsets: ['latin'], weight: ['500', '700'], vari
 
 const title = 'OG UI — One component library, seven design themes';
 const description =
-  'Open-source component library: 50 components as CSS classes, standalone React wrappers and a 7 KB script, switching between Clean, Glass, Liquid Glass, Neumorphism, Clay, Brutal and Aurora with one attribute.';
+  'Open-source component library: 54 components as CSS classes, standalone React wrappers and a 7 KB script, switching between Clean, Glass, Liquid Glass, Neumorphism, Clay, Brutal and Aurora with one attribute.';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://ui.ogom.in'),
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     url: '/',
     title,
     description:
-      'One markup, seven themes: 50 open-source components for React, Next.js, Vue, Angular, Svelte, Astro and plain HTML.',
+      'One markup, seven themes: 54 open-source components for React, Next.js, Vue, Angular, Svelte, Astro and plain HTML.',
     images: ['/share.jpg'],
   },
   twitter: { card: 'summary_large_image', images: ['/share.jpg'] },

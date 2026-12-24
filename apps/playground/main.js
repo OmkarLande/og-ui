@@ -14,6 +14,33 @@ document.querySelectorAll('[data-toast]').forEach((b) =>
   ),
 );
 
+// The prompt and the agent's steps, wired the way an app would.
+const prompt = document.getElementById('demo-prompt');
+prompt.addEventListener('submit', (e) => {
+  e.preventDefault();
+  prompt.dataset.sent = prompt.querySelector('textarea').value;
+  prompt.reset();
+  prompt.querySelector('.og-prompt__attachments').replaceChildren();
+  prompt.setAttribute('data-busy', '');
+});
+prompt.addEventListener('og-stop', () => prompt.removeAttribute('data-busy'));
+prompt.querySelector('[aria-label="Attach a file"]').addEventListener('click', () => {
+  prompt.querySelector('.og-prompt__attachments').innerHTML =
+    '<span class="og-chip"><span>deploy-log.txt</span><button type="button" class="og-chip__remove" aria-label="Remove deploy-log.txt"></button></span>';
+});
+prompt.addEventListener('click', (e) => {
+  if (!e.target.closest('.og-chip__remove')) return;
+  e.target.closest('.og-chip').remove();
+  prompt.querySelector('textarea').focus();
+});
+document.querySelector('#demo-steps .og-steps__actions').addEventListener('click', (e) => {
+  if (!e.target.closest('button')) return;
+  const step = e.target.closest('.og-steps__item');
+  const approved = e.target.textContent === 'Approve';
+  step.dataset.status = approved ? 'running' : 'failed';
+  step.querySelector('.og-steps__state').textContent = approved ? 'Running' : 'Declined';
+});
+
 const html = document.documentElement;
 const $ = (s) => document.querySelector(s);
 

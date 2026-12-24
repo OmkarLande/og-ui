@@ -41,6 +41,7 @@
 @use 'components/segmented';
 @use 'components/breadcrumb';
 @use 'components/stepper';
+@use 'components/sidebar';
 // Motion & layout
 @use 'components/bento';
 @use 'components/marquee';
@@ -57,3 +58,7 @@
 @use 'components/frame';
 @use 'components/hover-list';
 @use 'components/link-preview';
+// AI & chat
+@use 'components/prompt';
+@use 'components/message';
+@use 'components/steps';

@@ -1,0 +1,171 @@
+@use '../mixins' as *;
+
+// <ol class="og-steps" aria-label="What the agent did" aria-live="polite">
+//   <li class="og-steps__item" data-status="done">
+//     <details>
+//       <summary class="og-steps__row"><span class="og-steps__title">Read 4 files</span><span class="og-steps__state">Done</span></summary>
+//       <div class="og-steps__detail">…</div>
+//     </details>
+//   </li>
+//   <li class="og-steps__item" data-status="waiting" tabindex="-1">
+//     <div class="og-steps__row"><span class="og-steps__title">Run the migration</span><span class="og-steps__state">Needs approval</span></div>
+//     <div class="og-steps__actions">
+//       <button type="button" class="og-button og-button--primary og-button--sm">Approve</button>
+//       <button type="button" class="og-button og-button--ghost og-button--sm">Decline</button>
+//     </div>
+//   </li>
+// </ol>
+// data-status: done, running, waiting or failed. It picks the icon; always write the state in __state too.
+// The actions only show on a waiting step. og-ui.js moves the focus to the step when one is pressed.
+.og-steps {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--og-font);
+  font-size: 0.875rem;
+  line-height: 1.5;
+
+  &__item {
+    --_c: var(--og-color-text-muted);
+
+    position: relative;
+    min-width: 0;
+    padding-block: 0.375rem;
+    padding-inline-start: 1.75rem;
+    border-radius: var(--og-radius-sm);
+    color: var(--og-color-text); // here, not on the list: a site's own li colour would win over an inherited one
+
+    @include focus-ring;
+
+    &::before {
+      @include icon($icon-check);
+
+      position: absolute;
+      inset-block-start: calc(0.375rem + (1.5em - 1rem) / 2);
+      inset-inline-start: 0;
+      color: color-mix(in oklab, var(--_c) 50%, var(--og-color-text));
+    }
+
+    // The line down to the next step.
+    &:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      inset-block: calc(0.4375rem + 1.5em) -0.25rem;
+      inset-inline-start: calc(0.5rem - 1px);
+      width: 2px;
+      background: var(--og-color-divider);
+    }
+
+    &[data-status='done'] {
+      --_c: var(--og-color-success);
+    }
+
+    &[data-status='running']::before {
+      border: 2px solid currentColor;
+      border-right-color: transparent;
+      border-radius: 50%;
+      background: none;
+      mask: none;
+      -webkit-mask: none;
+      animation: og-steps-spin 650ms linear infinite;
+
+      @media (prefers-reduced-motion: reduce) {
+        border-right-color: currentColor;
+        border-style: dotted;
+        animation: none;
+      }
+    }
+
+    &[data-status='waiting'] {
+      --_c: var(--og-color-warning);
+
+      &::before {
+        --_icon: #{$icon-pause};
+      }
+    }
+
+    &[data-status='failed'] {
+      --_c: var(--og-color-danger);
+
+      &::before {
+        --_icon: #{$icon-close};
+      }
+    }
+
+    &:not([data-status='waiting']) > .og-steps__actions {
+      display: none;
+    }
+  }
+
+  &__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.5rem;
+    list-style: none;
+
+    @at-root summary#{&} {
+      border-radius: var(--og-radius-sm);
+      cursor: pointer;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      // Part of the state, so the two wrap together.
+      .og-steps__state::after {
+        @include icon($icon-chevron, 0.875rem);
+
+        margin-inline-start: 0.5rem;
+        vertical-align: -0.125em;
+        color: var(--og-color-text-muted);
+        transition: transform var(--og-motion-duration) var(--og-easing);
+      }
+
+      @include focus-ring;
+    }
+  }
+
+  details[open] > &__row &__state::after {
+    transform: rotate(180deg);
+  }
+
+  &__title {
+    min-width: 0;
+    font-weight: var(--og-font-weight-strong);
+    overflow-wrap: anywhere;
+  }
+
+  &__state {
+    color: var(--og-color-text-muted);
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+
+    [data-status='waiting'] &,
+    [data-status='failed'] & {
+      color: color-mix(in oklab, var(--_c) 50%, var(--og-color-text));
+    }
+  }
+
+  &__detail {
+    padding-block: 0.375rem;
+    color: var(--og-color-text-muted);
+    font-size: 0.8125rem;
+    overflow-wrap: anywhere;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-block: 0.5rem 0.25rem;
+  }
+}
+
+@keyframes og-steps-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

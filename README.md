@@ -40,13 +40,14 @@ contract. A new theme is one new file in `packages/tokens/src/themes/`; users ch
   translucency + a highlight. The token build warns when a theme breaks this.
 - Max two shadow layers per surface. Animations stick to `transform`, colours and opacity.
 
-## Components (50)
+## Components (54)
 
 - **Actions and display:** button, badge, avatar, card, surface, kbd, status, stat, chip, code block, toolbar
 - **Forms:** input, textarea, select, checkbox, radio group, switch, slider, swatches, copy field, dropzone
 - **Overlays:** dialog, drawer, popover, dropdown menu, panel, tooltip, command palette
 - **Feedback:** toast, alert, progress, skeleton, empty state
-- **Navigation and data:** tabs, accordion, table, pagination, segmented, breadcrumb, stepper
+- **Navigation and data:** tabs, accordion, table, pagination, segmented, breadcrumb, stepper, sidebar
+- **AI and chat:** prompt box, chat message, agent steps
 - **Motion and layout:** marquee, ticker, spotlight, beam, bento
 - **Pages:** navbar, footer, section, prose, timeline, carousel, frame, hover list, link preview
 

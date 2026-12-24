@@ -11,7 +11,7 @@ export interface Variant {
 export interface ComponentDoc {
   slug: string;
   title: string;
-  group: 'Actions & display' | 'Forms' | 'Overlays' | 'Feedback' | 'Navigation & data' | 'Motion & layout' | 'Site & pages';
+  group: 'Actions & display' | 'Forms' | 'Overlays' | 'Feedback' | 'Navigation & data' | 'AI & chat' | 'Motion & layout' | 'Site & pages';
   summary: string;
   variants: Variant[];
   react: string;
@@ -46,6 +46,14 @@ const SVG_BOX =
   '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h10v8H3z"/></svg>';
 const SVG_UNDO =
   '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4 3 7l3 3M3 7h6.5a3 3 0 0 1 0 6H8"/></svg>';
+const SVG_PLUS =
+  '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>';
+const SVG_RETRY =
+  '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5v2.6h-2.6"/></svg>';
+const SVG_INBOX =
+  '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5 4 3h8l2 6.5V13H2V9.5ZM2 9.5h3.5l1 1.5h3l1-1.5H14"/></svg>';
+const SVG_CHAT =
+  '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3h11v8H7l-3 2.5V11H2.5V3Z"/></svg>';
 
 export const components: ComponentDoc[] = [
   // Actions & display -------------------------------------------------------
@@ -2014,6 +2022,389 @@ export function DeployStepper() {
     keyboard: ['Read-only steps are plain list items with aria-current="step"; clickable steps use __trigger buttons.'],
   },
 
+  {
+    slug: 'sidebar',
+    title: 'Sidebar',
+    group: 'Navigation & data',
+    summary: 'App navigation in groups, with icons and counts. It collapses to icons, and becomes a drawer on small screens.',
+    tileLayout: 'wide',
+    variants: [
+      {
+        label: 'Sidebar',
+        html: `<button type="button" class="og-button og-button--icon og-sidebar__trigger" popovertarget="{id}" aria-label="Open menu">${SVG_MENU}</button>
+<nav class="og-sidebar" id="{id}" popover aria-label="Workspace">
+  <header class="og-sidebar__header">
+    <a class="og-sidebar__brand" href="#"><span class="og-sidebar__icon" aria-hidden="true">${SVG_BOX}</span><span class="og-sidebar__label">Acme</span></a>
+    <button type="button" class="og-button og-button--ghost og-button--icon og-sidebar__toggle" data-og-sidebar-toggle aria-expanded="true" aria-label="Sidebar"></button>
+  </header>
+  <div class="og-sidebar__body">
+    <div class="og-sidebar__group">
+      <ul class="og-sidebar__list">
+        <li><a class="og-sidebar__link" href="#" aria-current="page"><span class="og-sidebar__icon" aria-hidden="true">${SVG_INBOX}</span><span class="og-sidebar__label">Inbox</span><span class="og-badge og-sidebar__count">4<span class="og-sr-only"> unread</span></span></a></li>
+        <li><a class="og-sidebar__link" href="#"><span class="og-sidebar__icon" aria-hidden="true">${SVG_SETTINGS}</span><span class="og-sidebar__label">Settings</span></a></li>
+      </ul>
+    </div>
+    <details class="og-sidebar__group" open>
+      <summary class="og-sidebar__heading"><span class="og-sidebar__label">Chats</span></summary>
+      <ul class="og-sidebar__list">
+        <li><a class="og-sidebar__link" href="#"><span class="og-sidebar__icon" aria-hidden="true">${SVG_CHAT}</span><span class="og-sidebar__label">Why the deploy failed</span></a></li>
+        <li><a class="og-sidebar__link" href="#"><span class="og-sidebar__icon" aria-hidden="true">${SVG_CHAT}</span><span class="og-sidebar__label">Release notes for 0.7</span></a></li>
+      </ul>
+    </details>
+  </div>
+</nav>`,
+        react: `import { OgSidebar, OgSidebarGroup, OgSidebarItem, OgSidebarTrigger } from '@og-ui/react';
+
+export function AppSidebar() {
+  return (
+    <>
+      <OgSidebarTrigger sidebar="app-nav" />
+      <OgSidebar id="app-nav" label="Workspace" brand="Acme" brandIcon={<BoxIcon />}>
+        <OgSidebarGroup>
+          <OgSidebarItem href="/inbox" icon={<InboxIcon />} count={<>4<span className="og-sr-only"> unread</span></>} current>
+            Inbox
+          </OgSidebarItem>
+          <OgSidebarItem href="/settings" icon={<SettingsIcon />}>Settings</OgSidebarItem>
+        </OgSidebarGroup>
+        <OgSidebarGroup title="Chats" collapsible>
+          <OgSidebarItem href="/chats/1" icon={<ChatIcon />}>Why the deploy failed</OgSidebarItem>
+          <OgSidebarItem href="/chats/2" icon={<ChatIcon />}>Release notes for 0.7</OgSidebarItem>
+        </OgSidebarGroup>
+      </OgSidebar>
+    </>
+  );
+}`,
+      },
+      {
+        label: 'Collapsed',
+        html: `<nav class="og-sidebar" data-collapsed aria-label="Project">
+  <header class="og-sidebar__header">
+    <button type="button" class="og-button og-button--ghost og-button--icon og-sidebar__toggle" data-og-sidebar-toggle aria-expanded="false" aria-label="Sidebar"></button>
+  </header>
+  <div class="og-sidebar__body">
+    <div class="og-sidebar__group">
+      <div class="og-sidebar__heading" id="{id}-work"><span class="og-sidebar__label">Work</span></div>
+      <ul class="og-sidebar__list" aria-labelledby="{id}-work">
+        <li><a class="og-sidebar__link" href="#" aria-current="page"><span class="og-sidebar__icon" aria-hidden="true">${SVG_INBOX}</span><span class="og-sidebar__label">Inbox</span><span class="og-badge og-sidebar__count">4<span class="og-sr-only"> unread</span></span></a></li>
+        <li><a class="og-sidebar__link" href="#"><span class="og-sidebar__icon" aria-hidden="true">${SVG_CHAT}</span><span class="og-sidebar__label">Chats</span></a></li>
+        <li><a class="og-sidebar__link" href="#"><span class="og-sidebar__icon" aria-hidden="true">${SVG_SETTINGS}</span><span class="og-sidebar__label">Settings</span></a></li>
+      </ul>
+    </div>
+  </div>
+</nav>`,
+        react: `import { useState } from 'react';
+import { OgSidebar, OgSidebarGroup, OgSidebarItem } from '@og-ui/react';
+
+export function ProjectSidebar() {
+  const [collapsed, setCollapsed] = useState(true);
+
+  return (
+    <OgSidebar id="project-nav" label="Project" collapsed={collapsed} onCollapsedChange={setCollapsed}>
+      <OgSidebarGroup title="Work">
+        <OgSidebarItem href="/inbox" icon={<InboxIcon />} count={4} current>Inbox</OgSidebarItem>
+        <OgSidebarItem href="/chats" icon={<ChatIcon />}>Chats</OgSidebarItem>
+        <OgSidebarItem href="/settings" icon={<SettingsIcon />}>Settings</OgSidebarItem>
+      </OgSidebarGroup>
+    </OgSidebar>
+  );
+}`,
+      },
+    ],
+    react: `import { OgSidebar, OgSidebarGroup, OgSidebarItem, OgSidebarTrigger } from '@og-ui/react';
+
+<OgSidebarTrigger sidebar="app-nav" />
+<OgSidebar id="app-nav" label="Workspace" brand="Acme">
+  <OgSidebarGroup title="Chats" collapsible>
+    <OgSidebarItem href="/inbox" icon={<InboxIcon />} count={4} current>Inbox</OgSidebarItem>
+  </OgSidebarGroup>
+</OgSidebar>`,
+    keyboard: [
+      'Tab walks the links. Enter or Space on a group heading opens and closes it.',
+      'The collapse button keeps one name and says expanded or collapsed. Collapsed links keep their names, and show them beside the icon on hover and focus; Esc hides that.',
+      'On small screens the menu button opens a drawer. Esc, a click outside, a link or the sidebar button closes it, and Esc returns the focus to the menu button.',
+    ],
+    notes: [
+      'Leave out the popover attribute to keep the sidebar in the page at every width. Set the width with --og-sidebar-width.',
+      'To remember the choice, save it when data-collapsed changes (onCollapsedChange in React) and render the attribute on load.',
+      'Each link needs an icon, since that is all a collapsed sidebar shows. A __link can also be a button.',
+    ],
+  },
+  // AI & chat -----------------------------------------------------------------
+  {
+    slug: 'prompt',
+    title: 'Prompt box',
+    group: 'AI & chat',
+    summary: 'The text box of an AI app: it grows with the text, holds attachments and tools, and its send button becomes a stop button.',
+    tileLayout: 'full',
+    variants: [
+      {
+        label: 'Prompt with tools',
+        html: `<form class="og-prompt" style="max-width: 36rem">
+  <div class="og-prompt__attachments">
+    <span class="og-chip"><span>deploy-log.txt</span><button type="button" class="og-chip__remove" aria-label="Remove deploy-log.txt"></button></span>
+  </div>
+  <textarea class="og-prompt__input" rows="1" aria-label="Message" placeholder="Ask about your project" enterkeyhint="send"></textarea>
+  <div class="og-prompt__tools">
+    <button type="button" class="og-button og-button--ghost og-button--icon" aria-label="Attach a file">${SVG_PLUS}</button>
+    <button type="button" class="og-button og-button--ghost" popovertarget="{id}-model" aria-haspopup="menu">Fast model</button>
+    <button type="submit" class="og-button og-button--primary og-button--icon og-prompt__send"><span>Send</span><span>Stop</span></button>
+  </div>
+</form>
+<div class="og-popover og-menu" id="{id}-model" popover role="menu" aria-label="Model">
+  <button type="button" class="og-menu__item" role="menuitemradio" aria-checked="true">Fast model</button>
+  <button type="button" class="og-menu__item" role="menuitemradio" aria-checked="false">Careful model</button>
+</div>`,
+        react: `import { useState } from 'react';
+import { OgButton, OgChip, OgMenu, OgMenuItem, OgPrompt } from '@og-ui/react';
+
+export function ChatPrompt({ send }: { send: (text: string, files: string[]) => void }) {
+  const [files, setFiles] = useState(['deploy-log.txt']);
+  const [model, setModel] = useState('Fast model');
+
+  return (
+    <OgPrompt
+      placeholder="Ask about your project"
+      onSend={(text) => send(text, files)}
+      attachments={files.map((f) => (
+        <OgChip key={f} removeLabel={\`Remove \${f}\`} onRemove={() => setFiles(files.filter((x) => x !== f))}>
+          {f}
+        </OgChip>
+      ))}
+    >
+      <OgButton variant="ghost" icon aria-label="Attach a file"><PlusIcon /></OgButton>
+      <OgMenu label="Model" trigger={<OgButton variant="ghost">{model}</OgButton>}>
+        {['Fast model', 'Careful model'].map((m) => (
+          <OgMenuItem key={m} radio checked={m === model} onClick={() => setModel(m)}>{m}</OgMenuItem>
+        ))}
+      </OgMenu>
+    </OgPrompt>
+  );
+}`,
+      },
+      {
+        label: 'Busy',
+        html: `<form class="og-prompt" data-busy style="max-width: 36rem">
+  <textarea class="og-prompt__input" rows="1" aria-label="Next message" placeholder="Write the next message" enterkeyhint="send"></textarea>
+  <div class="og-prompt__tools">
+    <button type="submit" class="og-button og-button--primary og-button--icon og-prompt__send"><span>Send</span><span>Stop</span></button>
+  </div>
+</form>`,
+        react: `import { OgPrompt } from '@og-ui/react';
+
+export function BusyPrompt({ busy, send, stop }: { busy: boolean; send: (text: string) => void; stop: () => void }) {
+  return <OgPrompt placeholder="Write the next message" busy={busy} onSend={send} onStop={stop} />;
+}`,
+      },
+    ],
+    react: `import { OgPrompt } from '@og-ui/react';
+
+<OgPrompt placeholder="Ask anything" busy={busy} onSend={send} onStop={stop}>
+  {/* tools: buttons, chips, menus */}
+</OgPrompt>`,
+    keyboard: [
+      'Enter sends. Shift+Enter adds a line. Enter that picks a word in an input method (Japanese, Chinese, Korean) never sends.',
+      'An empty prompt does not send, unless something is attached.',
+      'While busy, the same button reads Stop, so the focus stays on it. Enter does nothing, so you can write the next message.',
+    ],
+    notes: [
+      'It is a real form: listen for submit, then call form.reset(). While the answer is coming set data-busy on the form and listen for og-stop.',
+      'Without the script the button still submits and Enter adds a line. Browsers without field-sizing show three lines and a resize handle.',
+      'Give the text box a name with aria-label; the placeholder is only a hint.',
+    ],
+  },
+  {
+    slug: 'message',
+    title: 'Chat message',
+    group: 'AI & chat',
+    summary: 'A turn in a conversation: yours in a bubble, the assistant’s as full-width rich text, with actions and thinking and writing states.',
+    tileLayout: 'full',
+    variants: [
+      {
+        label: 'Conversation',
+        html: `<div class="og-message-list" role="log" aria-label="Conversation" style="width: 100%; max-width: 40rem">
+  <article class="og-message og-message--user" aria-label="You">
+    <div class="og-message__main">
+      <div class="og-message__body og-prose"><p>Why did the last deploy fail?</p></div>
+    </div>
+  </article>
+  <article class="og-message" aria-label="Assistant">
+    <span class="og-avatar og-avatar--sm" aria-hidden="true">A</span>
+    <div class="og-message__main">
+      <header class="og-message__header"><span class="og-message__name">Assistant</span><time class="og-message__time" datetime="09:41">09:41</time></header>
+      <div class="og-message__body og-prose">
+        <p>The build ran out of memory. Two ways to fix it:</p>
+        <ul>
+          <li>Give the build more memory.</li>
+          <li>Split the bundle with <code>import()</code>.</li>
+        </ul>
+        <div class="og-code-block">
+          <header class="og-code-block__header">
+            <span class="og-code-block__title">Terminal</span>
+            <button type="button" class="og-code-block__copy" data-og-copy>Copy</button>
+          </header>
+          <pre class="og-code-block__pre"><code>NODE_OPTIONS=--max-old-space-size=4096 pnpm build</code></pre>
+        </div>
+      </div>
+      <footer class="og-message__actions">
+        <button type="button" class="og-button og-button--ghost og-button--sm og-button--icon og-message__copy" data-og-copy="The build ran out of memory." aria-label="Copy answer"></button>
+        <button type="button" class="og-button og-button--ghost og-button--sm og-button--icon" aria-label="Try again">${SVG_RETRY}</button>
+      </footer>
+    </div>
+  </article>
+</div>`,
+        react: `import { OgAvatar, OgButton, OgCodeBlock, OgMessage, OgMessageList } from '@og-ui/react';
+
+export function Conversation({ retry }: { retry: () => void }) {
+  return (
+    <OgMessageList>
+      <OgMessage from="user">
+        <p>Why did the last deploy fail?</p>
+      </OgMessage>
+      <OgMessage
+        name="Assistant"
+        time="09:41"
+        avatar={<OgAvatar name="Assistant" size="sm" aria-hidden="true" />}
+        copyText="The build ran out of memory."
+        copyLabel="Copy answer"
+        actions={
+          <OgButton variant="ghost" size="sm" icon aria-label="Try again" onClick={retry}><RetryIcon /></OgButton>
+        }
+      >
+        <p>The build ran out of memory. Two ways to fix it:</p>
+        <ul>
+          <li>Give the build more memory.</li>
+          <li>Split the bundle with <code>import()</code>.</li>
+        </ul>
+        <OgCodeBlock title="Terminal" code="NODE_OPTIONS=--max-old-space-size=4096 pnpm build" />
+      </OgMessage>
+    </OgMessageList>
+  );
+}`,
+      },
+      {
+        label: 'Thinking and writing',
+        html: `<div class="og-message-list" role="log" aria-label="Conversation in progress" style="width: 100%; max-width: 40rem">
+  <article class="og-message" aria-label="Assistant">
+    <span class="og-avatar og-avatar--sm" aria-hidden="true">A</span>
+    <div class="og-message__main">
+      <header class="og-message__header"><span class="og-message__name">Assistant</span></header>
+      <div class="og-status og-status--accent og-status--pulse" role="status"><span class="og-status__dot" aria-hidden="true"></span><span class="og-status__label">Thinking…</span></div>
+    </div>
+  </article>
+  <article class="og-message" aria-label="Assistant">
+    <span class="og-avatar og-avatar--sm" aria-hidden="true">A</span>
+    <div class="og-message__main">
+      <header class="og-message__header"><span class="og-message__name">Assistant</span></header>
+      <div class="og-message__body og-prose" aria-busy="true"><p>The build ran out of memory while bundling</p></div>
+    </div>
+  </article>
+</div>`,
+        react: `import { OgMessage, OgMessageList } from '@og-ui/react';
+
+export function Answer({ text, done }: { text: string; done: boolean }) {
+  return (
+    <OgMessageList>
+      <OgMessage name="Assistant" status={done ? undefined : text ? 'streaming' : 'thinking'}>
+        <p>{text}</p>
+      </OgMessage>
+    </OgMessageList>
+  );
+}`,
+      },
+    ],
+    react: `import { OgMessage, OgMessageList } from '@og-ui/react';
+
+<OgMessageList>
+  <OgMessage from="user"><p>Why did the last deploy fail?</p></OgMessage>
+  <OgMessage name="Assistant" status="thinking" />
+</OgMessageList>`,
+    keyboard: [
+      'Tab reaches the action buttons, which are always visible, not only on hover.',
+      'The list is a log: screen readers read a new message when they are free, without moving the focus.',
+      'While the answer is being written, aria-busy on the body holds the reading back until it is complete. The caret and the pulse stand still under reduced motion.',
+    ],
+    notes: [
+      'Put aria-label on each message to say who is speaking. The body takes og-prose, so rendered Markdown works as it is.',
+      'Give data-og-copy the source text of the answer, for example its Markdown.',
+      'Put agent steps between the header and the body (the steps prop in React).',
+    ],
+  },
+  {
+    slug: 'steps',
+    title: 'Agent steps',
+    group: 'AI & chat',
+    summary: 'What an agent did and is doing: done, running, waiting for your approval or failed, with details that open.',
+    tileLayout: 'wide',
+    variants: [
+      {
+        label: 'Steps',
+        html: `<ol class="og-steps" aria-label="What the agent did" aria-live="polite" style="width: 100%; max-width: 32rem">
+  <li class="og-steps__item" data-status="done">
+    <details>
+      <summary class="og-steps__row" aria-atomic="true"><span class="og-steps__title">Read 3 files</span><span class="og-steps__state">Done in 1.2s</span></summary>
+      <div class="og-steps__detail">schema.sql, routes.ts and deploy.yml</div>
+    </details>
+  </li>
+  <li class="og-steps__item" data-status="failed">
+    <div class="og-steps__row" aria-atomic="true"><span class="og-steps__title">Run the tests</span><span class="og-steps__state">Failed: 2 of 48</span></div>
+  </li>
+  <li class="og-steps__item" data-status="running">
+    <div class="og-steps__row" aria-atomic="true"><span class="og-steps__title">Fix the date parser</span><span class="og-steps__state">Running</span></div>
+  </li>
+  <li class="og-steps__item" data-status="waiting" tabindex="-1">
+    <details open>
+      <summary class="og-steps__row" aria-atomic="true"><span class="og-steps__title">Run the database migration</span><span class="og-steps__state">Needs approval</span></summary>
+      <div class="og-steps__detail">Adds a <code>due_at</code> column to 12,480 invoices.</div>
+    </details>
+    <div class="og-steps__actions">
+      <button type="button" class="og-button og-button--primary og-button--sm" onclick="window.ogToast?.('Migration approved')">Approve</button>
+      <button type="button" class="og-button og-button--ghost og-button--sm" onclick="window.ogToast?.('Migration declined')">Decline</button>
+    </div>
+  </li>
+</ol>`,
+        react: `import { useState } from 'react';
+import { OgStep, OgSteps, type OgStepProps } from '@og-ui/react';
+
+export function AgentRun() {
+  const [migration, setMigration] = useState<OgStepProps['status']>('waiting');
+
+  return (
+    <OgSteps>
+      <OgStep status="done" title="Read 3 files" state="Done in 1.2s">
+        schema.sql, routes.ts and deploy.yml
+      </OgStep>
+      <OgStep status="failed" title="Run the tests" state="Failed: 2 of 48" />
+      <OgStep status="running" title="Fix the date parser" />
+      <OgStep
+        status={migration}
+        title="Run the database migration"
+        defaultOpen
+        onApprove={() => setMigration('running')}
+        onDecline={() => setMigration('failed')}
+      >
+        Adds a <code>due_at</code> column to 12,480 invoices.
+      </OgStep>
+    </OgSteps>
+  );
+}`,
+      },
+    ],
+    react: `import { OgStep, OgSteps } from '@og-ui/react';
+
+<OgSteps>
+  <OgStep status="done" title="Read 3 files" state="Done in 1.2s">schema.sql, routes.ts</OgStep>
+  <OgStep status="waiting" title="Run the migration" onApprove={approve} onDecline={decline} />
+</OgSteps>`,
+    keyboard: [
+      'Tab reaches each step that has details, and Enter or Space opens it. Approve and Decline come right after their step.',
+      'After Approve or Decline the focus moves to the step, because its buttons go away. Give a waiting step tabindex="-1" for this.',
+      'Every state has its own icon shape and is written out, so it never depends on colour. Changes are read out politely.',
+    ],
+    notes: [
+      'Set data-status to done, running, waiting or failed, and update the text in __state with it. The actions hide themselves once the step is not waiting.',
+      'For progress through a fixed set of stages, such as a checkout, use the stepper.',
+    ],
+  },
   // Motion & layout ----------------------------------------------------------------
   {
     slug: 'marquee',
@@ -3043,7 +3434,7 @@ export function DocsLinks() {
   },
 ];
 
-export const groups = ['Actions & display', 'Forms', 'Overlays', 'Feedback', 'Navigation & data', 'Motion & layout', 'Site & pages'] as const;
+export const groups = ['Actions & display', 'Forms', 'Overlays', 'Feedback', 'Navigation & data', 'AI & chat', 'Motion & layout', 'Site & pages'] as const;
 export const bySlug = (slug: string) => components.find((c) => c.slug === slug);
 
 /** Replace {id} so every rendered copy of a snippet has its own ids. */

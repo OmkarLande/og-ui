@@ -1,0 +1,138 @@
+@use '../mixins' as *;
+
+// <div class="og-message-list" role="log" aria-label="Conversation">
+//   <article class="og-message og-message--user" aria-label="You">
+//     <div class="og-message__main"><div class="og-message__body og-prose"><p>Why did it fail?</p></div></div>
+//   </article>
+//   <article class="og-message" aria-label="Assistant">
+//     <span class="og-avatar og-avatar--sm" aria-hidden="true">A</span>
+//     <div class="og-message__main">
+//       <header class="og-message__header"><span class="og-message__name">Assistant</span><time class="og-message__time">09:41</time></header>
+//       <div class="og-message__body og-prose">…rich text…</div>
+//       <footer class="og-message__actions">
+//         <button type="button" class="og-button og-button--ghost og-button--sm og-button--icon og-message__copy" data-og-copy="the answer" aria-label="Copy"></button>
+//       </footer>
+//     </div>
+//   </article>
+// </div>
+// Thinking: in place of the body, <div class="og-status og-status--accent og-status--pulse" role="status">…Thinking…</div>
+// Writing: aria-busy="true" on the body shows a caret, and screen readers wait for the whole answer.
+.og-message-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.og-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  color: var(--og-color-text);
+  font-family: var(--og-font);
+
+  &__main {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  &__header {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    line-height: 1.75rem; // the small avatar's height, so the two line up
+  }
+
+  &__name {
+    font-size: 0.875rem;
+    font-weight: var(--og-font-weight-strong);
+  }
+
+  &__time {
+    color: var(--og-color-text-muted);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  // og-prose styles the content; a chat is denser than an article.
+  & &__body {
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+
+    > :first-child {
+      margin-top: 0;
+    }
+
+    > :last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  &__body[aria-busy='true'] {
+    > :is(p, h1, h2, h3, h4):last-child::after,
+    > :is(ul, ol):last-child > li:last-child::after {
+      content: '';
+      display: inline-block;
+      width: 0.5em;
+      height: 1em;
+      margin-inline-start: 0.2em;
+      border-radius: 1px;
+      background: currentColor;
+      vertical-align: -0.15em;
+      animation: og-message-caret 1s steps(2, jump-none) infinite;
+
+      @media (prefers-reduced-motion: reduce) {
+        animation: none;
+      }
+    }
+  }
+
+  // The thinking line, centred on the avatar.
+  &__main > .og-status {
+    min-height: 1.75rem;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem;
+    margin-inline: -0.5rem; // the icons, not their hover boxes, line up with the text
+  }
+
+  &__copy::after {
+    @include icon($icon-copy);
+  }
+
+  &__copy[data-copied]::after {
+    --_icon: #{$icon-check};
+  }
+
+  // Yours: a bubble on the other side.
+  &--user {
+    flex-direction: row-reverse;
+  }
+
+  &--user &__main {
+    align-items: flex-end;
+  }
+
+  &--user &__body {
+    @include surface(raised);
+
+    max-width: min(85%, 68ch);
+    padding: 0.625rem 1rem;
+    border-radius: var(--og-radius-lg);
+    border-end-end-radius: var(--og-radius-sm);
+    background: color-mix(in oklab, var(--og-color-accent) 10%, var(--og-surface-raised-fill));
+  }
+}
+
+@keyframes og-message-caret {
+  to {
+    opacity: 0;
+  }
+}

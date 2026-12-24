@@ -93,6 +93,11 @@ export function Preview({
       data-og-density={followControls ? site.density : undefined}
       data-og-backdrop={followControls && site.backdrop !== 'theme' ? site.backdrop : undefined}
       style={Object.keys(style).length ? style : undefined}
+      // An example's form must not leave the page: it clears instead.
+      onSubmit={(e) => {
+        e.preventDefault();
+        (e.target as HTMLFormElement).reset();
+      }}
       dangerouslySetInnerHTML={{ __html: withIds(html, id) }}
     />
   );

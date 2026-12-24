@@ -309,7 +309,7 @@
             </details>
             <details name="faq">
               <summary>Does it need a framework?</summary>
-              <div class="og-accordion__content">No. It's CSS (about 14 KB gzipped) plus a 7 KB behaviour script. React wrappers are optional.</div>
+              <div class="og-accordion__content">No. It's CSS (about 16 KB gzipped) plus a 7 KB behaviour script. React wrappers are optional.</div>
             </details>
             <details name="faq">
               <summary>Is it accessible?</summary>
@@ -635,6 +635,94 @@
 
           <div>
             <button type="button" class="og-button" data-og-open="demo-command">Open command</button>
+          </div>
+        </div>
+
+        <div class="pg-full pg-chat" id="ai-components">
+          <div>
+            <button type="button" class="og-button og-button--icon og-sidebar__trigger" popovertarget="demo-sidebar" aria-label="Open menu">☰</button>
+            <nav class="og-sidebar" id="demo-sidebar" popover aria-label="Workspace">
+              <header class="og-sidebar__header">
+                <a class="og-sidebar__brand" href="#"><span class="og-sidebar__icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h10v8H3z"/></svg></span><span class="og-sidebar__label">Acme</span></a>
+                <button type="button" class="og-button og-button--ghost og-button--icon og-sidebar__toggle" data-og-sidebar-toggle aria-expanded="true" aria-label="Sidebar"></button>
+              </header>
+              <div class="og-sidebar__body">
+                <div class="og-sidebar__group">
+                  <div class="og-sidebar__heading" id="demo-sidebar-work"><span class="og-sidebar__label">Work</span></div>
+                  <ul class="og-sidebar__list" aria-labelledby="demo-sidebar-work">
+                    <li><a class="og-sidebar__link" href="#" aria-current="page"><span class="og-sidebar__icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5 4 3h8l2 6.5V13H2V9.5ZM2 9.5h3.5l1 1.5h3l1-1.5H14"/></svg></span><span class="og-sidebar__label">Inbox</span><span class="og-badge og-sidebar__count">4<span class="og-sr-only"> unread</span></span></a></li>
+                    <li><a class="og-sidebar__link" href="#"><span class="og-sidebar__icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h10v8H3z"/></svg></span><span class="og-sidebar__label">Projects</span></a></li>
+                  </ul>
+                </div>
+                <details class="og-sidebar__group" open>
+                  <summary class="og-sidebar__heading"><span class="og-sidebar__label">Chats</span></summary>
+                  <ul class="og-sidebar__list">
+                    <li><a class="og-sidebar__link" href="#"><span class="og-sidebar__icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3h11v8H7l-3 2.5V11H2.5V3Z"/></svg></span><span class="og-sidebar__label">Why the deploy failed</span></a></li>
+                    <li><a class="og-sidebar__link" href="#"><span class="og-sidebar__icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3h11v8H7l-3 2.5V11H2.5V3Z"/></svg></span><span class="og-sidebar__label">Release notes for the next version</span></a></li>
+                  </ul>
+                </details>
+              </div>
+            </nav>
+          </div>
+
+          <div class="pg-stack">
+            <div class="og-message-list" role="log" aria-label="Conversation" id="demo-chat">
+              <article class="og-message og-message--user" aria-label="You">
+                <div class="og-message__main"><div class="og-message__body og-prose"><p>Why did the last deploy fail?</p></div></div>
+              </article>
+              <article class="og-message" aria-label="Assistant">
+                <span class="og-avatar og-avatar--sm" aria-hidden="true">A</span>
+                <div class="og-message__main">
+                  <header class="og-message__header"><span class="og-message__name">Assistant</span><time class="og-message__time" datetime="09:41">09:41</time></header>
+                  <ol class="og-steps" aria-label="What the agent did" aria-live="polite" id="demo-steps">
+                    <li class="og-steps__item" data-status="done"><details><summary class="og-steps__row" aria-atomic="true"><span class="og-steps__title">Read 3 files</span><span class="og-steps__state">Done in 1.2s</span></summary><div class="og-steps__detail">schema.sql, routes.ts and deploy.yml</div></details></li>
+                    <li class="og-steps__item" data-status="failed"><div class="og-steps__row" aria-atomic="true"><span class="og-steps__title">Run the tests</span><span class="og-steps__state">Failed: 2 of 48</span></div></li>
+                    <li class="og-steps__item" data-status="running"><div class="og-steps__row" aria-atomic="true"><span class="og-steps__title">Fix the date parser</span><span class="og-steps__state">Running</span></div></li>
+                    <li class="og-steps__item" data-status="waiting" tabindex="-1">
+                      <details open><summary class="og-steps__row" aria-atomic="true"><span class="og-steps__title">Run the database migration</span><span class="og-steps__state">Needs approval</span></summary><div class="og-steps__detail">Adds a <code>due_at</code> column to 12,480 invoices.</div></details>
+                      <div class="og-steps__actions">
+                        <button type="button" class="og-button og-button--primary og-button--sm">Approve</button>
+                        <button type="button" class="og-button og-button--ghost og-button--sm">Decline</button>
+                      </div>
+                    </li>
+                  </ol>
+                  <div class="og-message__body og-prose">
+                    <p>The build ran out of memory. Two ways to fix it:</p>
+                    <ul><li>Give the build more memory.</li><li>Split the bundle with <code>import()</code>.</li></ul>
+                    <div class="og-code-block">
+                      <header class="og-code-block__header"><span class="og-code-block__title">Terminal</span><button type="button" class="og-code-block__copy" data-og-copy>Copy</button></header>
+                      <pre class="og-code-block__pre" tabindex="0"><code>NODE_OPTIONS=--max-old-space-size=4096 pnpm build</code></pre>
+                    </div>
+                  </div>
+                  <footer class="og-message__actions">
+                    <button type="button" class="og-button og-button--ghost og-button--sm og-button--icon og-message__copy" data-og-copy="The build ran out of memory." aria-label="Copy answer"></button>
+                    <button type="button" class="og-button og-button--ghost og-button--sm og-button--icon" aria-label="Try again"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5v2.6h-2.6"/></svg></button>
+                  </footer>
+                </div>
+              </article>
+              <article class="og-message" aria-label="Assistant">
+                <span class="og-avatar og-avatar--sm" aria-hidden="true">A</span>
+                <div class="og-message__main"><div class="og-status og-status--accent og-status--pulse" role="status"><span class="og-status__dot" aria-hidden="true"></span><span class="og-status__label">Thinking…</span></div></div>
+              </article>
+              <article class="og-message" aria-label="Assistant">
+                <span class="og-avatar og-avatar--sm" aria-hidden="true">A</span>
+                <div class="og-message__main"><div class="og-message__body og-prose" aria-busy="true"><p>The build ran out of memory while bundling</p></div></div>
+              </article>
+            </div>
+
+            <form class="og-prompt" id="demo-prompt">
+              <div class="og-prompt__attachments"></div>
+              <textarea class="og-prompt__input" rows="1" aria-label="Message" placeholder="Ask about your project" enterkeyhint="send"></textarea>
+              <div class="og-prompt__tools">
+                <button type="button" class="og-button og-button--ghost og-button--icon" aria-label="Attach a file"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button>
+                <button type="button" class="og-button og-button--ghost" popovertarget="demo-model" aria-haspopup="menu">Fast model</button>
+                <button type="submit" class="og-button og-button--primary og-button--icon og-prompt__send"><span>Send</span><span>Stop</span></button>
+              </div>
+            </form>
+            <div popover id="demo-model" class="og-popover og-menu" role="menu" aria-label="Model">
+              <button type="button" class="og-menu__item" role="menuitemradio" aria-checked="true">Fast model</button>
+              <button type="button" class="og-menu__item" role="menuitemradio" aria-checked="false">Careful model</button>
+            </div>
           </div>
         </div>
 
