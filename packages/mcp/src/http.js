@@ -35,7 +35,7 @@ export const httpServer = createHttpServer(async (req, res) => {
   try {
     await server.connect(transport);
     await transport.handleRequest(req, res, body);
-  } catch (e) {
+  } catch {
     if (!res.headersSent) rpcError(res, 500, -32603, 'Internal error');
   }
 });

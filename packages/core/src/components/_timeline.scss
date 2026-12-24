@@ -33,8 +33,10 @@
   font-family: var(--og-font);
   color: var(--og-color-text);
 
-  // The line runs behind the markers.
-  &::before {
+  // The line runs behind the markers, with the progress drawn over it.
+  &::before,
+  &[data-og-timeline-progress]::after,
+  &[data-og-timeline-auto]::after {
     content: '';
     position: absolute;
     inset-block: 0.5rem;
@@ -46,11 +48,6 @@
   // Scroll or auto step progress: og-ui.js sets --og-timeline-progress (0 to 1).
   &[data-og-timeline-progress]::after,
   &[data-og-timeline-auto]::after {
-    content: '';
-    position: absolute;
-    inset-block: 0.5rem;
-    inset-inline-start: calc(var(--_dot) / 2 - 1px);
-    width: max(var(--og-border-width), 2px);
     background: var(--og-color-accent);
     transform: scaleY(var(--og-timeline-progress, 1));
     transform-origin: top;
@@ -191,7 +188,9 @@
       gap: 1.5rem;
       padding: calc(var(--_dot) + 1.25rem) 0 0;
 
-      &::before {
+      &::before,
+      &[data-og-timeline-progress]::after,
+      &[data-og-timeline-auto]::after {
         inset: calc(var(--_dot) / 2 - 1px) 0 auto 0;
         width: auto;
         height: max(var(--og-border-width), 2px);
@@ -199,9 +198,6 @@
 
       &[data-og-timeline-progress]::after,
       &[data-og-timeline-auto]::after {
-        inset: calc(var(--_dot) / 2 - 1px) 0 auto 0;
-        width: auto;
-        height: max(var(--og-border-width), 2px);
         transform: scaleX(var(--og-timeline-progress, 1));
         transform-origin: left;
       }

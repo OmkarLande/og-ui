@@ -2,7 +2,7 @@
 // ogui: copy OG UI themes and components into a project, shadcn-style.
 // Reads the registry bundled with this package (built from packages/core, tokens and react).
 // The same JSON hosted at https://ui.ogom.in/r/<name>.json also works with `npx shadcn add`.
-import { createInstaller, loadItem, readIndex } from '../lib/registry.js';
+import { createInstaller, isComponent, isTheme, loadItem, readIndex } from '../lib/registry.js';
 
 const [, , command, ...rest] = process.argv;
 
@@ -46,9 +46,6 @@ function finish() {
   if (installer.npmDeps.size) console.log(`\nThe React files need: npm i ${[...installer.npmDeps].join(' ')}`);
 }
 
-const isComponent = (i) => i.type === 'registry:component' && !i.name.endsWith('-react');
-const isTheme = (i) => i.name.startsWith('theme-') && !i.name.endsWith('-react');
-
 switch (command) {
   case 'init': {
     install('og-ui');
@@ -69,7 +66,7 @@ switch (command) {
     }
     let ok = true;
     for (const name of wanted) {
-      // CSS-only components (surface) still install with --react.
+      // CSS-only components still install with --react.
       const item = flags.has('--react') && loadItem(`${name}-react`) ? `${name}-react` : name;
       ok = install(item) && ok;
     }

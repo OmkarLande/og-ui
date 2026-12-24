@@ -5,7 +5,7 @@ description: Build web UIs with OG UI, a CSS component library whose og-* classe
 
 # Building with OG UI
 
-OG UI is plain CSS classes (`og-button`, `og-card`, …) plus a 3 KB script. Every class reads
+OG UI is plain CSS classes (`og-button`, `og-card`, …) plus a 7 KB script. Every class reads
 `--og-*` CSS variables from a **theme contract**, so changing `data-og-theme` restyles everything
 with no markup change. Your job: write the documented markup, and style anything custom through
 the contract's variables only.

@@ -116,15 +116,5 @@
     }
   }
 
-  @for $i from 1 through 6 {
-    &--tint-#{$i} {
-      background: color-mix(
-        in oklab,
-        var(--og-palette-#{$i}) var(--og-tint-strength),
-        var(--og-surface-raised-fill)
-      );
-      --og-color-text-muted: color-mix(in oklab, var(--og-color-on-tint) 72%, transparent);
-      color: var(--og-color-on-tint);
-    }
-  }
+  @include tints;
 }

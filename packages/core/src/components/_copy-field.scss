@@ -48,7 +48,6 @@
   &__button {
     @include surface(raised);
     @include interactive-transition;
-    @include focus-ring;
 
     display: inline-flex;
     align-items: center;
@@ -64,6 +63,8 @@
     font-weight: var(--og-font-weight-strong);
     cursor: pointer;
 
+    @include focus-ring;
+
     &[data-og-copy]::before {
       @include icon($icon-copy, 0.875rem);
     }
@@ -74,8 +75,7 @@
       color: color-mix(in oklab, var(--og-color-success) 55%, var(--og-color-text));
 
       &::before {
-        -webkit-mask-image: $icon-check;
-        mask-image: $icon-check;
+        --_icon: #{$icon-check};
       }
     }
 

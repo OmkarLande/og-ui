@@ -127,27 +127,8 @@
     color: color-mix(in oklab, var(--_c) 50%, var(--og-color-text));
   }
 
-  &--accent {
-    --_c: var(--og-color-accent);
-  }
-
-  &--success {
-    --_c: var(--og-color-success);
-  }
-
-  &--warning {
-    --_c: var(--og-color-warning);
-  }
-
-  &--danger {
-    --_c: var(--og-color-danger);
-  }
-
-  @for $i from 1 through 6 {
-    &--#{$i} {
-      --_c: var(--og-palette-#{$i});
-    }
-  }
+  @include status-colors;
+  @include palette-colors;
 
   &--active {
     @include surface(raised);

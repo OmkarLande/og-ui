@@ -1,3 +1,5 @@
+@use '../mixins' as *;
+
 // <span class="og-badge og-badge--success">Paid</span>
 // Variants: --accent --success --warning --danger --solid (combine: og-badge--accent og-badge--solid)
 .og-badge {
@@ -21,28 +23,8 @@
   white-space: nowrap;
   transition: transform var(--og-motion-duration) var(--og-easing);
 
-  &--accent {
-    --_c: var(--og-color-accent);
-  }
-
-  &--success {
-    --_c: var(--og-color-success);
-  }
-
-  &--warning {
-    --_c: var(--og-color-warning);
-  }
-
-  &--danger {
-    --_c: var(--og-color-danger);
-  }
-
-  // Categorical colours from the theme palette: og-badge--1 … og-badge--6
-  @for $i from 1 through 6 {
-    &--#{$i} {
-      --_c: var(--og-palette-#{$i});
-    }
-  }
+  @include status-colors;
+  @include palette-colors;
 
   &--solid {
     border-color: var(--og-color-accent-border);

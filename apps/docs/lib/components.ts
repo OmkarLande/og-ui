@@ -1694,7 +1694,7 @@ export function SettingsTabs() {
         label: 'One open at a time',
         html: `<div class="og-accordion" style="width: 100%; max-width: 30rem">
   <details name="{id}" open><summary>What is OG UI?</summary><div class="og-accordion__content">One component library with seven design themes, zero CSS rewrites.</div></details>
-  <details name="{id}"><summary>Does it need React?</summary><div class="og-accordion__content">No. It works with React, Next.js, Vue, Angular, or plain HTML via CSS classes and a 3 KB script.</div></details>
+  <details name="{id}"><summary>Does it need React?</summary><div class="og-accordion__content">No. It works with React, Next.js, Vue, Angular, or plain HTML via CSS classes and a 7 KB script.</div></details>
   <details name="{id}"><summary>Is it accessible?</summary><div class="og-accordion__content">Every theme is contrast-checked and every component keyboard-tested.</div></details>
 </div>`,
         react: `import { OgAccordion, OgAccordionItem } from '@og-ui/react';
@@ -2257,7 +2257,7 @@ export function KpiTickers() {
     <img class="og-card__media" src="/images/architecture-minimal.jpg" alt="Minimalist concrete and curved glass pavilion" />
     <header class="og-card__header">
       <span class="og-badge og-badge--3" style="align-self: flex-start">Zero runtime</span>
-      <h3 class="og-card__title">3 KB of progressive script</h3>
+      <h3 class="og-card__title">7 KB of progressive script</h3>
       <p class="og-card__description">Menus, tabs, sliders and toasts work natively; CSS handles the rest.</p>
     </header>
   </article>
@@ -2276,7 +2276,7 @@ export function SpotlightCards() {
       <OgCard
         spotlight
         media={<img className="og-card__media" src="/images/architecture-minimal.jpg" alt="Minimalist architecture" />}
-        title="3 KB of progressive script"
+        title="7 KB of progressive script"
         description="Menus, tabs, sliders and toasts work natively; CSS handles the rest."
       />
     </div>
@@ -2290,7 +2290,7 @@ export function SpotlightCards() {
     <p class="og-card__description">One attribute switches every component.</p>
   </article>
   <article class="og-card og-spotlight">
-    <h3 class="og-card__title">3 KB script</h3>
+    <h3 class="og-card__title">7 KB script</h3>
     <p class="og-card__description">Menus, tabs, sliders and toasts.</p>
   </article>
 </div>`,

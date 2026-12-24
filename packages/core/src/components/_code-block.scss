@@ -79,8 +79,7 @@
       color: color-mix(in oklab, var(--og-color-success) 55%, var(--og-color-text));
 
       &::before {
-        -webkit-mask-image: $icon-check;
-        mask-image: $icon-check;
+        --_icon: #{$icon-check};
       }
     }
   }

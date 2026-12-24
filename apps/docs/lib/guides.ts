@@ -6,7 +6,7 @@ import { join } from 'node:path';
 export const contract = readFileSync(join(process.cwd(), '../../docs/theme-contract.md'), 'utf8');
 
 export const installation = `
-OG UI is CSS classes that read a theme contract, plus a 3 KB script for the few behaviours HTML can't do alone. Pick one way in.
+OG UI is CSS classes that read a theme contract, plus a 7 KB script for the few behaviours HTML can't do alone. Pick one way in.
 
 ## Copy the files into your project (recommended)
 

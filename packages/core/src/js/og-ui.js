@@ -5,7 +5,8 @@
  * opens and closes, form inputs are real inputs. This file only adds:
  *   - data-og-open / data-og-close for dialogs, drawers and panels, plus click-outside to close
  *   - placing popovers and menus next to the button that opened them
- *   - arrow-key navigation for menus (role="menu"), tabs ([data-og-tabs]) and .og-toolbar
+ *   - arrow-key navigation for menus (role="menu"), command palettes ([data-og-command]), .og-toolbar,
+ *     tabs ([data-og-tabs]) and segmented controls ([data-og-segmented])
  *   - the filled part of range sliders (.og-slider)
  *   - sortable table columns (.og-table__sort) and row filters ([data-og-filter])
  *   - ogToast() notifications
@@ -14,11 +15,23 @@
  *
  * It uses event delegation on the document, so content added later just works.
  * Import once:  import { initOgUI, ogToast } from '@og-ui/core/og-ui.js'; initOgUI();
- * No framework, no dependencies, about 3 KB gzipped.
+ * No framework, no dependencies, about 7 KB gzipped.
  */
 
 let started = false;
 let lastInteraction = null;
+
+/** Add one listener for several space-separated event types. */
+function on(target, types, listener, options) {
+  for (const type of types.split(' ')) target.addEventListener(type, listener, options);
+}
+
+/** The nearest match at or above the event's target (which can be the document or a text node). */
+function closest(event, selector) {
+  return event.target instanceof Element ? event.target.closest(selector) : null;
+}
+
+const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function rememberInteraction(event) {
   if (event.target instanceof Element) lastInteraction = event.target;
@@ -33,30 +46,24 @@ export function initOgUI(root = document) {
   watchHoverLists(root);
   if (started) return;
   started = true;
-  document.addEventListener('click', onCarouselClick);
-  document.addEventListener('pointermove', onLinkPreviewMove, { passive: true });
-  document.addEventListener('focusin', onLinkPreviewMove);
-  document.addEventListener('focusin', onToolbarFocus);
   // Screen readers only announce changes to a live region that already existed.
   toastRegion();
 
-  document.addEventListener('pointerdown', rememberInteraction, true);
-  document.addEventListener('click', rememberInteraction, true);
-  document.addEventListener('keydown', rememberInteraction, true);
-  document.addEventListener('click', onClick);
+  on(document, 'pointerdown click keydown', rememberInteraction, true);
+  on(document, 'click', onCarouselClick);
+  on(document, 'click', onClick);
   // one step before document, so a page's own shortcuts there don't also get the keys used here
-  document.documentElement.addEventListener('keydown', onKeydown);
-  document.addEventListener('focusout', onTooltipLeave);
-  document.addEventListener('mouseout', onTooltipLeave);
-  document.addEventListener('input', onInput);
-  document.addEventListener('pointermove', onPointerMove, { passive: true });
-  document.addEventListener('toggle', onToggle, true);
-  document.addEventListener('dragenter', onDragOver);
-  document.addEventListener('dragover', onDragOver);
-  document.addEventListener('dragleave', onDragLeave);
-  document.addEventListener('drop', onDrop);
-  window.addEventListener('resize', repositionOpenPopovers, { passive: true });
-  window.addEventListener('scroll', repositionOpenPopovers, { passive: true, capture: true });
+  on(document.documentElement, 'keydown', onKeydown);
+  on(document, 'focusin', onToolbarFocus);
+  on(document, 'focusin pointermove', onLinkPreviewMove, { passive: true });
+  on(document, 'pointermove', onPointerMove, { passive: true });
+  on(document, 'focusout mouseout', onTooltipLeave);
+  on(document, 'input', onInput);
+  on(document, 'toggle', onToggle, true);
+  on(document, 'dragenter dragover', onDragOver);
+  on(document, 'dragleave', onDragLeave);
+  on(document, 'drop', onDrop);
+  on(window, 'resize scroll', repositionOpenPopovers, { passive: true, capture: true });
   new MutationObserver(onThemeChange).observe(document.documentElement, {
     attributes: true,
     subtree: true,
@@ -93,10 +100,7 @@ function onClick(event) {
   }
 
   const sorter = target.closest('.og-table__sort');
-  if (sorter) {
-    sortTable(sorter);
-    return;
-  }
+  if (sorter) return sortTable(sorter);
 
   const opener = target.closest('[data-og-open]');
   if (opener) {
@@ -135,16 +139,10 @@ function onClick(event) {
   }
 
   const copyBtn = target.closest('[data-og-copy]');
-  if (copyBtn) {
-    handleCopy(copyBtn);
-    return;
-  }
+  if (copyBtn) return handleCopy(copyBtn);
 
   const revealBtn = target.closest('[data-og-reveal]');
-  if (revealBtn) {
-    handleReveal(revealBtn);
-    return;
-  }
+  if (revealBtn) return handleReveal(revealBtn);
 
   // Choosing a menu item closes its menu.
   // (A checkbox item leaves it open: people often change more than one.)
@@ -153,11 +151,7 @@ function onClick(event) {
   if (menu && !item.hasAttribute('aria-haspopup')) menu.hidePopover();
 
   // Choosing a command palette item closes its dialog unless kept open.
-  const cmdItem = target.closest('.og-command__item');
-  const cmdDialog = cmdItem?.closest('dialog[data-og-command]');
-  if (cmdDialog instanceof HTMLDialogElement && !cmdDialog.hasAttribute('data-og-keep-open')) {
-    cmdDialog.close();
-  }
+  target.closest('.og-command__item')?.closest('dialog[data-og-command]:not([data-og-keep-open])')?.close();
 
   // Remember which button opened a popover, to place the popover next to it.
   const invoker = target.closest('[popovertarget]');
@@ -191,10 +185,7 @@ function onToggle(event) {
   if (event.newState !== 'open') return;
 
   placePopover(el);
-  if (el.getAttribute('role') === 'menu') {
-    const items = menuItems(el);
-    items[0]?.focus();
-  }
+  if (el.getAttribute('role') === 'menu') menuItems(el)[0]?.focus();
 }
 
 function placePopover(el) {
@@ -254,7 +245,28 @@ function onToolbarFocus(event) {
 }
 
 // ---------------------------------------------------------------------------
-// Keyboard: tooltips, menus and tabs
+// Keyboard: tooltips, command palettes, menus, toolbars, tabs and segmented controls
+
+/**
+ * The item an arrow key, Home or End moves to from `current`, wrapping at the ends.
+ * Takes the key from the browser; undefined for any other key.
+ */
+function moveTo(event, items, current, { vertical = false, horizontal = !vertical } = {}) {
+  const i = items.indexOf(current);
+  const next = (i + 1) % items.length;
+  const previous = Math.max(i, 0) - 1; // -1 is the last item
+  const to = {
+    ...(vertical && { ArrowDown: next, ArrowUp: previous }),
+    ...(horizontal && { ArrowRight: next, ArrowLeft: previous }),
+    Home: 0,
+    End: -1,
+  }[event.key];
+  if (to === undefined) return;
+  event.preventDefault();
+  return items.at(to);
+}
+
+const isVertical = (el) => el?.getAttribute('aria-orientation') === 'vertical';
 
 function onKeydown(event) {
   const target = event.target;
@@ -263,7 +275,7 @@ function onKeydown(event) {
   // Global Ctrl+K / Cmd+K for declarative command palettes (<dialog data-og-command-hotkey="k">).
   if ((event.ctrlKey || event.metaKey) && !event.altKey && event.key.toLowerCase() === 'k') {
     const cmd = document.querySelector('dialog[data-og-command-hotkey="k"]');
-    if (cmd instanceof HTMLDialogElement) {
+    if (cmd) {
       event.preventDefault();
       if (cmd.open) cmd.close();
       else openDialogEl(cmd);
@@ -279,75 +291,42 @@ function onKeydown(event) {
   }
 
   const cmdDialog = target.closest('dialog[data-og-command]');
-  if (cmdDialog instanceof HTMLDialogElement) {
+  if (cmdDialog) {
     const items = commandItems(cmdDialog);
-    const activeIdx = items.findIndex((el) => el.getAttribute('aria-selected') === 'true');
-    const setActive = (idx) => {
-      if (!items.length) return;
-      const next = items[(idx + items.length) % items.length];
-      for (const el of items) el.setAttribute('aria-selected', String(el === next));
-      next.scrollIntoView({ block: 'nearest' });
-    };
-    if (event.key === 'ArrowDown') {
-      event.preventDefault();
-      setActive(activeIdx + 1);
-      return;
-    }
-    if (event.key === 'ArrowUp') {
-      event.preventDefault();
-      setActive(activeIdx <= 0 ? items.length - 1 : activeIdx - 1);
-      return;
-    }
-    if (event.key === 'Home' && !target.matches('.og-command__input')) {
-      event.preventDefault();
-      setActive(0);
-      return;
-    }
-    if (event.key === 'End' && !target.matches('.og-command__input')) {
-      event.preventDefault();
-      setActive(items.length - 1);
-      return;
-    }
-    if (event.key === 'Enter' && target.matches('.og-command__input')) {
-      const current = items[activeIdx >= 0 ? activeIdx : 0];
+    const active = items.find((el) => el.getAttribute('aria-selected') === 'true');
+    const inInput = target.matches('.og-command__input');
+    if (event.key === 'Enter' && inInput) {
+      const current = active ?? items[0];
       if (current) {
         event.preventDefault();
         current.click();
       }
       return;
     }
+    // In the input, Home and End move the caret.
+    const to = !(inInput && /^(Home|End)$/.test(event.key)) && moveTo(event, items, active, { vertical: true });
+    if (to) {
+      for (const el of items) el.setAttribute('aria-selected', String(el === to));
+      to.scrollIntoView({ block: 'nearest' });
+      return;
+    }
   }
 
   const menu = target.closest('[role="menu"]');
   if (menu) {
-    const items = menuItems(menu);
-    const i = items.indexOf(target);
-    const go = (n) => {
-      event.preventDefault();
+    const to = moveTo(event, menuItems(menu), target, { vertical: true });
+    if (to) {
       event.stopPropagation();
-      items[(n + items.length) % items.length]?.focus();
-    };
-    if (event.key === 'ArrowDown') go(i + 1);
-    else if (event.key === 'ArrowUp') go(i - 1);
-    else if (event.key === 'Home') go(0);
-    else if (event.key === 'End') go(items.length - 1);
-    else if (event.key === 'Tab') menu.hidePopover?.();
+      to.focus();
+    } else if (event.key === 'Tab') menu.hidePopover?.();
     return;
   }
 
   // Fields and radios keep their own arrow keys.
   const bar = target.matches('button:not([role="radio"]), a') && toolbarOf(target);
   if (bar) {
-    const items = toolbarItems(bar);
-    const i = items.indexOf(target);
-    const vertical = bar.getAttribute('aria-orientation') === 'vertical';
-    let to = null;
-    if (event.key === (vertical ? 'ArrowDown' : 'ArrowRight')) to = items[(i + 1) % items.length];
-    else if (event.key === (vertical ? 'ArrowUp' : 'ArrowLeft')) to = items.at(i - 1);
-    else if (event.key === 'Home') to = items[0];
-    else if (event.key === 'End') to = items.at(-1);
+    const to = moveTo(event, toolbarItems(bar), target, { vertical: isVertical(bar) });
     if (to) {
-      event.preventDefault();
       event.stopPropagation();
       to.focus();
     }
@@ -358,17 +337,8 @@ function onKeydown(event) {
   const tabs = tab?.closest('[data-og-tabs]');
   if (tabs) {
     const list = [...tabs.querySelectorAll('[role="tab"]:not([disabled])')];
-    const i = list.indexOf(tab);
-    const vertical = tab.closest('[role="tablist"]')?.getAttribute('aria-orientation') === 'vertical';
-    const next = vertical ? 'ArrowDown' : 'ArrowRight';
-    const prev = vertical ? 'ArrowUp' : 'ArrowLeft';
-    let to = null;
-    if (event.key === next) to = list[(i + 1) % list.length];
-    else if (event.key === prev) to = list[(i - 1 + list.length) % list.length];
-    else if (event.key === 'Home') to = list[0];
-    else if (event.key === 'End') to = list[list.length - 1];
+    const to = moveTo(event, list, tab, { vertical: isVertical(tab.closest('[role="tablist"]')) });
     if (to) {
-      event.preventDefault();
       selectTab(to);
       to.focus();
     }
@@ -376,17 +346,11 @@ function onKeydown(event) {
   }
 
   const seg = target.closest('[role="radio"]');
-  const segGroup = seg?.closest('[data-og-segmented]');
-  if (segGroup) {
-    const list = [...segGroup.querySelectorAll('[role="radio"]:not([disabled]):not([aria-disabled="true"])')];
-    const i = list.indexOf(seg);
-    let to = null;
-    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') to = list[(i + 1) % list.length];
-    else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') to = list[(i - 1 + list.length) % list.length];
-    else if (event.key === 'Home') to = list[0];
-    else if (event.key === 'End') to = list[list.length - 1];
+  const group = seg?.closest('[data-og-segmented]');
+  if (group) {
+    const list = [...group.querySelectorAll('[role="radio"]:not([disabled]):not([aria-disabled="true"])')];
+    const to = moveTo(event, list, seg, { vertical: true, horizontal: true });
     if (to) {
-      event.preventDefault();
       selectSegmented(to);
       to.focus();
     }
@@ -395,18 +359,18 @@ function onKeydown(event) {
 
 /** A tooltip hidden with Esc shows again once focus and the pointer have left it. */
 function onTooltipLeave(event) {
-  const tip = event.target instanceof Element && event.target.closest('.og-tooltip[data-og-tip-hidden]');
+  const tip = closest(event, '.og-tooltip[data-og-tip-hidden]');
   if (tip && !tip.contains(event.relatedTarget)) tip.removeAttribute('data-og-tip-hidden');
 }
 
 function selectTab(tab) {
   const tabs = tab.closest('[data-og-tabs]');
   tabs.querySelectorAll('[role="tab"]').forEach((t) => {
-    const on = t === tab;
-    t.setAttribute('aria-selected', String(on));
-    t.tabIndex = on ? 0 : -1;
+    const selected = t === tab;
+    t.setAttribute('aria-selected', String(selected));
+    t.tabIndex = selected ? 0 : -1;
     const panel = document.getElementById(t.getAttribute('aria-controls'));
-    if (panel) panel.hidden = !on;
+    if (panel) panel.hidden = !selected;
   });
   tabs.dispatchEvent(new CustomEvent('og-tab-change', { detail: { tab }, bubbles: true }));
 }
@@ -415,16 +379,12 @@ function selectTab(tab) {
 // Sliders
 
 function onInput(event) {
-  if (event.target instanceof HTMLInputElement && event.target.matches('.og-slider')) {
-    syncSlider(event.target);
-  }
-  if (event.target instanceof HTMLInputElement && event.target.hasAttribute('data-og-filter')) {
-    filterTable(event.target);
-  }
-  if (event.target instanceof HTMLInputElement && event.target.matches('.og-command__input')) {
-    const cmd = event.target.closest('dialog[data-og-command]');
-    if (cmd) filterCommand(cmd, event.target.value);
-  }
+  const input = event.target;
+  if (!(input instanceof HTMLInputElement)) return;
+  if (input.matches('.og-slider')) syncSlider(input);
+  if (input.hasAttribute('data-og-filter')) filterTable(input);
+  const cmd = input.matches('.og-command__input') && input.closest('dialog[data-og-command]');
+  if (cmd) filterCommand(cmd, input.value);
 }
 
 // ---------------------------------------------------------------------------
@@ -432,23 +392,20 @@ function onInput(event) {
 
 function openDialogEl(dialog) {
   dialog.showModal();
-  if (dialog.matches('[data-og-command]')) {
-    const input = dialog.querySelector('.og-command__input');
-    if (input instanceof HTMLInputElement) {
-      input.value = '';
-      filterCommand(dialog, '');
-      input.focus();
-    }
+  const input = dialog.matches('[data-og-command]') && dialog.querySelector('.og-command__input');
+  if (input) {
+    input.value = '';
+    filterCommand(dialog, '');
+    input.focus();
   }
 }
 
 function selectSegmented(item) {
   const group = item.closest('[data-og-segmented]');
-  if (!group) return;
   group.querySelectorAll('[role="radio"]').forEach((el) => {
-    const on = el === item;
-    el.setAttribute('aria-checked', String(on));
-    el.tabIndex = on ? 0 : -1;
+    const checked = el === item;
+    el.setAttribute('aria-checked', String(checked));
+    el.tabIndex = checked ? 0 : -1;
   });
   group.dispatchEvent(new CustomEvent('og-segmented-change', { detail: { item, value: item.dataset.value }, bubbles: true }));
 }
@@ -507,8 +464,7 @@ function filterCommand(dialog, raw) {
     if (show) visible++;
   }
   for (const group of dialog.querySelectorAll('.og-command__group')) {
-    const hasVisible = [...group.querySelectorAll('.og-command__item')].some((el) => !el.hidden);
-    group.hidden = !hasVisible;
+    group.hidden = !group.querySelector('.og-command__item:not([hidden])');
   }
   const empty = dialog.querySelector('.og-command__empty');
   if (empty) empty.hidden = visible > 0;
@@ -517,28 +473,28 @@ function filterCommand(dialog, raw) {
 }
 
 function onDragOver(event) {
-  const zone = event.target instanceof Element ? event.target.closest('[data-og-dropzone]') : null;
+  const zone = closest(event, '[data-og-dropzone]');
   if (!zone) return;
   event.preventDefault();
   zone.setAttribute('data-dragging', '');
 }
 
 function onDragLeave(event) {
-  const zone = event.target instanceof Element ? event.target.closest('[data-og-dropzone]') : null;
+  const zone = closest(event, '[data-og-dropzone]');
   if (!zone) return;
   if (event.relatedTarget instanceof Node && zone.contains(event.relatedTarget)) return;
   zone.removeAttribute('data-dragging');
 }
 
 function onDrop(event) {
-  const zone = event.target instanceof Element ? event.target.closest('[data-og-dropzone]') : null;
+  const zone = closest(event, '[data-og-dropzone]');
   if (!zone) return;
   event.preventDefault();
   zone.removeAttribute('data-dragging');
   const files = event.dataTransfer?.files;
   if (!files?.length) return;
   const input = zone.querySelector('input[type="file"]');
-  if (input instanceof HTMLInputElement && !input.disabled) {
+  if (input && !input.disabled) {
     try {
       input.files = files;
     } catch {
@@ -608,8 +564,7 @@ function syncSliders(root) {
 // Spotlight: the light follows a mouse or pen, never touch
 
 function onPointerMove(event) {
-  if (event.pointerType === 'touch' || !(event.target instanceof Element)) return;
-  const el = event.target.closest('.og-spotlight');
+  const el = event.pointerType !== 'touch' && closest(event, '.og-spotlight');
   if (!el) return;
   const box = el.getBoundingClientRect();
   el.style.setProperty('--og-spot-x', `${event.clientX - box.left}px`);
@@ -622,14 +577,14 @@ function onPointerMove(event) {
 let tickerObserver = null;
 
 function watchTickers(root) {
-  if (typeof IntersectionObserver === 'undefined') return;
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (typeof IntersectionObserver === 'undefined' || reducedMotion()) return;
   tickerObserver ??= new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
         tickerObserver.unobserve(entry.target);
-        countUp(entry.target);
+        const el = entry.target;
+        animateTicker(el, Number(el.getAttribute('data-og-ticker-from') || 0), el.textContent);
       }
     },
     { threshold: 0.5 },
@@ -651,12 +606,6 @@ export function parseTicker(text) {
     grouped: m[0].includes(','),
     suffix: text.slice(m.index + m[0].length),
   };
-}
-
-function countUp(el) {
-  const final = el.textContent;
-  const from = Number(el.getAttribute('data-og-ticker-from') || 0);
-  animateTicker(el, from, final);
 }
 
 /** Smoothly animates a ticker element from a numeric start value to a formatted final string. */
@@ -687,7 +636,6 @@ export function animateTicker(el, from, finalText, duration = 1200) {
 // Carousels: CSS scroll-snap slides; this adds prev/next, the active dot and autoplay
 
 const carousels = new WeakMap();
-const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function watchCarousels(root) {
   root.querySelectorAll?.('[data-og-carousel]:not([data-og-carousel-ready])').forEach(setupCarousel);
@@ -729,23 +677,17 @@ function setupCarousel(el) {
     const i = carouselIndex(el);
     el.querySelectorAll('.og-carousel__dot').forEach((dot, n) => dot.setAttribute('aria-current', String(n === i)));
   };
-  track.addEventListener(
-    'scroll',
-    () => {
-      cancelAnimationFrame(state.frame);
-      state.frame = requestAnimationFrame(sync);
-    },
-    { passive: true },
-  );
+  const onScroll = () => {
+    cancelAnimationFrame(state.frame);
+    state.frame = requestAnimationFrame(sync);
+  };
+  on(track, 'scroll', onScroll, { passive: true });
   sync();
 
   const interval = Number(el.getAttribute('data-og-autoplay'));
   if (!interval || reducedMotion()) return;
-  const hold = (on) => () => (state.hovering = on);
-  el.addEventListener('pointerenter', hold(true));
-  el.addEventListener('pointerleave', hold(false));
-  el.addEventListener('focusin', hold(true));
-  el.addEventListener('focusout', hold(false));
+  on(el, 'pointerenter focusin', () => (state.hovering = true));
+  on(el, 'pointerleave focusout', () => (state.hovering = false));
   const timer = setInterval(() => {
     if (!el.isConnected) return clearInterval(timer);
     if (state.paused || state.hovering || document.hidden) return;
@@ -754,13 +696,12 @@ function setupCarousel(el) {
 }
 
 function onCarouselClick(event) {
-  const target = event.target;
-  if (!(target instanceof Element)) return;
-  const control = target.closest(
+  const control = closest(
+    event,
     '[data-og-carousel-prev], [data-og-carousel-next], [data-og-carousel-pause], .og-carousel__dot',
   );
   const el = control?.closest('[data-og-carousel]');
-  if (!control || !el) return;
+  if (!el) return;
   if (control.matches('[data-og-carousel-prev]')) goToSlide(el, carouselIndex(el) - 1);
   else if (control.matches('[data-og-carousel-next]')) goToSlide(el, carouselIndex(el) + 1);
   else if (control.matches('[data-og-carousel-pause]')) {
@@ -775,175 +716,92 @@ function onCarouselClick(event) {
 // ---------------------------------------------------------------------------
 // Timelines: scroll progress (data-og-timeline-progress) and auto step cycle (data-og-timeline-auto)
 
-const timelines = new Map(); // <ol> -> its markers, paired with their items
+const timelines = new Map(); // <ol> -> { rows: its items with their markers, auto, current: the step it is on }
 let timelineFrame = 0;
-let timelinesWired = false;
 
 function watchTimelines(root) {
-  const lists = root.querySelectorAll?.('[data-og-timeline-progress]:not([data-og-timeline-ready])') ?? [];
+  const lists =
+    root.querySelectorAll?.(':is([data-og-timeline-progress], [data-og-timeline-auto]):not([data-og-timeline-ready])') ?? [];
   for (const el of lists) {
-    el.setAttribute('data-og-timeline-ready', '');
-    timelines.set(
-      el,
-      [...el.querySelectorAll('.og-timeline__item')].map((item) => ({
-        item,
-        marker: item.querySelector('.og-timeline__marker'),
-      })),
-    );
-  }
-  watchAutoTimelines(root);
-  if (!timelines.size) return;
-  if (reducedMotion()) {
-    // No movement: show every marker reached and the line full.
-    for (const [el, rows] of timelines) {
-      el.style.setProperty('--og-timeline-progress', '1');
-      rows.forEach(({ item }) => item.setAttribute('data-reached', ''));
-    }
-    return;
-  }
-  if (!timelinesWired) {
-    timelinesWired = true;
-    addEventListener('scroll', queueTimelines, { passive: true });
-    addEventListener('resize', queueTimelines, { passive: true });
-  }
-  queueTimelines();
-}
-
-function watchAutoTimelines(root) {
-  const autoLists = root.querySelectorAll?.('[data-og-timeline-auto]:not([data-og-timeline-ready])') ?? [];
-  for (const el of autoLists) {
     el.setAttribute('data-og-timeline-ready', '');
     const rows = [...el.querySelectorAll('.og-timeline__item')].map((item) => ({
       item,
       marker: item.querySelector('.og-timeline__marker'),
     }));
-    if (!rows.length) continue;
-
     if (reducedMotion()) {
-      el.style.setProperty('--og-timeline-progress', '1');
+      // No movement: show every marker reached and the line full.
+      setTimelineProgress(el, 1);
       rows.forEach(({ item }) => item.setAttribute('data-reached', ''));
       continue;
     }
-
-    const rawMs = Number(el.getAttribute('data-og-timeline-auto') || 2600);
-    const intervalMs = Math.max(800, Number.isFinite(rawMs) ? rawMs : 2600);
-    let idx = Math.max(
-      0,
-      rows.findIndex((r) => r.item.getAttribute('aria-current') === 'step'),
-    );
-    let visible = typeof IntersectionObserver === 'undefined';
-    let paused = false;
-
-    const isHorizontalMode = () => el.classList.contains('og-timeline--horizontal') && innerWidth >= 768;
-
-    const applyStep = (nextIdx) => {
-      idx = ((nextIdx % rows.length) + rows.length) % rows.length;
-      rows.forEach(({ item }, i) => {
-        if (i === idx) item.setAttribute('aria-current', 'step');
-        else item.removeAttribute('aria-current');
-        item.toggleAttribute('data-reached', i <= idx);
-      });
-
-      const listBox = el.getBoundingClientRect();
-      const markerBox = rows[idx]?.marker?.getBoundingClientRect();
-      let ratio = 1;
-      if (idx < rows.length - 1 && markerBox && listBox.width > 0 && listBox.height > 0) {
-        ratio = isHorizontalMode()
-          ? (markerBox.left - listBox.left + markerBox.width / 2) / listBox.width
-          : (markerBox.top - listBox.top + markerBox.height / 2) / listBox.height;
-      }
-      el.style.setProperty('--og-timeline-progress', Math.min(1, Math.max(0, ratio)).toFixed(4));
-    };
-
-    const updateFromScroll = () => {
-      if (!el.isConnected) return;
-      if (isHorizontalMode()) return;
-      const box = el.getBoundingClientRect();
-      if (box.height <= 0) return;
-      const line = innerHeight * 0.55;
-      const progress = Math.min(1, Math.max(0, (line - box.top) / box.height));
-      el.style.setProperty('--og-timeline-progress', progress.toFixed(4));
-
-      let activeIdx = 0;
-      rows.forEach(({ item, marker }, i) => {
-        const m = marker?.getBoundingClientRect();
-        const reached = !!m && m.top + m.height / 2 <= line;
-        item.toggleAttribute('data-reached', reached);
-        if (reached) activeIdx = i;
-      });
-      idx = activeIdx;
-      rows.forEach(({ item }, i) => {
-        if (i === activeIdx) item.setAttribute('aria-current', 'step');
-        else item.removeAttribute('aria-current');
-      });
-    };
-
-    if (isHorizontalMode()) applyStep(idx);
-    else updateFromScroll();
-
-    let observer = null;
-    if (typeof IntersectionObserver !== 'undefined') {
-      observer = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            visible = entry.isIntersecting;
-          }
-        },
-        { threshold: 0.25 },
-      );
-      observer.observe(el);
-    }
-
-    let scrollFrame = 0;
-    const onScrollOrResize = () => {
-      if (!el.isConnected) {
-        removeEventListener('scroll', onScrollOrResize);
-        removeEventListener('resize', onScrollOrResize);
-        return;
-      }
-      if (isHorizontalMode()) {
-        applyStep(idx);
-        return;
-      }
-      scrollFrame ||= requestAnimationFrame(() => {
-        scrollFrame = 0;
-        updateFromScroll();
-      });
-    };
-    addEventListener('scroll', onScrollOrResize, { passive: true });
-    addEventListener('resize', onScrollOrResize, { passive: true });
-
-    const timer = setInterval(() => {
-      if (!el.isConnected) {
-        clearInterval(timer);
-        observer?.disconnect();
-        removeEventListener('scroll', onScrollOrResize);
-        removeEventListener('resize', onScrollOrResize);
-        return;
-      }
-      if (!isHorizontalMode() || !visible || paused) return;
-      applyStep(idx + 1);
-    }, intervalMs);
-
-    el.addEventListener('pointerenter', () => {
-      paused = true;
-    });
-    el.addEventListener('pointerleave', () => {
-      if (!el.matches(':focus-within')) paused = false;
-    });
-    el.addEventListener('focusin', () => {
-      paused = true;
-    });
-    el.addEventListener('focusout', (e) => {
-      if (!e.relatedTarget || !el.contains(e.relatedTarget)) paused = false;
-    });
-    el.addEventListener('click', (e) => {
-      const target = e.target instanceof Element ? e.target.closest('.og-timeline__item') : null;
-      if (!target) return;
-      const clickedIdx = rows.findIndex((r) => r.item === target);
-      if (clickedIdx >= 0) applyStep(clickedIdx);
-    });
+    if (!timelines.size) on(window, 'scroll resize', queueTimelines, { passive: true });
+    const state = { rows, auto: !el.hasAttribute('data-og-timeline-progress') && rows.length > 0, current: 0 };
+    timelines.set(el, state);
+    if (state.auto) startAutoTimeline(el, state);
   }
+  if (timelines.size) queueTimelines();
+}
+
+/** Horizontal lists step on a timer. On small screens they stack, and follow the scroll like the others. */
+const isHorizontal = (el) => el.classList.contains('og-timeline--horizontal') && innerWidth >= 768;
+
+function setTimelineProgress(el, ratio) {
+  el.style.setProperty('--og-timeline-progress', Math.min(1, Math.max(0, ratio)).toFixed(4));
+}
+
+function setCurrentStep(state, index) {
+  state.current = index;
+  state.rows.forEach(({ item }, i) => {
+    if (i === index) item.setAttribute('aria-current', 'step');
+    else item.removeAttribute('aria-current');
+  });
+}
+
+function showStep(el, state, index = state.current) {
+  const { rows } = state;
+  setCurrentStep(state, index % rows.length);
+  rows.forEach(({ item }, i) => item.toggleAttribute('data-reached', i <= state.current));
+
+  const list = el.getBoundingClientRect();
+  const marker = rows[state.current].marker?.getBoundingClientRect();
+  let ratio = 1;
+  if (state.current < rows.length - 1 && marker && list.width && list.height) {
+    ratio = isHorizontal(el)
+      ? (marker.left - list.left + marker.width / 2) / list.width
+      : (marker.top - list.top + marker.height / 2) / list.height;
+  }
+  setTimelineProgress(el, ratio);
+}
+
+function startAutoTimeline(el, state) {
+  const { rows } = state;
+  state.current = Math.max(
+    0,
+    rows.findIndex(({ item }) => item.getAttribute('aria-current') === 'step'),
+  );
+  let paused = false;
+  let visible = typeof IntersectionObserver === 'undefined';
+  if (!visible) {
+    new IntersectionObserver((entries) => (visible = entries.at(-1).isIntersecting), { threshold: 0.25 }).observe(el);
+  }
+
+  const ms = Number(el.getAttribute('data-og-timeline-auto') || 2600);
+  const timer = setInterval(
+    () => {
+      if (!el.isConnected) clearInterval(timer);
+      else if (isHorizontal(el) && visible && !paused) showStep(el, state, state.current + 1);
+    },
+    Math.max(800, Number.isFinite(ms) ? ms : 2600),
+  );
+
+  on(el, 'pointerenter focusin', () => (paused = true));
+  on(el, 'pointerleave', () => (paused = el.matches(':focus-within')));
+  on(el, 'focusout', (e) => (paused &&= el.contains(e.relatedTarget)));
+  on(el, 'click', (e) => {
+    const clicked = closest(e, '.og-timeline__item');
+    const index = rows.findIndex(({ item }) => item === clicked);
+    if (index >= 0) showStep(el, state, index);
+  });
 }
 
 function queueTimelines() {
@@ -952,21 +810,29 @@ function queueTimelines() {
 
 function updateTimelines() {
   timelineFrame = 0;
-  // The "reading line" is the middle of the screen: what is above it has been passed.
-  const line = innerHeight / 2;
-  for (const [el, rows] of timelines) {
+  for (const [el, state] of timelines) {
     if (!el.isConnected) {
       timelines.delete(el);
       continue;
     }
-    const box = el.getBoundingClientRect();
-    if (box.bottom < -200 || box.top > innerHeight + 200) continue; // far off screen
-    const progress = Math.min(1, Math.max(0, (line - box.top) / box.height));
-    el.style.setProperty('--og-timeline-progress', progress.toFixed(4));
-    for (const { item, marker } of rows) {
-      const m = marker?.getBoundingClientRect();
-      item.toggleAttribute('data-reached', !!m && m.top + m.height / 2 <= line);
+    if (state.auto && isHorizontal(el)) {
+      showStep(el, state);
+      continue;
     }
+    const box = el.getBoundingClientRect();
+    // Nothing to see: hidden, or far off screen.
+    if (state.auto ? !box.height : box.bottom < -200 || box.top > innerHeight + 200) continue;
+    // The "reading line" is about the middle of the screen: what is above it has been passed.
+    const line = innerHeight * (state.auto ? 0.55 : 0.5);
+    setTimelineProgress(el, (line - box.top) / box.height);
+    let last = 0;
+    state.rows.forEach(({ item, marker }, i) => {
+      const m = marker?.getBoundingClientRect();
+      const reached = !!m && m.top + m.height / 2 <= line;
+      item.toggleAttribute('data-reached', reached);
+      if (reached) last = i;
+    });
+    if (state.auto) setCurrentStep(state, last);
   }
 }
 
@@ -1030,7 +896,7 @@ function onLinkPreviewMove(event) {
   if (event.type === 'pointermove' && event.pointerType !== 'mouse') return;
   const link = target.closest('.og-link-preview');
   const card = link?.querySelector('.og-link-preview__card');
-  if (!link || !card) return;
+  if (!card) return;
 
   const box = link.getBoundingClientRect();
   const width = card.offsetWidth;
@@ -1053,7 +919,7 @@ function onLinkPreviewMove(event) {
 let region = null;
 
 function toastRegion() {
-  if (!region || !region.isConnected) {
+  if (!region?.isConnected) {
     region = document.createElement('ol');
     region.className = 'og-toast-region';
     region.setAttribute('aria-live', 'polite');
@@ -1076,49 +942,38 @@ export function ogToast(title, options = {}) {
   toast.className = `og-toast${variant ? ` og-toast--${variant}` : ''}`;
   if (variant === 'danger') toast.setAttribute('role', 'alert');
 
+  // A toast takes the theme, mode, density and accent of the part of the page it came from.
+  // It sits on the body, so what <html> sets reaches it anyway.
   const origin = source ?? lastInteraction ?? document.activeElement;
-  const rootEl = document.documentElement;
-  const themeHost = origin instanceof Element ? origin.closest('[data-og-theme]') : null;
-  const modeHost = origin instanceof Element ? origin.closest('[data-og-mode]') : null;
-  const densityHost = origin instanceof Element ? origin.closest('[data-og-density]') : null;
-  const scopedTheme = themeHost && themeHost !== rootEl ? themeHost.getAttribute('data-og-theme') : null;
-  const scopedMode = modeHost && modeHost !== rootEl ? modeHost.getAttribute('data-og-mode') : null;
-
-  const resolvedTheme = theme ?? scopedTheme;
-  const resolvedMode = mode && mode !== 'auto' ? mode : scopedMode;
-  if (resolvedTheme) toast.setAttribute('data-og-theme', resolvedTheme);
-  if (resolvedMode) toast.setAttribute('data-og-mode', resolvedMode);
-  if (densityHost && densityHost !== rootEl) {
-    const d = densityHost.getAttribute('data-og-density');
-    if (d) toast.setAttribute('data-og-density', d);
+  const scope = (selector) => {
+    const host = origin instanceof Element ? origin.closest(selector) : null;
+    return host === document.documentElement ? null : host;
+  };
+  for (const [name, own] of [
+    ['data-og-theme', theme],
+    ['data-og-mode', mode === 'auto' ? null : mode],
+    ['data-og-density'],
+  ]) {
+    const value = own ?? scope(`[${name}]`)?.getAttribute(name);
+    if (value) toast.setAttribute(name, value);
   }
-  if (origin instanceof Element) {
-    const accentHost = origin.closest('[style*="--og-accent"]');
-    if (accentHost && accentHost !== rootEl) {
-      const accent = accentHost.style.getPropertyValue('--og-accent');
-      const contrast = accentHost.style.getPropertyValue('--og-accent-contrast');
-      if (accent) toast.style.setProperty('--og-accent', accent);
-      if (contrast) toast.style.setProperty('--og-accent-contrast', contrast);
-    }
+  const accentHost = scope('[style*="--og-accent"]');
+  for (const name of ['--og-accent', '--og-accent-contrast']) {
+    if (accentHost) toast.style.setProperty(name, accentHost.style.getPropertyValue(name));
   }
 
-  const titleEl = document.createElement('div');
-  titleEl.className = 'og-toast__title';
-  titleEl.textContent = title;
-  toast.append(titleEl);
-
-  if (description) {
-    const desc = document.createElement('div');
-    desc.className = 'og-toast__description';
-    desc.textContent = description;
-    toast.append(desc);
-  }
-
-  const close = document.createElement('button');
-  close.className = 'og-toast__close';
+  const add = (tag, part, text) => {
+    const el = document.createElement(tag);
+    el.className = `og-toast__${part}`;
+    el.textContent = text;
+    toast.append(el);
+    return el;
+  };
+  add('div', 'title', title);
+  if (description) add('div', 'description', description);
+  const close = add('button', 'close', '');
   close.type = 'button';
   close.setAttribute('aria-label', 'Dismiss');
-  toast.append(close);
 
   let timer;
   const dismiss = () => {
@@ -1127,16 +982,14 @@ export function ogToast(title, options = {}) {
     const ms = parseFloat(getComputedStyle(toast).transitionDuration) * 1000 || 0;
     setTimeout(() => toast.remove(), ms + 20);
   };
-  close.addEventListener('click', dismiss);
+  on(close, 'click', dismiss);
 
   // Pause while hovered or focused, so people can read it.
   const start = () => {
     if (duration > 0) timer = setTimeout(dismiss, duration);
   };
-  toast.addEventListener('mouseenter', () => clearTimeout(timer));
-  toast.addEventListener('mouseleave', start);
-  toast.addEventListener('focusin', () => clearTimeout(timer));
-  toast.addEventListener('focusout', start);
+  on(toast, 'mouseenter focusin', () => clearTimeout(timer));
+  on(toast, 'mouseleave focusout', start);
 
   toastRegion().append(toast);
   start();

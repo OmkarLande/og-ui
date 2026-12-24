@@ -56,6 +56,40 @@ $accent-text: color-mix(in oklab, var(--og-color-accent) 55%, var(--og-color-tex
   }
 }
 
+// Colour modifiers for components that draw with --_c: --accent, --success, --warning and --danger.
+@mixin status-colors {
+  @each $name in accent, success, warning, danger {
+    &--#{$name} {
+      --_c: var(--og-color-#{$name});
+    }
+  }
+}
+
+// The same from the theme palette: --1 … --6.
+@mixin palette-colors {
+  @for $i from 1 through 6 {
+    &--#{$i} {
+      --_c: var(--og-palette-#{$i});
+    }
+  }
+}
+
+// Palette tints for cards: --tint-1 … --tint-6. Subtle in most themes, a full colour fill in brutalism
+// (the theme's tintStrength decides).
+@mixin tints {
+  @for $i from 1 through 6 {
+    &--tint-#{$i} {
+      background: color-mix(
+        in oklab,
+        var(--og-palette-#{$i}) var(--og-tint-strength),
+        var(--og-surface-raised-fill)
+      );
+      --og-color-text-muted: color-mix(in oklab, var(--og-color-on-tint) 72%, transparent);
+      color: var(--og-color-on-tint);
+    }
+  }
+}
+
 // Icons as masks, so they take the current text colour in every theme.
 $icon-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 $icon-dash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8h8' stroke='black' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");
@@ -66,14 +100,17 @@ $icon-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' 
 $icon-upload: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 10.5V2.5M4.5 6L8 2.5 11.5 6M2.5 11.5v1A1.5 1.5 0 0 0 4 14h8a1.5 1.5 0 0 0 1.5-1.5v-1' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 $icon-eye: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1.5 8s2.5-4.5 6.5-4.5S14.5 8 14.5 8s-2.5 4.5-6.5 4.5S1.5 8 1.5 8z' fill='none' stroke='black' stroke-width='1.6' stroke-linejoin='round'/%3E%3Ccircle cx='8' cy='8' r='1.75' fill='black'/%3E%3C/svg%3E");
 
+// The mask reads --_icon, so a state can swap the icon by setting that alone.
 @mixin icon($mask, $size: 1rem) {
+  --_icon: #{$mask};
+
   content: '';
   display: inline-block;
   width: $size;
   height: $size;
   background: currentColor;
-  -webkit-mask: $mask center / contain no-repeat;
-  mask: $mask center / contain no-repeat;
+  -webkit-mask: var(--_icon) center / contain no-repeat;
+  mask: var(--_icon) center / contain no-repeat;
 }
 
 // Fade + lift in, for things that appear (popovers, dialogs, toasts).

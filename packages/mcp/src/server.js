@@ -3,21 +3,18 @@
 import { createRequire } from 'node:module';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
-import { createInstaller, loadItem, readIndex } from '@og-ui/cli/lib/registry.js';
+import { createInstaller, isComponent, isTheme, loadItem, nameOf, readIndex } from '@og-ui/cli/lib/registry.js';
 
 const json = (value) => ({ content: [{ type: 'text', text: JSON.stringify(value, null, 2) }] });
 const fail = (message) => ({ content: [{ type: 'text', text: message }], isError: true });
 const read = { readOnlyHint: true, openWorldHint: false };
-
-const isComponent = (i) => i.type === 'registry:component' && !i.name.endsWith('-react');
-const isTheme = (i) => i.name.startsWith('theme-') && !i.name.endsWith('-react');
 
 /** An alias item (menu) has no files of its own: follow it to the component that styles it. */
 function resolveComponent(name) {
   const item = loadItem(name);
   if (!item || !isComponent(item)) return null;
   if (item.files.length === 0 && item.registryDependencies?.length === 1) {
-    const target = item.registryDependencies[0].split('/').pop().replace(/\.json$/, '');
+    const target = nameOf(item.registryDependencies[0]);
     return { item: loadItem(target), aliasOf: target };
   }
   return { item };
@@ -150,9 +147,8 @@ export function createServer({ remote = false } = {}) {
     },
     async ({ names, react, theme, cwd, overwrite }) => {
       const log = [];
-      let installer;
       try {
-        installer = createInstaller({ cwd, overwrite: !!overwrite, log: (l) => log.push(l.trim()) });
+        const installer = createInstaller({ cwd, overwrite: !!overwrite, log: (l) => log.push(l.trim()) });
         const missing = [];
         for (const name of names) {
           const item = react && loadItem(`${name}-react`) ? `${name}-react` : name;
