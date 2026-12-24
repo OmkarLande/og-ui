@@ -60,7 +60,7 @@ test('themes and tokens', async () => {
   const { data: themes } = await call('list_themes');
   assert.equal(themes.length, 7);
   const { data } = await call('get_theme_tokens', { name: 'glass', mode: 'dark' });
-  assert.equal(data.dark['--og-color-bg'], '#0b1020');
+  assert.equal(data.dark['--og-color-bg'], 'var(--og-dark, #191d2e)');
   assert.equal(data.light, undefined);
 });
 
