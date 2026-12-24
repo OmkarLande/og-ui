@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { OgBrandMark } from './brand-mark';
+import { ModeSwitch } from './site-mode';
 
 export function HomeNav() {
   const [open, setOpen] = useState(false);
@@ -54,6 +55,7 @@ export function HomeNav() {
             <a className="h-btn h-btn--primary h-btn--sm" href="/docs/installation/">
               Install OG UI
             </a>
+            <ModeSwitch />
             <button
               type="button"
               className="h-nav__toggle"
@@ -72,8 +74,6 @@ export function HomeNav() {
       <dialog
         ref={dialogRef}
         className="og-dialog og-drawer h-drawer"
-        data-og-theme="clean"
-        data-og-mode="dark"
         aria-label="Mobile navigation"
         onClose={() => setOpen(false)}
         onClick={(e) => {

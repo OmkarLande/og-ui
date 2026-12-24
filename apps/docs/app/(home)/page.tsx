@@ -26,7 +26,7 @@ const heroFrameworks: { id: string; name: string; icon: string | null; badgeClas
   { id: 'vue', name: 'Vue', icon: '/assets/icons/vue.svg' },
   { id: 'angular', name: 'Angular', icon: '/assets/icons/angular.svg' },
   { id: 'svelte', name: 'Svelte', icon: '/assets/icons/svelte.svg' },
-  { id: 'astro', name: 'Astro', icon: '/assets/icons/astro.svg' },
+  { id: 'astro', name: 'Astro', icon: '/assets/icons/astro.svg', badgeClass: 'is-ink' },
 ];
 
 const agentLogos = [
@@ -41,7 +41,7 @@ const agentLogos = [
 const faq: [string, string][] = [
   [
     'Does OG UI require Tailwind CSS or a heavy runtime?',
-    'No. Every component is powered by pure CSS custom properties plus an optional 3 KB progressive enhancement script. Load two stylesheets from npm or the CLI and ship zero runtime style overhead.',
+    'No. Every component is powered by pure CSS custom properties plus an optional 7 KB progressive enhancement script. Load two stylesheets from npm or the CLI and ship zero runtime style overhead.',
   ],
   [
     'Does it ship standalone React components like shadcn?',
@@ -193,7 +193,7 @@ export default function Home() {
                 <p className="figure-desc">colour pairs verified for WCAG 2.2 AA contrast</p>
               </div>
               <div>
-                <p className="figure-stat" data-gsap-count="3" data-gsap-suffix=" KB">3 KB</p>
+                <p className="figure-stat" data-gsap-count="7" data-gsap-suffix=" KB">7 KB</p>
                 <p className="figure-desc">gzipped progressive script; the rest is pure CSS</p>
               </div>
               <NpmDownloadsStat />
@@ -344,7 +344,7 @@ export default function Home() {
                       <span className="mo-mini__sub">420 pairs</span>
                     </article>
                     <article className="og-card og-bento__item og-spotlight og-card--tint-4">
-                      <h4 className="og-card__title">3 KB</h4>
+                      <h4 className="og-card__title">7 KB</h4>
                       <span className="mo-mini__sub">gzip JS</span>
                     </article>
                   </div>
@@ -419,12 +419,7 @@ export default function Home() {
               </div>
             </div>
 
-            <div
-              className="install-live og-live"
-              data-og-theme="clean"
-              data-og-mode="dark"
-              style={{ ['--og-accent' as string]: '#fafafa', ['--og-accent-contrast' as string]: '#09090b' }}
-            >
+            <div className="install-live">
               <ol className="og-timeline og-timeline--horizontal install-timeline" data-og-timeline-auto="2600">
                 <li className="og-timeline__item" aria-current="step" data-gsap="reveal">
                   <span className="og-timeline__marker" aria-hidden="true" />

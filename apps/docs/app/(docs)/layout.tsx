@@ -4,11 +4,14 @@ import Link from 'next/link';
 import { Geist, Geist_Mono, Nunito, Space_Grotesk } from 'next/font/google';
 import '@og-ui/tokens/themes.css';
 import '@og-ui/core/og-ui.css';
+import '../site.css';
 import '../docs.css';
 import { OgBrandMark } from '../../components/brand-mark';
 import { FrameworkProvider } from '../../components/framework-context';
+import { ModeScript } from '../../components/mode-script';
 import { OgInit } from '../../components/og-init';
 import { Search } from '../../components/search';
+import { ModeSwitch } from '../../components/site-mode';
 import { PreviewThemeProvider } from '../../components/theme-context';
 
 const sans = Geist({ subsets: ['latin'], variable: '--d-font-sans', display: 'swap' });
@@ -33,15 +36,19 @@ export const metadata: Metadata = {
   alternates: { types: { 'text/plain': '/llms.txt' } },
 };
 
-export const viewport: Viewport = { themeColor: '#09090b' };
+export const viewport: Viewport = { themeColor: '#faf9f6' };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
+      data-og-mode="light"
       className={`${sans.variable} ${mono.variable} ${nunito.variable} ${grotesk.variable}`}
       suppressHydrationWarning
     >
+      <head>
+        <ModeScript />
+      </head>
       <body className="d-body" suppressHydrationWarning>
         <a className="d-skip" href="#main">
           Skip to content
@@ -64,6 +71,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                     <Link href="/docs/theming/">Theming</Link>
                   </nav>
                   <Search />
+                  <ModeSwitch />
                 </div>
               </div>
             </header>

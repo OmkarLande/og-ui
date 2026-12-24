@@ -1,6 +1,6 @@
 # @og-ui/tokens
 
-Theme contract (`v1.0.0`) and built-in design themes for [OG UI](https://ui.ogom.in), compiled to CSS custom properties and JSON.
+Theme contract (`v1.2.0`) and built-in design themes for [OG UI](https://ui.ogom.in), compiled to CSS custom properties and JSON.
 
 Switch between seven distinct design systems with one HTML attribute and zero component code changes.
 
@@ -44,6 +44,7 @@ Available theme files:
 - `data-og-mode="light" | "dark"`: Forces a colour mode; omit to follow `prefers-color-scheme`.
 - `data-og-density="comfortable" | "compact"`: Controls spacing and control heights.
 - `--og-accent` / `--og-accent-contrast`: Re-tints any theme with your brand colour.
+- `--og-light` / `--og-dark`: Your own page colour for light and dark mode. Surfaces follow it; keep `--og-light` light and `--og-dark` dark so text stays readable.
 
 ## Exports
 

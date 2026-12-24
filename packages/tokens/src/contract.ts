@@ -11,13 +11,16 @@
  * a token needs a 2.0 release after a deprecation period.
  */
 
-/** Version of the theme contract. Minor: tokens added. Major: tokens removed or renamed. */
-export const CONTRACT_VERSION = '1.1.0';
+/** Version of the theme contract. Minor: tokens or user inputs added. Major: tokens removed or renamed. */
+export const CONTRACT_VERSION = '1.2.0';
 
 /** Any valid CSS value for the property it is used in. */
 export type Css = string;
 
-/** Colour roles. Values can use `var(--og-accent)` so users can re-tint any theme. */
+/**
+ * Colour roles. Values can use `var(--og-accent)` so users can re-tint any theme, and
+ * `var(--og-light)` / `var(--og-dark)` so they can choose the page colour of each mode.
+ */
 export interface ColorTokens {
   /** Page background colour. */
   bg: Css;

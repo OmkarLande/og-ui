@@ -1,21 +1,16 @@
-
 :root {
-  --h-bg: #09090b;
-  --h-surface: #111114;
-  --h-surface-2: #18181b;
-  --h-code: #0c0c0f;
-  --h-border: rgba(255, 255, 255, 0.08);
-  --h-border-strong: rgba(255, 255, 255, 0.16);
-  --h-text: #fafafa;
-  --h-muted: #a1a1aa;
-  --h-subtle: #85858f;
-  --h-brand: #fafafa;
-  --h-brand-hover: #e4e4e7;
-  --h-brand-light: #d4d4d8;
-  --h-brand-ink: #09090b;
-  --h-accent: #fafafa;
-  --h-accent-ink: #09090b;
-  --h-emerald: #34d399;
+  --h-bg: var(--d-bg);
+  --h-surface: var(--d-raised);
+  --h-surface-2: var(--d-raised-2);
+  --h-code: var(--d-code);
+  --h-border: var(--d-border);
+  --h-border-strong: var(--d-border-strong);
+  --h-text: var(--d-text);
+  --h-muted: var(--d-muted);
+  --h-subtle: var(--d-subtle);
+  --h-soft: var(--d-soft);
+  --h-emerald: var(--d-emerald);
+  --h-shadow: var(--d-shadow);
   --h-header-h: 64px;
   --h-ease: cubic-bezier(0.2, 0, 0, 1);
   --h-font-sans: var(--font-geist), 'Geist', system-ui, -apple-system, sans-serif;
@@ -23,8 +18,6 @@
 }
 
 html:root {
-  background: var(--h-bg);
-  color-scheme: dark;
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--h-header-h) + 24px);
 }
@@ -59,23 +52,12 @@ html:root {
 }
 
 .h-body :focus-visible {
-  outline: 2px solid var(--h-brand-light);
+  outline: 2px solid var(--h-soft);
   outline-offset: 2px;
 }
 
 .h-body code {
   font-family: var(--h-font-mono);
-}
-
-/* Theme fonts for embedded live OG UI previews */
-[data-og-theme='clay'] {
-  --og-font: var(--d-font-nunito), Nunito, ui-rounded, ui-sans-serif, system-ui, sans-serif;
-  --og-font-display: var(--d-font-nunito), Nunito, ui-rounded, ui-sans-serif, system-ui, sans-serif;
-}
-
-[data-og-theme='brutal'] {
-  --og-font: var(--d-font-grotesk), 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
-  --og-font-display: var(--d-font-grotesk), 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
 }
 
 .og-live {
@@ -100,8 +82,8 @@ html:root {
   z-index: 100;
   padding: 0.5rem 0.875rem;
   border-radius: 8px;
-  background: var(--h-accent);
-  color: var(--h-accent-ink);
+  background: var(--h-text);
+  color: var(--h-bg);
   font-weight: 600;
   text-decoration: none;
 }
@@ -152,12 +134,6 @@ html:root {
   color: var(--h-muted);
 }
 
-.h-logo__mark {
-  width: 22px;
-  height: 22px;
-  background: url('/favicon.svg') center / contain no-repeat;
-}
-
 .h-nav__links {
   display: flex;
   align-items: center;
@@ -181,7 +157,7 @@ html:root {
 .h-nav__links a:hover,
 .h-nav__doclink:hover {
   color: var(--h-text);
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--d-hover);
 }
 
 .h-nav__actions {
@@ -233,7 +209,7 @@ html:root {
 }
 
 .h-drawer__links a:hover {
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--d-hover);
 }
 
 /* Buttons ------------------------------------------------------------------ */
@@ -267,7 +243,7 @@ html:root {
 
 .h-btn:hover {
   background: var(--h-surface-2);
-  border-color: rgba(255, 255, 255, 0.26);
+  border-color: color-mix(in oklab, var(--h-text) 28%, transparent);
 }
 
 .h-btn:active {
@@ -275,23 +251,20 @@ html:root {
 }
 
 .h-btn--primary {
-  border-color: rgba(255, 255, 255, 0.9);
-  background: var(--h-brand);
-  color: var(--h-brand-ink);
+  border-color: var(--h-text);
+  background: var(--h-text);
+  color: var(--h-bg);
   font-weight: 600;
-  box-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.4),
-    0 8px 20px -10px rgba(255, 255, 255, 0.22);
+  box-shadow: 0 8px 20px -10px var(--h-shadow);
 }
 
 .h-btn--primary:hover {
-  background: var(--h-brand-hover);
-  border-color: #ffffff;
-  color: var(--h-brand-ink);
+  background: color-mix(in oklab, var(--h-text) 86%, var(--h-bg));
+  color: var(--h-bg);
 }
 
 .h-btn--secondary {
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--d-hover);
   border-color: var(--h-border);
 }
 
@@ -323,7 +296,7 @@ html:root {
   border-bottom: 1px solid var(--h-border);
   background-color: var(--h-bg);
   background-image:
-    radial-gradient(ellipse 55% 45% at 22% -8%, rgba(255, 255, 255, 0.06), transparent 68%);
+    radial-gradient(ellipse 30% 45% at 22% -8%, var(--d-hover), transparent 68%);
 }
 
 .h-hero__inner {
@@ -345,7 +318,7 @@ html:root {
   padding: 0.3125rem 0.75rem;
   border: 1px solid var(--h-border);
   border-radius: 999px;
-  background: rgba(17, 17, 20, 0.9);
+  background: var(--h-surface);
   color: var(--h-muted);
   font-size: 0.75rem;
   font-weight: 500;
@@ -357,7 +330,7 @@ html:root {
   height: 6px;
   border-radius: 50%;
   background: var(--h-emerald);
-  box-shadow: 0 0 8px rgba(52, 211, 153, 0.5);
+  box-shadow: 0 0 8px color-mix(in oklab, var(--h-emerald) 50%, transparent);
 }
 
 .h-hero h1 {
@@ -420,7 +393,7 @@ html:root {
 
 .hw-pill:hover {
   color: var(--h-text);
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--d-hover);
 }
 
 .h-hero__frameworks {
@@ -464,8 +437,8 @@ html:root {
   background: linear-gradient(
     90deg,
     var(--h-bg) 0%,
-    rgba(9, 9, 11, 0.94) 16%,
-    rgba(9, 9, 11, 0.56) 36%,
+    color-mix(in oklab, var(--h-bg) 94%, transparent) 16%,
+    color-mix(in oklab, var(--h-bg) 56%, transparent) 36%,
     transparent 62%
   );
 }
@@ -532,17 +505,17 @@ html:root {
 
 .hw-tile {
   display: block;
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  border: 1px solid var(--h-border);
   border-radius: 14px;
-  background: #111114;
+  background: var(--h-surface);
   padding: 6px;
   text-decoration: none;
-  box-shadow: 0 20px 44px -24px rgba(0, 0, 0, 0.85);
+  box-shadow: 0 20px 44px -24px var(--h-shadow);
   transition: border-color 160ms var(--h-ease), transform 180ms var(--h-ease);
 }
 
 .hw-tile:hover {
-  border-color: rgba(255, 255, 255, 0.24);
+  border-color: color-mix(in oklab, var(--h-text) 28%, transparent);
   transform: translateY(-2px);
 }
 
@@ -574,9 +547,9 @@ html:root {
 .hw-tile__theme {
   flex: none;
   padding: 2px 7px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--h-border);
   border-radius: 6px;
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--d-hover);
   color: var(--h-muted);
   font-family: var(--h-font-mono);
   font-size: 0.65rem;
@@ -788,7 +761,7 @@ html:root {
 }
 
 .h-section--alt {
-  background: rgba(17, 17, 20, 0.42);
+  background: color-mix(in oklab, var(--h-text) 2.5%, var(--h-bg));
 }
 
 .h-sec-head {
@@ -806,7 +779,7 @@ html:root {
 
 .h-eyebrow {
   margin: 0 0 0.625rem;
-  color: var(--h-brand-light);
+  color: var(--h-soft);
   font-family: var(--h-font-mono);
   font-size: 0.75rem;
   font-weight: 500;
@@ -837,7 +810,7 @@ html:root {
   border-radius: 16px;
   background: var(--h-surface);
   overflow: hidden;
-  box-shadow: 0 28px 64px -28px rgba(0, 0, 0, 0.75);
+  box-shadow: 0 28px 64px -28px var(--h-shadow);
 }
 
 .app--showcase {
@@ -1296,7 +1269,7 @@ html:root {
   height: 8px;
   border-radius: 50%;
   background: var(--h-emerald);
-  box-shadow: 0 0 10px rgba(52, 211, 153, 0.7);
+  box-shadow: 0 0 10px color-mix(in oklab, var(--h-emerald) 60%, transparent);
 }
 
 .figure-link {
@@ -1414,7 +1387,7 @@ html:root {
 
 .fw-tab:hover {
   color: var(--h-text);
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--d-hover);
 }
 
 .fw-tab[aria-selected='true'] {
@@ -1430,7 +1403,7 @@ html:root {
 
 .fw-tab__icon--next {
   border-radius: 50%;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
+  box-shadow: 0 0 0 1px var(--h-border-strong);
 }
 
 .fw-copy {
@@ -1449,7 +1422,7 @@ html:root {
 
 .fw-copy:hover {
   color: var(--h-text);
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--d-hover);
 }
 
 .fw-showcase__code {
@@ -1464,7 +1437,7 @@ html:root {
   font-family: var(--h-font-mono);
   font-size: 0.8125rem;
   line-height: 1.7;
-  color: #e4e4e7;
+  color: var(--h-text);
   overflow-x: auto;
 }
 
@@ -1486,20 +1459,10 @@ html:root {
   width: 1.5rem;
   margin-left: -2.5rem;
   margin-right: 1rem;
-  color: #52525b;
+  color: color-mix(in oklab, var(--h-text) 40%, transparent);
   text-align: right;
   user-select: none;
 }
-
-.tk-comment { color: #71717a; font-style: italic; }
-.tk-string { color: #a7f3d0; }
-.tk-tag { color: #93c5fd; }
-.tk-attr { color: #c4b5fd; }
-.tk-keyword { color: #f9a8d4; }
-.tk-number { color: #fde68a; }
-.tk-fn { color: #7dd3fc; }
-.tk-prompt { color: #6ee7b7; }
-.tk-punct { color: #71717a; }
 
 /* #motion Staggered editorial collage - */
 
@@ -1507,8 +1470,8 @@ html:root {
   position: relative;
   overflow: hidden;
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    linear-gradient(to right, color-mix(in oklab, var(--h-text) 4%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--h-text) 4%, transparent) 1px, transparent 1px);
   background-size: 64px 64px;
 }
 
@@ -1598,7 +1561,7 @@ html:root {
 .collage-card {
   height: 100%;
   gap: 0.875rem;
-  box-shadow: 0 24px 56px -24px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 24px 56px -24px var(--h-shadow);
 }
 
 .collage-card h3 {
@@ -1787,28 +1750,6 @@ html:root {
   margin-top: 0.75rem;
 }
 
-.h-card {
-  display: grid;
-  gap: 1rem;
-  padding: 1.5rem;
-  border: 1px solid var(--h-border);
-  border-radius: 16px;
-  background: var(--h-surface);
-}
-
-.h-card h3 {
-  margin: 0;
-  font-size: 1.0625rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-}
-
-.h-card > p {
-  margin: 0;
-  color: var(--h-muted);
-  font-size: 0.875rem;
-}
-
 .og-bento.mo-mini {
   width: 100%;
   margin-top: auto;
@@ -1862,9 +1803,9 @@ html:root {
 /* #install Horizontal Timeline --------------------------------------------- */
 
 .install-live {
-  background: transparent !important;
-  background-image: none !important;
-  --og-color-bg: var(--h-bg);
+  background: none;
+  --og-color-accent: var(--h-text);
+  --og-color-accent-contrast: var(--h-bg);
 }
 
 .install-timeline {
@@ -1903,10 +1844,10 @@ html:root {
 }
 
 .install-timeline .og-timeline__item[aria-current='step'] .install-step-card {
-  border-color: rgba(255, 255, 255, 0.28);
+  border-color: color-mix(in oklab, var(--h-text) 30%, transparent);
   box-shadow:
-    0 20px 48px -24px rgba(0, 0, 0, 0.85),
-    0 0 0 1px rgba(255, 255, 255, 0.14);
+    0 20px 48px -24px var(--h-shadow),
+    0 0 0 1px var(--h-border-strong);
 }
 
 .install-step-card .og-timeline__title {
@@ -1941,7 +1882,7 @@ html:root {
   margin: 0;
   padding: 0.875rem 1rem;
   background: var(--h-code);
-  color: #e4e4e7;
+  color: var(--h-text);
   font-family: var(--h-font-mono);
   font-size: 0.8125rem;
   line-height: 1.65;
@@ -2042,14 +1983,8 @@ html:root {
   border: 1px solid var(--h-border-strong);
   border-radius: 14px;
   background: var(--h-surface);
-  box-shadow:
-    0 18px 40px -12px rgba(0, 0, 0, 0.85),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  box-shadow: 0 18px 40px -12px var(--h-shadow);
   animation: mcp-float 6s ease-in-out infinite;
-}
-
-.mcp-node img.is-ink {
-  filter: invert(1);
 }
 
 .mcp-node--1 { top: 2%; left: 48%; animation-delay: 0s; }

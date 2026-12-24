@@ -5,11 +5,11 @@ import { ThemeBar } from './theme-bar';
 import { usePreviewTheme } from './theme-context';
 
 const kebab = (s: string) => s.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`);
-const isColour = (v: string) => /^(#|rgb|hsl|color-mix|var\(--og-accent)/.test(v.trim());
+const isColour = (v: string) => /^(#|rgb|hsl|color-mix|var\(--og-(accent|light|dark))/.test(v.trim());
 
 /** Every CSS variable of the picked theme and mode, with a swatch for colours. */
 export function TokenTable() {
-  const { theme, mode } = usePreviewTheme();
+  const { theme, mode, light, dark } = usePreviewTheme();
   const t = themes.find((x) => x.name === theme) ?? themes[0]!;
   const m = t.modes[mode];
   const rows: [string, string][] = [
@@ -38,7 +38,10 @@ export function TokenTable() {
       <div className="d-sticky">
         <ThemeBar compact />
       </div>
-      <div className="d-tokens">
+      <div
+        className="d-tokens"
+        style={{ ['--og-light' as string]: light ?? undefined, ['--og-dark' as string]: dark ?? undefined }}
+      >
         <table>
           <thead>
             <tr>

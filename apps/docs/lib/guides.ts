@@ -83,7 +83,7 @@ export default function Page() {
 }
 \`\`\`
 
-\`OgThemeProvider\` starts the behaviours and lets any client component call \`useOgTheme()\` to switch theme, mode or density. The components forward refs, pass native props through and render on the server.
+\`OgThemeProvider\` starts the behaviours and lets any client component call \`useOgTheme()\` to switch theme, mode, density or the light and dark page colour. The components forward refs, pass native props through and render on the server.
 
 ### React (Vite)
 
@@ -271,6 +271,7 @@ Set attributes on \`<html>\` (or any element, to theme one section):
 - \`data-og-mode\`: light, dark, or leave it out to follow the system
 - \`data-og-density\`: comfortable (default) or compact
 - \`--og-accent\`: any colour re-tints every theme, e.g. \`style="--og-accent: #0ea5e9"\`
+- \`--og-light\` and \`--og-dark\`: your own page colour for each mode, e.g. \`style="--og-light: #f5f0e6; --og-dark: #1a1a2e"\`
 `;
 
 export const theming = `
@@ -290,6 +291,25 @@ A theme has a **feel**, shared by both modes, and a **light** and **dark** mode.
 
 Every field becomes a CSS variable: \`--og-color-text\`, \`--og-surface-raised-shadow\`, \`--og-radius-control\` and so on. The live table below shows every value for the theme you pick.
 
+## Choose your light and dark colour
+
+Every theme has a page colour for each mode. Clean uses an off-white, \`#faf9f6\`, and a soft dark, \`#1e1e1e\`. Set your own with two variables, on \`<html>\` or on any element that has its own \`data-og-theme\`:
+
+\`\`\`css
+:root {
+  --og-light: #f5f0e6; /* the page in light mode */
+  --og-dark: #1a1a2e;  /* the page in dark mode */
+}
+\`\`\`
+
+In React, pass them to the provider, or change them later with \`setLightColor\` and \`setDarkColor\` from \`useOgTheme()\`:
+
+\`\`\`tsx
+<OgThemeProvider lightColor="#f5f0e6" darkColor="#1a1a2e">
+\`\`\`
+
+Cards, inputs and overlays are mixed from the page colour, so they follow it in all seven themes. Text colours stay as they are: keep \`--og-light\` a light colour and \`--og-dark\` a dark one, or text stops being readable.
+
 ## Write your own theme
 
 A theme is one TypeScript file. \`defineTheme\` type-checks it against the contract, so a missing field is a compile error.
@@ -297,7 +317,9 @@ A theme is one TypeScript file. \`defineTheme\` type-checks it against the contr
 \`\`\`ts
 // packages/tokens/src/themes/paper.ts
 import { defineTheme } from '../contract.js';
-import { accent, accentContrast, divider, fonts, noGlow, palettes, scrim, status } from '../shared.js';
+import { accent, accentContrast, divider, fonts, lightPage, mix, noGlow, palettes, scrim, status } from '../shared.js';
+
+const light = lightPage('#fbf7ee'); // people can change it with --og-light
 
 export default defineTheme({
   name: 'paper',
@@ -319,7 +341,7 @@ export default defineTheme({
   modes: {
     light: {
       color: {
-        bg: '#fbf7ee', bgImage: 'none', bgSize: 'auto',
+        bg: light, bgImage: 'none', bgSize: 'auto',
         text: '#1c1917', onTint: '#1c1917', textMuted: '#57534e',
         divider, scrim,
         accent: accent('#b45309'), accentContrast: accentContrast('#ffffff'),
@@ -328,12 +350,12 @@ export default defineTheme({
       },
       effect: { glow: noGlow },
       surface: {
-        raised:  { bg: '#fffdf8', bgSolid: '#fffdf8', border: '#1c1917', shadow: 'none', backdrop: 'none', highlight: 'none' },
-        inset:   { bg: '#f5efe2', bgSolid: '#f5efe2', border: '#1c1917', shadow: 'none', backdrop: 'none', highlight: 'none' },
-        overlay: { bg: '#fffdf8', bgSolid: '#fffdf8', border: '#1c1917', shadow: '4px 4px 0 #1c1917', backdrop: 'none', highlight: 'none' },
+        raised:  { bg: mix(light, 40, '#ffffff'), bgSolid: mix(light, 40, '#ffffff'), border: '#1c1917', shadow: 'none', backdrop: 'none', highlight: 'none' },
+        inset:   { bg: light, bgSolid: light, border: '#1c1917', shadow: 'none', backdrop: 'none', highlight: 'none' },
+        overlay: { bg: mix(light, 40, '#ffffff'), bgSolid: mix(light, 40, '#ffffff'), border: '#1c1917', shadow: '4px 4px 0 #1c1917', backdrop: 'none', highlight: 'none' },
       },
     },
-    dark: { /* the same shape with dark values */ },
+    dark: { /* the same shape with dark values, from darkPage() */ },
   },
 });
 \`\`\`

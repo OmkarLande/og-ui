@@ -1,0 +1,113 @@
+/* Colours shared by the home page and the docs. The header switch sets data-og-mode on <html>;
+   only the [data-og-theme] preview frames pick their own theme and mode. */
+html:root {
+  --d-bg: #faf9f6;
+  --d-raised: #fdfdfb;
+  --d-raised-2: #f0eee9;
+  --d-code: #f4f2ee;
+  --d-text: #1e1e1e;
+  --d-muted: #63615c;
+  --d-subtle: #6d6b65;
+  --d-soft: #4a4843;
+  --d-emerald: #059669;
+  --d-shadow: rgb(40 36 28 / 0.22);
+  --d-tk-comment: #6d6b65;
+  --d-tk-string: #047857;
+  --d-tk-tag: #1d4ed8;
+  --d-tk-attr: #6d28d9;
+  --d-tk-keyword: #be185d;
+  --d-tk-number: #92400e;
+  --d-tk-fn: #0369a1;
+  --d-border: color-mix(in oklab, var(--d-text) 11%, transparent);
+  --d-border-strong: color-mix(in oklab, var(--d-text) 19%, transparent);
+  --d-hover: color-mix(in oklab, var(--d-text) 6%, transparent);
+  --d-selected: color-mix(in oklab, var(--d-text) 9%, transparent);
+  background: var(--d-bg);
+  color-scheme: light;
+}
+
+html:root[data-og-mode='dark'] {
+  --d-bg: #1e1e1e;
+  --d-raised: #262626;
+  --d-raised-2: #2e2e2e;
+  --d-code: #191919;
+  --d-text: #fafafa;
+  --d-muted: #a8a8ac;
+  --d-subtle: #97979c;
+  --d-soft: #d4d4d8;
+  --d-emerald: #34d399;
+  --d-shadow: rgb(0 0 0 / 0.6);
+  --d-tk-comment: #8f8f96;
+  --d-tk-string: #a7f3d0;
+  --d-tk-tag: #93c5fd;
+  --d-tk-attr: #c4b5fd;
+  --d-tk-keyword: #f9a8d4;
+  --d-tk-number: #fde68a;
+  --d-tk-fn: #7dd3fc;
+  color-scheme: dark;
+}
+
+/* Theme fonts loaded via next/font/google */
+[data-og-theme='clay'] {
+  --og-font: var(--d-font-nunito), Nunito, ui-rounded, ui-sans-serif, system-ui, sans-serif;
+  --og-font-display: var(--d-font-nunito), Nunito, ui-rounded, ui-sans-serif, system-ui, sans-serif;
+}
+
+[data-og-theme='brutal'] {
+  --og-font: var(--d-font-grotesk), 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --og-font-display: var(--d-font-grotesk), 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Highlighted code: tokens from lib/highlight.ts */
+.tk-comment { color: var(--d-tk-comment); font-style: italic; }
+.tk-string,
+.tk-prompt { color: var(--d-tk-string); }
+.tk-tag { color: var(--d-tk-tag); }
+.tk-attr { color: var(--d-tk-attr); }
+.tk-keyword { color: var(--d-tk-keyword); }
+.tk-number { color: var(--d-tk-number); }
+.tk-fn { color: var(--d-tk-fn); }
+.tk-punct { color: var(--d-tk-comment); }
+
+/* Logos drawn in black. The hue turn puts any coloured part back where it was. */
+html[data-og-mode='dark'] .is-ink {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+/* Light / dark switch in both headers: a sun in light mode, a moon in dark. */
+.mode-switch {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--d-border);
+  border-radius: 999px;
+  background: var(--d-raised);
+  color: var(--d-muted);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color 150ms, color 150ms, transform 150ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.mode-switch:hover {
+  border-color: var(--d-border-strong);
+  color: var(--d-text);
+}
+
+.mode-switch:active {
+  transform: scale(0.96);
+}
+
+html:not([data-og-mode='dark']) .mode-switch__moon,
+html[data-og-mode='dark'] .mode-switch__sun {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .mode-switch {
+    width: 44px;
+    height: 44px;
+  }
+}

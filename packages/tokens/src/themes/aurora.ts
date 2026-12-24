@@ -1,5 +1,8 @@
 import { defineTheme } from '../contract.js';
-import { accent, accentContrast, accentGlow, fonts, palettes, status, divider, scrim } from '../shared.js';
+import { accent, accentContrast, accentGlow, fonts, palettes, status, divider, scrim, darkPage, lightPage, mix } from '../shared.js';
+
+const light = lightPage('#ecfbf6');
+const dark = darkPage('#161f27');
 
 /** Aurora: northern-lights emerald, cyan and violet borealis fields with iridescent borders and radiant accent glow. */
 export default defineTheme({
@@ -24,9 +27,9 @@ export default defineTheme({
   modes: {
     light: {
       color: {
-        bg: '#ecfbf6',
+        bg: light,
         bgImage:
-          'radial-gradient(62% 48% at 15% 12%, rgba(52, 211, 153, 0.48) 0, transparent 56%), linear-gradient(125deg, #d1fae5 0%, #cffafe 46%, #ede9fe 100%)',
+          'radial-gradient(62% 48% at 15% 12%, rgba(52, 211, 153, 0.48) 0, transparent 56%), linear-gradient(125deg, rgba(167, 243, 208, 0.4) 0%, rgba(165, 243, 252, 0.4) 46%, rgba(237, 222, 255, 0.6) 100%)',
         bgSize: 'auto',
         text: '#062520',
         onTint: '#062520',
@@ -43,8 +46,8 @@ export default defineTheme({
       effect: { glow: accentGlow('#047857', 45) },
       surface: {
         raised: {
-          bg: 'rgba(244, 255, 251, 0.84)',
-          bgSolid: '#f6fffc',
+          bg: mix(mix(light, 45, '#ffffff'), 84, 'transparent'),
+          bgSolid: mix(light, 45, '#ffffff'),
           border: 'rgba(16, 185, 129, 0.36)',
           shadow: '0 10px 22px -8px rgba(4, 120, 87, 0.26), 0 0 0 1px rgba(139, 92, 246, 0.14)',
           backdrop: 'none',
@@ -52,16 +55,16 @@ export default defineTheme({
             'linear-gradient(130deg, rgba(16, 185, 129, 0.18) 0%, rgba(6, 182, 212, 0.12) 48%, rgba(139, 92, 246, 0.18) 100%)',
         },
         inset: {
-          bg: 'rgba(232, 252, 246, 0.72)',
-          bgSolid: '#eafaf4',
+          bg: mix(light, 72, 'transparent'),
+          bgSolid: light,
           border: 'rgba(16, 185, 129, 0.32)',
           shadow: 'inset 0 1px 3px rgba(4, 120, 87, 0.12)',
           backdrop: 'none',
           highlight: 'none',
         },
         overlay: {
-          bg: 'rgba(246, 255, 252, 0.88)',
-          bgSolid: '#f8fffd',
+          bg: mix(mix(light, 35, '#ffffff'), 88, 'transparent'),
+          bgSolid: mix(light, 35, '#ffffff'),
           border: 'rgba(16, 185, 129, 0.42)',
           shadow: '0 28px 56px -18px rgba(4, 120, 87, 0.34), 0 0 24px -6px rgba(139, 92, 246, 0.22)',
           backdrop: 'blur(18px) saturate(150%)',
@@ -72,9 +75,9 @@ export default defineTheme({
     },
     dark: {
       color: {
-        bg: '#050d14',
+        bg: dark,
         bgImage:
-          'radial-gradient(65% 48% at 14% 12%, rgba(16, 185, 129, 0.42) 0, transparent 54%), radial-gradient(58% 45% at 88% 18%, rgba(124, 58, 237, 0.40) 0, transparent 52%), radial-gradient(62% 48% at 52% 96%, rgba(6, 182, 212, 0.36) 0, transparent 55%)',
+          'radial-gradient(65% 48% at 14% 12%, rgba(16, 185, 129, 0.36) 0, transparent 54%), radial-gradient(58% 45% at 88% 18%, rgba(124, 58, 237, 0.34) 0, transparent 52%), radial-gradient(62% 48% at 52% 96%, rgba(6, 182, 212, 0.30) 0, transparent 55%)',
         bgSize: 'auto',
         text: '#e6fff7',
         onTint: '#e6fff7',
@@ -91,8 +94,8 @@ export default defineTheme({
       effect: { glow: accentGlow('#34d399', 65) },
       surface: {
         raised: {
-          bg: 'rgba(8, 24, 34, 0.78)',
-          bgSolid: '#0c1e2a',
+          bg: mix(mix(dark, 95, '#a7f3d0'), 78, 'transparent'),
+          bgSolid: mix(dark, 94, '#a7f3d0'),
           border: 'rgba(52, 211, 153, 0.34)',
           shadow: '0 10px 22px -8px rgba(0, 0, 0, 0.65), 0 0 18px -6px rgba(16, 185, 129, 0.34)',
           backdrop: 'none',
@@ -100,16 +103,16 @@ export default defineTheme({
             'linear-gradient(130deg, rgba(16, 185, 129, 0.20) 0%, rgba(6, 182, 212, 0.12) 48%, rgba(139, 92, 246, 0.22) 100%)',
         },
         inset: {
-          bg: 'rgba(4, 14, 22, 0.62)',
-          bgSolid: '#081520',
+          bg: mix(mix(dark, 80, '#000000'), 62, 'transparent'),
+          bgSolid: mix(dark, 85, '#000000'),
           border: 'rgba(52, 211, 153, 0.24)',
           shadow: 'inset 0 1px 3px rgba(0, 0, 0, 0.5)',
           backdrop: 'none',
           highlight: 'none',
         },
         overlay: {
-          bg: 'rgba(8, 24, 34, 0.84)',
-          bgSolid: '#0d202d',
+          bg: mix(mix(dark, 94, '#a7f3d0'), 86, 'transparent'),
+          bgSolid: mix(dark, 93, '#a7f3d0'),
           border: 'rgba(52, 211, 153, 0.40)',
           shadow: '0 28px 56px -18px rgba(0, 0, 0, 0.75), 0 0 28px -8px rgba(16, 185, 129, 0.40)',
           backdrop: 'blur(18px) saturate(160%)',

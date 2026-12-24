@@ -1,9 +1,11 @@
 import { defineConfig } from '@playwright/test';
 
+const port = process.env.PORT ?? 5173;
+
 export default defineConfig({
   testDir: 'tests',
-  use: { baseURL: 'http://localhost:5173' },
-  webServer: { command: 'pnpm exec vite --port 5173 --strictPort', url: 'http://localhost:5173', reuseExistingServer: true },
+  use: { baseURL: `http://localhost:${port}` },
+  webServer: { command: `pnpm exec vite --port ${port} --strictPort`, url: `http://localhost:${port}`, reuseExistingServer: true },
   projects: [
     { name: 'a11y', testIgnore: /perf\.spec/ },
     // Timing tests: one worker so themes don't compete for the CPU.
