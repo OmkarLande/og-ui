@@ -653,15 +653,18 @@ function syncRange(range, moved) {
 
 function onStep(event) {
   const button = closest(event, '[data-og-step]');
-  const input = button?.closest('.og-number-input')?.querySelector('input');
+  const box = button?.closest('.og-number-input');
+  const input = box?.querySelector('input');
   if (!input) return;
+  const before = input.value;
   step(input, button);
+  if (input.value === before) return syncNumberInput(box);
   for (const type of ['input', 'change']) input.dispatchEvent(new Event(type, { bubbles: true }));
 }
 
-/** step="any" has nothing to step by (the browser throws), so its buttons end up disabled. */
+/** Read-only and disabled inputs keep their value. step="any" has nothing to step by (the browser throws). */
 function step(input, button) {
-  if (input.step === 'any') return;
+  if (input.readOnly || input.disabled || input.step === 'any') return;
   if (button.dataset.ogStep < 0) input.stepDown();
   else input.stepUp();
 }
@@ -673,7 +676,7 @@ function syncNumberInput(box) {
   for (const button of box.querySelectorAll('[data-og-step]')) {
     const copy = input.cloneNode();
     step(copy, button);
-    button.disabled = input.disabled || copy.value === input.value;
+    button.disabled = copy.value === input.value;
   }
 }
 

@@ -781,6 +781,20 @@ test('number input: one Tab stop, arrow keys, buttons that turn off at the limit
   await expect(page.locator('#demo-number :focus')).toHaveCount(0);
 });
 
+test('number input: read-only keeps its value, also when it is set after the page loaded', async ({ page }) => {
+  const input = page.locator('#demo-seats');
+  const more = page.locator('#demo-number [data-og-step="1"]');
+  await input.evaluate((el) => {
+    window.changes = 0;
+    el.addEventListener('change', () => window.changes++);
+    el.readOnly = true;
+  });
+  await more.click(); // og-ui.js can't know yet, so the button still looks active
+  await expect(input).toHaveValue('2');
+  expect(await page.evaluate(() => window.changes)).toBe(0);
+  await expect(more).toBeDisabled();
+});
+
 test('number input and range: a form reset and step="any"', async ({ page }) => {
   const number = (attrs) => `<div class="og-number-input"><button type="button" data-og-step="-1">Less</button>
     <input class="og-number-input__field" type="number" ${attrs}><button type="button" data-og-step="1">More</button></div>`;

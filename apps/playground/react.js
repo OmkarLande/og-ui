@@ -8,6 +8,7 @@ import {
   OgCopyField,
   OgDropzone,
   OgMessage,
+  OgNumberInput,
   OgPrompt,
   OgSidebar,
   OgStep,
@@ -25,6 +26,7 @@ const items = ['Alpha', 'Beta', 'Gamma'].map((label) => ({
 
 function App() {
   const [open, setOpen] = useState(false);
+  const [locked, setLocked] = useState(true);
   return h(
     'main',
     null,
@@ -36,6 +38,13 @@ function App() {
     h(OgPrompt, { onSend: (text) => window.calls.push(`sent ${text}`) }),
     h(OgMessage, { copyText: 'answer' }, 'Answer'),
     h(OgSteps, null, h(OgStep, { status: 'waiting', title: 'Deploy', onApprove: () => window.calls.push('approved') })),
+    h('button', { onClick: () => setLocked(!locked) }, 'Lock or unlock'),
+    h(OgNumberInput, {
+      label: 'Seats',
+      defaultValue: 2,
+      readOnly: locked,
+      onChange: (e) => window.calls.push(`seats ${e.target.value}`),
+    }),
     h(OgSidebar, { id: 'nav', label: 'Workspace', onCollapsedChange: (c) => window.calls.push(`collapsed ${c}`) }),
   );
 }

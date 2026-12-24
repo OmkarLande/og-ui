@@ -45,6 +45,7 @@ export const OgNumberInput = forwardRef<HTMLInputElement, OgNumberInputProps>(fu
     props.max,
     props.step,
     props.disabled,
+    props.readOnly,
   ]);
 
   return (
