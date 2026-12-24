@@ -25,9 +25,13 @@ const BACKDROPS: { value: Backdrop; label: string }[] = [
   { value: 'dots', label: 'Dots' },
 ];
 
-/** Theme pills, light/dark switch, accent swatches, backdrop and density controls. */
+/** Theme pills, light/dark switch, accent swatches, page colours, backdrop and density controls. */
 export function ThemeBar({ compact }: { compact?: boolean }) {
-  const { theme, mode, accent, backdrop, density, setTheme, setMode, setAccent, setBackdrop, setDensity } = usePreviewTheme();
+  const { theme, mode, accent, backdrop, density, light, dark, setTheme, setMode, setAccent, setBackdrop, setDensity, setLight, setDark } =
+    usePreviewTheme();
+  const { modes } = themes.find((t) => t.name === theme) ?? themes[0]!;
+  // color.bg is "var(--og-light, #faf9f6)": the picker starts from the theme's own colour.
+  const own = (m: 'light' | 'dark') => modes[m].color.bg.match(/#[0-9a-f]{6}/i)?.[0] ?? '#808080';
 
   return (
     <div className={compact ? 'd-themebar d-themebar--compact' : 'd-themebar'}>
@@ -81,6 +85,35 @@ export function ThemeBar({ compact }: { compact?: boolean }) {
               );
             })}
           </div>
+        </div>
+
+        <div className="d-themebar__group" role="group" aria-label="Page colour">
+          <span className="d-themebar__label">Page</span>
+          {([['light', 'Light', light, setLight], ['dark', 'Dark', dark, setDark]] as const).map(([m, label, value, set]) => (
+            <label key={m} className="d-pill d-pill--xs d-page-colour">
+              <input
+                type="color"
+                aria-label={`${label} page colour`}
+                value={value ?? own(m)}
+                onChange={(e) => {
+                  set(e.target.value);
+                  setMode(m); // show the mode being edited
+                }}
+              />
+              {label}
+            </label>
+          ))}
+          <button
+            type="button"
+            className="d-pill d-pill--xs"
+            aria-label="Reset page colours"
+            onClick={() => {
+              setLight(null);
+              setDark(null);
+            }}
+          >
+            Reset
+          </button>
         </div>
 
         <div className="d-themebar__group" role="group" aria-label="Preview backdrop">

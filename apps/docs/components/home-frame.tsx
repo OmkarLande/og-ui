@@ -6,6 +6,7 @@ import { useGSAP } from '@gsap/react';
 import { themes } from '@og-ui/tokens';
 import { initOgUI } from '@og-ui/core/og-ui.js';
 import { attachComponentMicroMotion } from '../lib/component-micro-motion';
+import { usePreviewMode } from './site-mode';
 
 gsap.registerPlugin(useGSAP);
 
@@ -39,7 +40,7 @@ const SUPPORT_MENU = [
  */
 export function HomeFrame() {
   const [theme, setTheme] = useState('clean');
-  const [mode, setMode] = useState<'light' | 'dark'>('dark');
+  const { mode, setMode } = usePreviewMode();
   const [activeMonth, setActiveMonth] = useState<number>(0);
   const [payoutAmount, setPayoutAmount] = useState<number>(2500);
   const [activeNav, setActiveNav] = useState<string>('documents');

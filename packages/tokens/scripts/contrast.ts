@@ -1,5 +1,6 @@
 /**
  * WCAG 2.2 AA contrast check for every theme × mode, read from dist/themes.json.
+ * Checks the defaults, then a few pages people might set with --og-light and --og-dark.
  * Run after `pnpm build`: `pnpm --filter @og-ui/tokens contrast`. Exits 1 on any failure.
  *
  * Understands the colour forms the themes use: #hex, var(--x, fallback), and
@@ -71,6 +72,9 @@ function args(s: string): string[] {
   return [...out, cur.trim()];
 }
 
+/** Values for the user inputs a var() reads; its fallback is used when a name is missing. */
+let inputs: Record<string, string> = {};
+
 function parse(css: string): Rgba {
   const v = css.trim();
   if (v === 'transparent') return [0, 0, 0, 0];
@@ -82,7 +86,10 @@ function parse(css: string): Rgba {
     return [n(0), n(2), n(4), h.length === 8 ? n(6) : 1];
   }
   m = /^var\((.*)\)$/s.exec(v);
-  if (m) return parse(args(m[1]!)[1] ?? '');
+  if (m) {
+    const [name = '', fallback = ''] = args(m[1]!);
+    return parse(inputs[name] ?? fallback);
+  }
   m = /^color-mix\((.*)\)$/s.exec(v);
   if (m) {
     const [, a = '', b = ''] = args(m[1]!);
@@ -103,16 +110,25 @@ const hex = (c: Rgba) => '#' + c.slice(0, 3).map((x) => Math.round(x * 255).toSt
 
 // ---------------------------------------------------------------------------
 
-type Row = { theme: string; mode: ModeName; pair: string; fg: string; bg: string; ratio: number; need: number };
+/** Custom page colours: --og-light should be light and --og-dark dark (docs/theme-contract.md). */
+const PAGES = [
+  {},
+  { '--og-light': '#ffffff', '--og-dark': '#000000' },
+  { '--og-light': '#f5f0e6', '--og-dark': '#1a1a2e' },
+  { '--og-light': '#eef2f7', '--og-dark': '#24211e' },
+];
+
+type Row = { page: string; theme: string; mode: ModeName; pair: string; fg: string; bg: string; ratio: number; need: number };
 const rows: Row[] = [];
 
-for (const t of themes) {
+for (const page of PAGES) for (const t of themes) {
+  inputs = page;
   for (const mode of ['light', 'dark'] as const) {
     const { color: c, surface } = t.modes[mode];
     const bg = parse(c.bg);
     const check = (pair: string, fg: Rgba, back: Rgba, need = 4.5) => {
       const b = over(back, bg);
-      rows.push({ theme: t.name, mode, pair, fg: hex(over(fg, b)), bg: hex(b), ratio: ratio(fg, b), need });
+      rows.push({ page: inputs[`--og-${mode}`] ?? 'default', theme: t.name, mode, pair, fg: hex(over(fg, b)), bg: hex(b), ratio: ratio(fg, b), need });
     };
 
     check('text / bg', parse(c.text), bg);
@@ -154,11 +170,12 @@ for (const t of themes) {
 }
 
 const fails = rows.filter((r) => r.ratio < r.need);
-console.log(`Checked ${rows.length} pairs across ${themes.length} themes × 2 modes.`);
+console.log(`Checked ${rows.length / PAGES.length} pairs across ${themes.length} themes × 2 modes, at the defaults and ${PAGES.length - 1} custom page colours.`);
 if (fails.length) {
   console.log(`\n${fails.length} failures (WCAG 2.2 AA):\n`);
   console.table(
     fails.map((r) => ({
+      page: r.page,
       theme: `${r.theme}/${r.mode}`,
       pair: r.pair,
       fg: r.fg,

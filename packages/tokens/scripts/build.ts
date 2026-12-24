@@ -28,7 +28,10 @@ function validate(theme: Theme) {
       throw new Error(`${theme.name}/${mode}: palette needs exactly 6 colours`);
     }
     for (const s of SURFACES) {
-      const layers = tokens.surface[s].shadow.split(/,(?![^(]*\))/).length;
+      // Drop the brackets, inside out, so only the commas between layers are left.
+      let shadow = tokens.surface[s].shadow;
+      while (shadow.includes('(')) shadow = shadow.replace(/\([^()]*\)/g, '');
+      const layers = shadow.split(',').length;
       if (layers > 2) {
         console.warn(`  ! ${theme.name}/${mode}/${s}: ${layers} shadow layers (budget is 2)`);
       }

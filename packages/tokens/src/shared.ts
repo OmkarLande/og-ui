@@ -18,6 +18,14 @@ export const status = {
 export const accent = (fallback: string) => `var(--og-accent, ${fallback})`;
 export const accentContrast = (fallback: string) => `var(--og-accent-contrast, ${fallback})`;
 
+/**
+ * The page colour, which users can set with `--og-light` (light mode) and `--og-dark` (dark mode).
+ * Derive surfaces from it with `mix`, so cards, inputs and overlays follow the chosen colour.
+ */
+export const lightPage = (fallback: string) => `var(--og-light, ${fallback})`;
+export const darkPage = (fallback: string) => `var(--og-dark, ${fallback})`;
+export const mix = (a: string, percent: number, b: string) => `color-mix(in oklab, ${a} ${percent}%, ${b})`;
+
 /** No glow. A real shadow value so it can sit in a comma-separated box-shadow list. */
 export const noGlow = '0 0 0 transparent';
 

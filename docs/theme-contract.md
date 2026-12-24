@@ -1,4 +1,4 @@
-The theme contract is the API between themes and components. Components only read the `--og-*` CSS variables listed here; every theme fills in every one of them. This page is the reference for contract **v1.1.0** (`CONTRACT_VERSION` in `@og-ui/tokens`, also in `dist/themes.json` and the header of `themes.css`).
+The theme contract is the API between themes and components. Components only read the `--og-*` CSS variables listed here; every theme fills in every one of them. This page is the reference for contract **v1.2.0** (`CONTRACT_VERSION` in `@og-ui/tokens`, also in `dist/themes.json` and the header of `themes.css`).
 
 ## Stability promise
 
@@ -20,7 +20,7 @@ Colour, surface and effect tokens have a light and a dark value. `data-og-mode="
 
 ## Colour roles
 
-- `bg` → `--og-color-bg`: page background colour. Example: `#fafafa`
+- `bg` → `--og-color-bg`: page background colour. Example: `var(--og-light, #faf9f6)` in light mode and `var(--og-dark, #1e1e1e)` in dark, so users can set their own
 - `bgImage` → `--og-color-bg-image`: page background image (gradients for glass and aurora, graph paper for brutal), or `none`. Example: `radial-gradient(at 20% 10%, #c7d2fe, transparent 60%)`
 - `bgSize` → `--og-color-bg-size`: `background-size` for `bgImage`. Example: `auto`, or `24px 24px` for a repeating grid
 - `text` → `--og-color-text`: main text. Example: `#0a0a0b`
@@ -46,7 +46,7 @@ Colour, surface and effect tokens have a light and a dark value. `data-og-mode="
 Three materials: `raised` (cards, buttons, anything above the page), `inset` (inputs, wells, tracks, pressed states) and `overlay` (dialogs, popovers, menus, toasts). Each has the same six tokens; replace `raised` with `inset` or `overlay` in the names.
 
 - `bg` → `--og-surface-raised-bg`: fill; may be translucent for glass. Example: `rgba(255, 255, 255, 0.55)`
-- `bgSolid` → `--og-surface-raised-bg-solid`: opaque fill used under `prefers-reduced-transparency`; must look right on `bg`. Example: `#f4f4f8`
+- `bgSolid` → `--og-surface-raised-bg-solid`: opaque fill used under `prefers-reduced-transparency`; must look right on `bg`. Example: `color-mix(in oklab, var(--og-light, #faf9f6) 40%, #ffffff)`, so it follows the page colour
 - `border` → `--og-surface-raised-border`: border colour (width is `--og-border-width`), or `transparent`. Example: `#e4e4e7`
 - `shadow` → `--og-surface-raised-shadow`: `box-shadow`, two layers at most. Example: `0 1px 2px rgba(10, 10, 11, 0.05)`
 - `backdrop` → `--og-surface-raised-backdrop`: `backdrop-filter`; only `overlay` should blur, so use `none` for `raised` and `inset`. Example: `blur(20px) saturate(1.6)`
@@ -80,12 +80,31 @@ OG UI also emits variables that themes don't set. Components read these instead 
 - `--og-motion-hover`, `--og-motion-press`, `--og-motion-duration`: `--og-hover`, `--og-press` and `--og-duration`, switched off under `prefers-reduced-motion`
 - `--og-control-h-sm`, `--og-control-h-md`, `--og-control-h-lg`, `--og-control-px`, `--og-card-pad`, `--og-gap`: sizes set by `data-og-density="comfortable"` (default) or `"compact"`
 
-User inputs, read but never emitted: `--og-accent` and `--og-accent-contrast` re-tint any theme, and `--og-backdrop-photo` holds the image for `data-og-backdrop="photo"`.
+## User inputs
+
+Read but never emitted, so anything you set on `<html>`, or on an element with its own `data-og-theme`, wins over the theme's own default. They are covered by the same stability promise.
+
+- `--og-accent` and `--og-accent-contrast`: re-tint any theme
+- `--og-light` (since 1.2): the page colour in light mode. Example: `#f5f0e6`
+- `--og-dark` (since 1.2): the page colour in dark mode. Example: `#1a1a2e`
+- `--og-backdrop-photo`: the image for `data-og-backdrop="photo"`
+
+Cards, inputs and overlays are mixed from the page colour, so they follow `--og-light` and `--og-dark`. Text colours don't change with them: keep `--og-light` a light colour (about as light as `#eeeeee`, or lighter) and `--og-dark` a dark one (about as dark as `#262626`, or darker), or text stops being readable. `pnpm --filter @og-ui/tokens contrast` checks every theme at its defaults and with three custom pairs.
+
+Default page colours:
+
+- clean: `#faf9f6` light, `#1e1e1e` dark
+- glass: `#f5ebe4` light, `#191d2e` dark
+- liquid-glass: `#d4e4f7` light, `#151e2e` dark
+- neumorphism: `#eceff4` light, `#2a2d34` dark
+- clay: `#e7e0f7` light, `#1e1a30` dark
+- brutal: `#fffbea` light, `#1e1e1e` dark
+- aurora: `#ecfbf6` light, `#161f27` dark
 
 ## Write a new theme
 
 - Create `packages/tokens/src/themes/<name>.ts` and export `defineTheme({ ... })`. TypeScript flags any missing token, so start from a built-in theme close to the look you want.
-- Reuse the defaults in `shared.ts` where you have no opinion: `divider`, `scrim`, `status`, `palettes`, `noGlow`, and `accent()` / `accentContrast()` so `--og-accent` keeps working.
+- Reuse the defaults in `shared.ts` where you have no opinion: `divider`, `scrim`, `status`, `palettes`, `noGlow`, `accent()` / `accentContrast()` so `--og-accent` keeps working, and `lightPage()` / `darkPage()` for `bg` with `mix()` for the surfaces so `--og-light` and `--og-dark` do.
 - Add the theme to `src/themes/index.ts` and run `pnpm build`. It compiles into `themes.css`, a standalone `themes/<name>.css`, a scoped `themes/<name>.scoped.css` and `themes.json`.
 - Refresh the contract snapshot for the new theme: `UPDATE_CONTRACT=1 pnpm --filter @og-ui/tokens test`. The test checks it emits exactly the same variables as every other theme.
 - Check it: `pnpm --filter @og-ui/tokens contrast` (WCAG AA pairs), then `pnpm test` (axe and keyboard in every theme and mode).

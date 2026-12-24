@@ -1,5 +1,8 @@
 import { defineTheme } from '../contract.js';
-import { accent, accentContrast, fonts, noGlow, palettes, status, divider, scrim } from '../shared.js';
+import { accent, accentContrast, fonts, noGlow, palettes, status, divider, scrim, darkPage, lightPage, mix } from '../shared.js';
+
+const light = lightPage('#f5ebe4');
+const dark = darkPage('#191d2e');
 
 /**
  * Glassmorphism 2.0: warm sunset frosted satin acrylic.
@@ -26,9 +29,9 @@ export default defineTheme({
   modes: {
     light: {
       color: {
-        bg: '#f5ebe4',
+        bg: light,
         bgImage:
-          'radial-gradient(58% 52% at 14% 14%, #fdba74 0, transparent 52%), radial-gradient(55% 48% at 86% 18%, #f9a8d4 0, transparent 48%), radial-gradient(60% 52% at 50% 94%, #fcd34d 0, transparent 52%), linear-gradient(160deg, #fff1e6 0%, #f5e6e8 100%)',
+          'radial-gradient(58% 52% at 14% 14%, #fdba74 0, transparent 52%), radial-gradient(55% 48% at 86% 18%, #f9a8d4 0, transparent 48%), radial-gradient(60% 52% at 50% 94%, #fcd34d 0, transparent 52%), linear-gradient(160deg, rgba(255, 247, 232, 0.6) 0%, rgba(245, 225, 236, 0.5) 100%)',
         bgSize: 'auto',
         text: '#0f172a',
         onTint: '#0f172a',
@@ -46,7 +49,7 @@ export default defineTheme({
       surface: {
         raised: {
           bg: 'rgba(255, 252, 250, 0.62)',
-          bgSolid: '#fbf7f4',
+          bgSolid: mix(light, 45, '#ffffff'),
           border: 'rgba(255, 255, 255, 0.86)',
           shadow: '0 10px 28px -10px rgba(68, 36, 24, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9)',
           backdrop: 'none',
@@ -55,7 +58,7 @@ export default defineTheme({
         },
         inset: {
           bg: 'rgba(255, 250, 245, 0.48)',
-          bgSolid: '#f4ece6',
+          bgSolid: mix(light, 90, '#ffffff'),
           border: 'rgba(255, 255, 255, 0.7)',
           shadow: 'inset 0 1px 3px rgba(68, 36, 24, 0.12)',
           backdrop: 'none',
@@ -63,7 +66,7 @@ export default defineTheme({
         },
         overlay: {
           bg: 'rgba(255, 252, 250, 0.76)',
-          bgSolid: '#ffffff',
+          bgSolid: mix(light, 20, '#ffffff'),
           border: 'rgba(255, 255, 255, 0.92)',
           shadow: '0 24px 48px -16px rgba(68, 36, 24, 0.28)',
           backdrop: 'blur(20px) saturate(150%)',
@@ -73,9 +76,9 @@ export default defineTheme({
     },
     dark: {
       color: {
-        bg: '#0b1020',
+        bg: dark,
         bgImage:
-          'radial-gradient(55% 48% at 18% 12%, rgba(217, 70, 239, 0.30) 0, transparent 52%), radial-gradient(52% 46% at 86% 18%, rgba(249, 115, 22, 0.24) 0, transparent 48%), radial-gradient(58% 50% at 55% 95%, rgba(99, 102, 241, 0.32) 0, transparent 52%)',
+          'radial-gradient(55% 48% at 18% 12%, rgba(217, 70, 239, 0.26) 0, transparent 52%), radial-gradient(52% 46% at 86% 18%, rgba(249, 115, 22, 0.20) 0, transparent 48%), radial-gradient(58% 50% at 55% 95%, rgba(99, 102, 241, 0.28) 0, transparent 52%)',
         bgSize: 'auto',
         text: '#e2e8f0',
         onTint: '#e2e8f0',
@@ -93,7 +96,7 @@ export default defineTheme({
       surface: {
         raised: {
           bg: 'rgba(255, 248, 255, 0.10)',
-          bgSolid: '#1d2236',
+          bgSolid: mix(dark, 92, '#ffffff'),
           border: 'rgba(255, 245, 250, 0.20)',
           shadow: '0 10px 28px -10px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.16)',
           backdrop: 'none',
@@ -101,15 +104,15 @@ export default defineTheme({
         },
         inset: {
           bg: 'rgba(0, 0, 0, 0.22)',
-          bgSolid: '#141a2b',
+          bgSolid: mix(dark, 85, '#000000'),
           border: 'rgba(255, 255, 255, 0.12)',
           shadow: 'inset 0 1px 2px rgba(0, 0, 0, 0.35)',
           backdrop: 'none',
           highlight: 'none',
         },
         overlay: {
-          bg: 'rgba(24, 28, 48, 0.72)',
-          bgSolid: '#1a2036',
+          bg: mix(mix(dark, 94, '#ffffff'), 74, 'transparent'),
+          bgSolid: mix(dark, 92, '#ffffff'),
           border: 'rgba(255, 245, 250, 0.22)',
           shadow: '0 24px 48px -16px rgba(0, 0, 0, 0.6)',
           backdrop: 'blur(20px) saturate(160%)',

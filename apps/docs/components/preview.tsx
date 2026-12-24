@@ -12,7 +12,7 @@ gsap.registerPlugin(useGSAP);
 
 /**
  * A themed frame rendering an HTML snippet from lib/components.ts.
- * Follows the site-wide theme, mode, accent, backdrop and density unless overridden,
+ * Follows the site-wide theme, mode, accent, page colours, backdrop and density unless overridden,
  * and attaches lightweight GSAP micro-interactions (respecting prefers-reduced-motion).
  */
 export function Preview({
@@ -78,6 +78,8 @@ export function Preview({
       style['--og-accent-contrast'] = resolved.contrast;
     }
   }
+  if (followControls && site.light) style['--og-light'] = site.light;
+  if (followControls && site.dark) style['--og-dark'] = site.dark;
   if (followControls && site.backdrop === 'photo') {
     style['--og-backdrop-photo'] = "url('/images/hero-mountain.jpg')";
   }

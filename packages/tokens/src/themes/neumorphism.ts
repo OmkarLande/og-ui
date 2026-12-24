@@ -1,13 +1,15 @@
 import { defineTheme } from '../contract.js';
-import { accent, accentContrast, accentGlow, fonts, noGlow, palettes, status, divider, scrim } from '../shared.js';
+import { accent, accentContrast, fonts, noGlow, palettes, status, divider, scrim, darkPage, lightPage, mix } from '../shared.js';
 
 /**
  * Neumorphism / Soft UI: everything is carved from one material. Shape comes from a light
  * and a dark shadow, so there are no borders. Contrast is naturally low, so text colours
  * and the focus ring are pushed darker than usual to stay accessible.
  */
-const light = { bg: '#eceff4', dark: '#c9ced8', lightEdge: '#ffffff' };
-const dark = { bg: '#2a2d34', dark: '#1d1f24', lightEdge: '#373b44' };
+const lightBg = lightPage('#eceff4');
+const darkBg = darkPage('#2a2d34');
+const light = { bg: lightBg, dark: mix(lightBg, 82, '#3b4a66'), lightEdge: '#ffffff' };
+const dark = { bg: darkBg, dark: mix(darkBg, 80, '#000000'), lightEdge: mix(darkBg, 94, '#ffffff') };
 
 export default defineTheme({
   name: 'neumorphism',

@@ -1,5 +1,8 @@
 import { defineTheme } from '../contract.js';
-import { accent, accentContrast, accentGlow, fonts, noGlow, palettes, status, divider, scrim } from '../shared.js';
+import { accent, accentContrast, fonts, noGlow, palettes, status, divider, scrim, darkPage, lightPage, mix } from '../shared.js';
+
+const light = lightPage('#faf9f6');
+const dark = darkPage('#1e1e1e');
 
 /** The default: crisp, quiet SaaS. Hairline borders, tiny shadows. */
 export default defineTheme({
@@ -22,7 +25,7 @@ export default defineTheme({
   modes: {
     light: {
       color: {
-        bg: '#fafafa',
+        bg: light,
         bgImage: 'none',
         bgSize: 'auto',
         text: '#0a0a0b',
@@ -40,25 +43,25 @@ export default defineTheme({
       effect: { glow: noGlow },
       surface: {
         raised: {
-          bg: '#ffffff',
-          bgSolid: '#ffffff',
-          border: '#e4e4e7',
+          bg: mix(light, 40, '#ffffff'),
+          bgSolid: mix(light, 40, '#ffffff'),
+          border: mix(light, 90, '#1e1e1e'),
           shadow: '0 1px 2px rgba(10, 10, 11, 0.05)',
           backdrop: 'none',
           highlight: 'none',
         },
         inset: {
-          bg: '#ffffff',
-          bgSolid: '#ffffff',
-          border: '#d4d4d8',
+          bg: mix(light, 70, '#ffffff'),
+          bgSolid: mix(light, 70, '#ffffff'),
+          border: mix(light, 84, '#1e1e1e'),
           shadow: 'inset 0 1px 1px rgba(10, 10, 11, 0.04)',
           backdrop: 'none',
           highlight: 'none',
         },
         overlay: {
-          bg: '#ffffff',
-          bgSolid: '#ffffff',
-          border: '#e4e4e7',
+          bg: mix(light, 40, '#ffffff'),
+          bgSolid: mix(light, 40, '#ffffff'),
+          border: mix(light, 90, '#1e1e1e'),
           shadow: '0 12px 32px -12px rgba(10, 10, 11, 0.22), 0 2px 6px rgba(10, 10, 11, 0.06)',
           backdrop: 'none',
           highlight: 'none',
@@ -67,7 +70,7 @@ export default defineTheme({
     },
     dark: {
       color: {
-        bg: '#09090b',
+        bg: dark,
         bgImage: 'none',
         bgSize: 'auto',
         text: '#fafafa',
@@ -85,25 +88,25 @@ export default defineTheme({
       effect: { glow: noGlow },
       surface: {
         raised: {
-          bg: '#18181b',
-          bgSolid: '#18181b',
-          border: '#27272a',
+          bg: mix(dark, 94, '#ffffff'),
+          bgSolid: mix(dark, 94, '#ffffff'),
+          border: mix(dark, 88, '#ffffff'),
           shadow: '0 1px 2px rgba(0, 0, 0, 0.5)',
           backdrop: 'none',
           highlight: 'none',
         },
         inset: {
-          bg: '#0f0f11',
-          bgSolid: '#0f0f11',
-          border: '#3f3f46',
+          bg: mix(dark, 88, '#000000'),
+          bgSolid: mix(dark, 88, '#000000'),
+          border: mix(dark, 80, '#ffffff'),
           shadow: 'inset 0 1px 2px rgba(0, 0, 0, 0.4)',
           backdrop: 'none',
           highlight: 'none',
         },
         overlay: {
-          bg: '#18181b',
-          bgSolid: '#18181b',
-          border: '#3f3f46',
+          bg: mix(dark, 92, '#ffffff'),
+          bgSolid: mix(dark, 92, '#ffffff'),
+          border: mix(dark, 80, '#ffffff'),
           shadow: '0 24px 48px -16px rgba(0, 0, 0, 0.75)',
           backdrop: 'none',
           highlight: 'none',
