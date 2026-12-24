@@ -4,11 +4,11 @@ import { accent, accentContrast, accentGlow, fonts, palettes, status, divider, s
 const light = lightPage('#ecfbf6');
 const dark = darkPage('#161f27');
 
-/** Aurora: northern-lights emerald, cyan and violet borealis fields with iridescent borders and radiant accent glow. */
+/** Aurora: northern-lights emerald, cyan and lime borealis fields with iridescent borders and radiant accent glow. */
 export default defineTheme({
   name: 'aurora',
   label: 'Aurora',
-  description: 'Northern-lights emerald, cyan and violet borealis fields with iridescent borders and radiant accent glow.',
+  description: 'Northern-lights emerald, cyan and lime borealis fields with iridescent borders and radiant accent glow.',
   feel: {
     radius: { sm: '10px', md: '14px', lg: '22px', full: '9999px', control: '14px' },
     borderWidth: '1px',
@@ -29,7 +29,7 @@ export default defineTheme({
       color: {
         bg: light,
         bgImage:
-          'radial-gradient(62% 48% at 15% 12%, rgba(52, 211, 153, 0.48) 0, transparent 56%), linear-gradient(125deg, rgba(167, 243, 208, 0.4) 0%, rgba(165, 243, 252, 0.4) 46%, rgba(237, 222, 255, 0.6) 100%)',
+          'radial-gradient(62% 48% at 15% 12%, rgba(52, 211, 153, 0.48) 0, transparent 56%), linear-gradient(125deg, rgba(167, 243, 208, 0.4) 0%, rgba(165, 243, 252, 0.4) 46%, rgba(217, 249, 157, 0.5) 100%)',
         bgSize: 'auto',
         text: '#062520',
         onTint: '#062520',
@@ -49,10 +49,10 @@ export default defineTheme({
           bg: mix(mix(light, 45, '#ffffff'), 84, 'transparent'),
           bgSolid: mix(light, 45, '#ffffff'),
           border: 'rgba(16, 185, 129, 0.36)',
-          shadow: '0 10px 22px -8px rgba(4, 120, 87, 0.26), 0 0 0 1px rgba(139, 92, 246, 0.14)',
+          shadow: '0 10px 22px -8px rgba(4, 120, 87, 0.26), 0 0 0 1px rgba(132, 204, 22, 0.16)',
           backdrop: 'none',
           highlight:
-            'linear-gradient(130deg, rgba(16, 185, 129, 0.18) 0%, rgba(6, 182, 212, 0.12) 48%, rgba(139, 92, 246, 0.18) 100%)',
+            'linear-gradient(130deg, rgba(16, 185, 129, 0.18) 0%, rgba(6, 182, 212, 0.12) 48%, rgba(132, 204, 22, 0.16) 100%)',
         },
         inset: {
           bg: mix(light, 72, 'transparent'),
@@ -66,10 +66,10 @@ export default defineTheme({
           bg: mix(mix(light, 35, '#ffffff'), 88, 'transparent'),
           bgSolid: mix(light, 35, '#ffffff'),
           border: 'rgba(16, 185, 129, 0.42)',
-          shadow: '0 28px 56px -18px rgba(4, 120, 87, 0.34), 0 0 24px -6px rgba(139, 92, 246, 0.22)',
+          shadow: '0 28px 56px -18px rgba(4, 120, 87, 0.34), 0 0 24px -6px rgba(163, 230, 53, 0.14)',
           backdrop: 'blur(18px) saturate(150%)',
           highlight:
-            'linear-gradient(130deg, rgba(16, 185, 129, 0.18) 0%, rgba(6, 182, 212, 0.12) 48%, rgba(139, 92, 246, 0.18) 100%)',
+            'linear-gradient(130deg, rgba(16, 185, 129, 0.18) 0%, rgba(6, 182, 212, 0.12) 48%, rgba(132, 204, 22, 0.16) 100%)',
         },
       },
     },
@@ -77,7 +77,7 @@ export default defineTheme({
       color: {
         bg: dark,
         bgImage:
-          'radial-gradient(65% 48% at 14% 12%, rgba(16, 185, 129, 0.36) 0, transparent 54%), radial-gradient(58% 45% at 88% 18%, rgba(124, 58, 237, 0.34) 0, transparent 52%), radial-gradient(62% 48% at 52% 96%, rgba(6, 182, 212, 0.30) 0, transparent 55%)',
+          'radial-gradient(65% 48% at 14% 12%, rgba(16, 185, 129, 0.36) 0, transparent 54%), radial-gradient(58% 45% at 88% 18%, rgba(132, 204, 22, 0.22) 0, transparent 52%), radial-gradient(62% 48% at 52% 96%, rgba(6, 182, 212, 0.30) 0, transparent 55%)',
         bgSize: 'auto',
         text: '#e6fff7',
         onTint: '#e6fff7',
@@ -100,7 +100,7 @@ export default defineTheme({
           shadow: '0 10px 22px -8px rgba(0, 0, 0, 0.65), 0 0 18px -6px rgba(16, 185, 129, 0.34)',
           backdrop: 'none',
           highlight:
-            'linear-gradient(130deg, rgba(16, 185, 129, 0.20) 0%, rgba(6, 182, 212, 0.12) 48%, rgba(139, 92, 246, 0.22) 100%)',
+            'linear-gradient(130deg, rgba(16, 185, 129, 0.20) 0%, rgba(6, 182, 212, 0.12) 48%, rgba(163, 230, 53, 0.14) 100%)',
         },
         inset: {
           bg: mix(mix(dark, 80, '#000000'), 62, 'transparent'),
@@ -117,7 +117,7 @@ export default defineTheme({
           shadow: '0 28px 56px -18px rgba(0, 0, 0, 0.75), 0 0 28px -8px rgba(16, 185, 129, 0.40)',
           backdrop: 'blur(18px) saturate(160%)',
           highlight:
-            'linear-gradient(130deg, rgba(16, 185, 129, 0.20) 0%, rgba(6, 182, 212, 0.12) 48%, rgba(139, 92, 246, 0.22) 100%)',
+            'linear-gradient(130deg, rgba(16, 185, 129, 0.20) 0%, rgba(6, 182, 212, 0.12) 48%, rgba(163, 230, 53, 0.14) 100%)',
         },
       },
     },
