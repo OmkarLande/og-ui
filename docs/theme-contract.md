@@ -28,10 +28,10 @@ Colour, surface and effect tokens have a light and a dark value. `data-og-mode="
 - `textMuted` → `--og-color-text-muted`: secondary text, hints, placeholders; 4.5:1 on `bg`. Example: `#62626d`
 - `divider` → `--og-color-divider`: hairlines inside components (table rows, accordion items, menu separators); must show on every surface, even in borderless themes. Example: `color-mix(in oklab, var(--og-color-text) 10%, transparent)` (the shared default)
 - `scrim` → `--og-color-scrim`: the dimmed layer behind modal dialogs. Example: `color-mix(in oklab, var(--og-color-bg) 35%, rgb(0 0 0 / 0.45))` (the shared default)
-- `accent` → `--og-color-accent`: brand and primary-action colour. Example: `var(--og-accent, #4f46e5)`, so users can re-tint any theme with `--og-accent`
+- `accent` → `--og-color-accent`: brand and primary-action colour. Example: `var(--og-accent, #1e1e1e)`, so users can re-tint any theme with `--og-accent`
 - `accentContrast` → `--og-color-accent-contrast`: text and icons on the accent. Example: `var(--og-accent-contrast, #ffffff)`
 - `accentBorder` → `--og-color-accent-border`: border around accent-filled controls. Example: `transparent`, or ink for brutalism
-- `focusRing` → `--og-color-focus-ring`: keyboard focus outline; 3:1 against `bg`. Example: `var(--og-accent, #4f46e5)`
+- `focusRing` → `--og-color-focus-ring`: keyboard focus outline; 3:1 against `bg`. Example: `var(--og-accent, #1e1e1e)`
 - `success` → `--og-color-success`: positive status (alerts, toasts, badges); 4.5:1 on `bg`. Example: `#15803d`
 - `warning` → `--og-color-warning`: caution status; 4.5:1 on `bg`. Example: `#b45309`
 - `danger` → `--og-color-danger`: destructive actions and errors; 4.5:1 on `bg`. Example: `#b91c1c`
