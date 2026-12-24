@@ -196,7 +196,17 @@ export const OgCommand = forwardRef<HTMLDialogElement, OgCommandProps>(function 
             <div key={groupName || '__default'} className="og-command__group">
               {groupName && <div className="og-command__heading">{groupName}</div>}
               {groupItems.map((item) => {
-                const isSelected = item.id === activeId;
+                const shared = {
+                  role: 'option',
+                  'aria-selected': item.id === activeId,
+                  'data-cmd-id': item.id,
+                  className: 'og-command__item',
+                  onMouseEnter: () => {
+                    const idx = enabled.indexOf(item);
+                    if (idx >= 0) setActiveIdx(idx);
+                  },
+                  onClick: () => activate(item),
+                };
                 const innerContent = (
                   <>
                     {item.icon && (
@@ -216,37 +226,11 @@ export const OgCommand = forwardRef<HTMLDialogElement, OgCommandProps>(function 
                   </>
                 );
                 return item.href ? (
-                  <a
-                    key={item.id}
-                    href={item.href}
-                    role="option"
-                    aria-selected={isSelected}
-                    aria-disabled={item.disabled || undefined}
-                    data-cmd-id={item.id}
-                    className="og-command__item"
-                    onMouseEnter={() => {
-                      const idx = enabled.findIndex((x) => x.id === item.id);
-                      if (idx >= 0) setActiveIdx(idx);
-                    }}
-                    onClick={() => activate(item)}
-                  >
+                  <a key={item.id} href={item.href} aria-disabled={item.disabled || undefined} {...shared}>
                     {innerContent}
                   </a>
                 ) : (
-                  <button
-                    key={item.id}
-                    type="button"
-                    role="option"
-                    aria-selected={isSelected}
-                    disabled={item.disabled}
-                    data-cmd-id={item.id}
-                    className="og-command__item"
-                    onMouseEnter={() => {
-                      const idx = enabled.findIndex((x) => x.id === item.id);
-                      if (idx >= 0) setActiveIdx(idx);
-                    }}
-                    onClick={() => activate(item)}
-                  >
+                  <button key={item.id} type="button" disabled={item.disabled} {...shared}>
                     {innerContent}
                   </button>
                 );

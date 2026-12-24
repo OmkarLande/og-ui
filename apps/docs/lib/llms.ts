@@ -7,7 +7,7 @@ const SITE = 'https://ui.ogom.in';
 
 const intro = `# OG UI
 
-> Open-source UI components as CSS classes (plus a 3 KB behaviour script and optional React wrappers) that read one theme contract, so the same markup renders in ${themes.length} design themes: ${themes.map((t) => t.name).join(', ')}. Set data-og-theme / data-og-mode on <html> (or any element). Components only read --og-* CSS variables.
+> Open-source UI components as CSS classes (plus a 7 KB behaviour script and optional React wrappers) that read one theme contract, so the same markup renders in ${themes.length} design themes: ${themes.map((t) => t.name).join(', ')}. Set data-og-theme / data-og-mode on <html> (or any element). Components only read --og-* CSS variables.
 
 Rules for writing OG UI markup:
 - Use the og-* classes exactly as documented; don't add your own colours or shadows, read --og-* variables instead.

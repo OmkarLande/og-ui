@@ -1,3 +1,5 @@
+@use '../mixins' as *;
+
 // <span class="og-status og-status--success og-status--pulse">
 //   <span class="og-status__dot" aria-hidden="true"></span>
 //   <span class="og-status__label">Running</span>
@@ -29,21 +31,7 @@
     min-width: 0;
   }
 
-  &--accent {
-    --_c: var(--og-color-accent);
-  }
-
-  &--success {
-    --_c: var(--og-color-success);
-  }
-
-  &--warning {
-    --_c: var(--og-color-warning);
-  }
-
-  &--danger {
-    --_c: var(--og-color-danger);
-  }
+  @include status-colors;
 
   &--pulse &__dot::after {
     content: '';

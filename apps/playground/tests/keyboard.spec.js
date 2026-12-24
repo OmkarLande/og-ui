@@ -341,3 +341,155 @@ test('panel: takes the focus, leaves the page usable, gives the focus back', asy
   await expect(panel).toBeHidden();
   await expect(opener).toBeFocused();
 });
+
+/** Load the playground with extra markup at the top of the page, there before og-ui.js starts. */
+async function openWith(page, html) {
+  await page.route('**/?count=0&mode=light', async (route) => {
+    const response = await route.fetch();
+    await route.fulfill({ response, body: (await response.text()).replace(/<body[^>]*>/, (tag) => `${tag}${html}`) });
+  });
+  await page.goto('/?count=0&mode=light');
+}
+
+test('vertical toolbar and tabs: up and down move, left and right do not', async ({ page }) => {
+  const tab = (n, on) =>
+    `<button class="og-tabs__tab" role="tab" aria-controls="v-${n}" aria-selected="${on}" tabindex="${on ? 0 : -1}">Side ${n}</button>`;
+  await openWith(
+    page,
+    `<div class="og-toolbar" role="toolbar" aria-label="Side tools" aria-orientation="vertical">
+      <button class="og-button">Pen</button><button class="og-button" disabled>Off</button><button class="og-button">Line</button>
+    </div>
+    <div class="og-tabs" data-og-tabs>
+      <div class="og-tabs__list" role="tablist" aria-label="Side tabs" aria-orientation="vertical">${tab(1, true)}${tab(2, false)}</div>
+      <div id="v-1" role="tabpanel">One</div><div id="v-2" role="tabpanel" hidden>Two</div>
+    </div>`,
+  );
+  for (const [role, first, last] of [
+    ['button', 'Pen', 'Line'],
+    ['tab', 'Side 1', 'Side 2'],
+  ]) {
+    const item = (name) => page.getByRole(role, { name, exact: true });
+    await item(first).focus();
+    await page.keyboard.press('ArrowRight');
+    await expect(item(first)).toBeFocused();
+    await page.keyboard.press('ArrowDown');
+    await expect(item(last)).toBeFocused();
+    await page.keyboard.press('ArrowDown');
+    await expect(item(first)).toBeFocused(); // wraps
+    await page.keyboard.press('ArrowUp');
+    await expect(item(last)).toBeFocused();
+  }
+  await expect(page.locator('#v-2')).toBeVisible();
+});
+
+test('segmented: all four arrows move and wrap', async ({ page }) => {
+  const item = (name) => page.locator('#demo-segmented').getByRole('radio', { name: new RegExp(`^${name}`) });
+  await item('All').focus();
+  for (const [key, name] of [
+    ['ArrowLeft', 'Failed'],
+    ['ArrowDown', 'All'],
+    ['ArrowUp', 'Failed'],
+    ['ArrowRight', 'All'],
+  ]) {
+    await page.keyboard.press(key);
+    await expect(item(name)).toBeFocused();
+    await expect(item(name)).toHaveAttribute('aria-checked', 'true');
+  }
+});
+
+test('command: arrows move the active option and wrap, Home stays in the input', async ({ page }) => {
+  await page.getByRole('button', { name: 'Open command' }).click();
+  const options = page.locator('#demo-command').getByRole('option');
+  const active = () => options.evaluateAll((all) => all.findIndex((el) => el.getAttribute('aria-selected') === 'true'));
+  const last = (await options.count()) - 1;
+  expect(await active()).toBe(0);
+  await page.keyboard.press('ArrowUp');
+  expect(await active()).toBe(last);
+  await page.keyboard.press('Home');
+  expect(await active()).toBe(last);
+  await page.keyboard.press('ArrowDown');
+  expect(await active()).toBe(0);
+  await page.keyboard.press('ArrowDown');
+  expect(await active()).toBe(1);
+  await expect(page.locator('#demo-command .og-command__input')).toBeFocused();
+});
+
+const timeline = (attrs, height) =>
+  `<ol class="og-timeline ${attrs}>${[1, 2, 3]
+    .map((n) => `<li class="og-timeline__item" style="min-height: ${height}"><span class="og-timeline__marker"></span><button>Step ${n}</button></li>`)
+    .join('')}</ol>`;
+const timelineState = (page) =>
+  page.locator('.og-timeline').first().evaluate((el) => {
+    const items = [...el.children];
+    return {
+      current: items.findIndex((li) => li.getAttribute('aria-current') === 'step'),
+      reached: items.filter((li) => li.hasAttribute('data-reached')).length,
+      progress: Number(el.style.getPropertyValue('--og-timeline-progress')),
+    };
+  });
+
+test('timeline: auto steps run on a timer, pause on focus and jump on click', async ({ page }) => {
+  await openWith(page, timeline('og-timeline--horizontal" data-og-timeline-auto="800"', '4rem'));
+  await expect.poll(async () => (await timelineState(page)).current).toBe(0);
+  await expect.poll(async () => (await timelineState(page)).current).toBe(1);
+  expect((await timelineState(page)).reached).toBe(2);
+  await page.getByRole('button', { name: 'Step 3' }).click();
+  expect(await timelineState(page)).toEqual({ current: 2, reached: 3, progress: 1 });
+  await page.mouse.move(0, 700);
+  await page.waitForTimeout(1200);
+  expect((await timelineState(page)).current).toBe(2); // still focused, so still paused
+  await page.evaluate(() => document.activeElement.blur());
+  await expect.poll(async () => (await timelineState(page)).current).toBe(0); // wraps
+});
+
+for (const attr of ['data-og-timeline-progress', 'data-og-timeline-auto']) {
+  test(`timeline: ${attr} fills as the page scrolls`, async ({ page }) => {
+    await openWith(page, timeline(`" ${attr}`, '30rem'));
+    await expect.poll(async () => (await timelineState(page)).reached).toBe(1);
+    const { progress } = await timelineState(page);
+    await page.mouse.wheel(0, 500);
+    await expect.poll(async () => (await timelineState(page)).reached).toBe(2);
+    expect((await timelineState(page)).progress).toBeGreaterThan(progress);
+    expect((await timelineState(page)).current).toBe(attr.endsWith('auto') ? 1 : -1);
+    await page.mouse.wheel(0, 600);
+    await expect.poll(() => timelineState(page)).toMatchObject({ reached: 3 });
+  });
+}
+
+test('carousel: next, previous and dots move it; the active dot follows', async ({ page }) => {
+  const slides = [1, 2, 3].map((n) => `<div class="og-carousel__slide" role="group" aria-label="${n} of 3">Slide ${n}</div>`).join('');
+  const dots = [1, 2, 3].map((n) => `<button class="og-carousel__dot" aria-label="Slide ${n}"></button>`).join('');
+  await openWith(
+    page,
+    `<div class="og-carousel" data-og-carousel role="region" aria-label="Work"><div class="og-carousel__track" tabindex="0">${slides}</div>
+      <button data-og-carousel-prev>Back</button><button data-og-carousel-next>Forward</button><div class="og-carousel__dots">${dots}</div></div>`,
+  );
+  const carousel = page.getByRole('region', { name: 'Work', exact: true });
+  const active = () =>
+    carousel.locator('.og-carousel__dot').evaluateAll((all) => all.findIndex((dot) => dot.getAttribute('aria-current') === 'true'));
+  expect(await active()).toBe(0);
+  await carousel.getByRole('button', { name: 'Forward' }).click();
+  await expect.poll(active).toBe(1);
+  await carousel.getByRole('button', { name: 'Slide 3' }).click();
+  await expect.poll(active).toBe(2);
+  await carousel.getByRole('button', { name: 'Back' }).click();
+  await expect.poll(active).toBe(1);
+});
+
+test('toast: takes the theme, mode, density and accent of the part of the page it came from', async ({ page }) => {
+  await page.getByRole('button', { name: 'Toast: success' }).evaluate((button) => {
+    const scope = document.createElement('div');
+    for (const [name, value] of Object.entries({ theme: 'clay', mode: 'dark', density: 'compact' })) scope.setAttribute(`data-og-${name}`, value);
+    scope.style.setProperty('--og-accent', '#0ea5e9');
+    button.replaceWith(scope);
+    scope.append(button);
+  });
+  await page.getByRole('button', { name: 'Toast: success' }).click();
+  const toast = page.locator('.og-toast');
+  await expect(toast).toHaveAttribute('data-og-theme', 'clay');
+  await expect(toast).toHaveAttribute('data-og-mode', 'dark');
+  await expect(toast).toHaveAttribute('data-og-density', 'compact');
+  expect(await toast.evaluate((el) => el.style.getPropertyValue('--og-accent'))).toBe('#0ea5e9');
+  await toast.getByRole('button', { name: 'Dismiss' }).click();
+  await expect(toast).toHaveCount(0);
+});

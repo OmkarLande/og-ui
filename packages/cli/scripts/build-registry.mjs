@@ -19,7 +19,6 @@ const out = join(root, 'registry');
 // each item's `meta`, so the CLI, the MCP server and the docs share one source.
 // Node strips the types from this .ts file on import.
 const { components: docs } = await import(pathToFileURL(join(pkgs, '..', 'apps', 'docs', 'lib', 'components.ts')).href);
-const docFor = (slug) => docs.find((d) => d.slug === slug);
 
 const read = (...p) => readFileSync(join(...p), 'utf8');
 const url = (name) => `${REGISTRY_URL}/${name}.json`;
@@ -84,7 +83,7 @@ const cssNames = readdirSync(join(core, 'components'))
   .map((f) => f.slice(0, -4));
 for (const name of cssNames) {
   const code = read(core, 'components', `${name}.css`);
-  const doc = docFor(name);
+  const doc = docs.find((d) => d.slug === name);
   item(name, {
     type: 'registry:component',
     title: doc?.title ?? name,
@@ -100,20 +99,15 @@ for (const name of cssNames) {
       }),
     },
     registryDependencies: [url('og-ui')],
-    files: [file(`og-ui/components/${name}.css`, read(core, 'components', `${name}.css`), `og-ui/components/${name}.css`)],
+    files: [file(`og-ui/components/${name}.css`, code, `og-ui/components/${name}.css`)],
   });
 }
 
 // React: each component ships its own individual `og-<slug>.tsx` file plus only the shared helpers it imports.
-const normalizeReactImports = (code) =>
-  code
-    .replace(/from '\.\.\/util\.js'/g, "from './util.js'")
-    .replace(/from '\.\.\/field\.js'/g, "from './field.js'");
-
-const utilCode = read(reactSrc, 'util.ts');
-const fieldCode = normalizeReactImports(read(reactSrc, 'field.tsx'));
-const utilFile = file('components/og/util.ts', utilCode, 'components/og/util.ts');
-const fieldFile = file('components/og/field.tsx', fieldCode, 'components/og/field.tsx');
+const reactFile = (filename, code) =>
+  file(`components/og/${filename}`, code.replace(/from '\.\.\/(util|field)\.js'/g, "from './$1.js'"), `components/og/${filename}`);
+const utilFile = reactFile('util.ts', read(reactSrc, 'util.ts'));
+const fieldFile = reactFile('field.tsx', read(reactSrc, 'field.tsx'));
 
 // Map filename slug -> [registry item name, CSS component it needs] when they differ.
 const special = {
@@ -141,16 +135,13 @@ for (const filename of reactFiles) {
     });
   }
 
-  const rawCode = read(reactComponents, filename);
-  const code = normalizeReactImports(rawCode);
-  const files = [file(`components/og/${filename}`, code, `components/og/${filename}`), utilFile];
-  if (rawCode.includes('../field.js')) files.push(fieldFile);
+  const code = read(reactComponents, filename);
+  const files = [reactFile(filename, code), utilFile];
+  if (code.includes('../field.js')) files.push(fieldFile);
 
   // Include any local sibling component imports (e.g. og-stat -> og-ticker, og-command -> og-kbd, og-bento -> og-card).
   for (const m of code.matchAll(/from '\.\/(og-[a-z-]+)\.js'/g)) {
-    const depFilename = `${m[1]}.tsx`;
-    const depCode = normalizeReactImports(read(reactComponents, depFilename));
-    files.push(file(`components/og/${depFilename}`, depCode, `components/og/${depFilename}`));
+    files.push(reactFile(`${m[1]}.tsx`, read(reactComponents, `${m[1]}.tsx`)));
   }
 
   item(`${name}-react`, {

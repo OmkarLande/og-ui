@@ -63,19 +63,7 @@
     gap: 0.5rem;
   }
 
-  // Palette tints: og-card--tint-1 … og-card--tint-6. Subtle in most themes,
-  // a full colour fill in brutalism (the theme's tintStrength decides).
-  @for $i from 1 through 6 {
-    &--tint-#{$i} {
-      background: color-mix(
-        in oklab,
-        var(--og-palette-#{$i}) var(--og-tint-strength),
-        var(--og-surface-raised-fill)
-      );
-      --og-color-text-muted: color-mix(in oklab, var(--og-color-on-tint) 72%, transparent);
-      color: var(--og-color-on-tint);
-    }
-  }
+  @include tints;
 
   // A card that floats over content (popover-like). Uses the overlay material,
   // which is the only one allowed to blur.

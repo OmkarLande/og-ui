@@ -77,12 +77,10 @@
 
   &::before {
     @include icon($icon-check, 0.875rem);
-    transform: scale(0);
   }
 
   &:indeterminate::before {
-    -webkit-mask-image: $icon-dash;
-    mask-image: $icon-dash;
+    --_icon: #{$icon-dash};
   }
 }
 

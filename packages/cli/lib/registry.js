@@ -7,6 +7,9 @@ export const registryDir = join(dirname(fileURLToPath(import.meta.url)), '..', '
 
 export const readIndex = () => JSON.parse(readFileSync(join(registryDir, 'index.json'), 'utf8')).items;
 
+export const isComponent = (i) => i.type === 'registry:component' && !i.name.endsWith('-react');
+export const isTheme = (i) => i.name.startsWith('theme-') && !i.name.endsWith('-react'); // not theme-provider-react
+
 export function loadItem(name) {
   if (!/^[a-z0-9-]+$/.test(name)) return null;
   const path = join(registryDir, `${name}.json`);
@@ -14,7 +17,7 @@ export function loadItem(name) {
 }
 
 // Registry dependencies are URLs (for shadcn); here they resolve to the bundled item.
-const nameOf = (dep) => dep.split('/').pop().replace(/\.json$/, '');
+export const nameOf = (dep) => dep.split('/').pop().replace(/\.json$/, '');
 
 /**
  * @param {{ cwd?: string, cssDir?: string, reactDir?: string, overwrite?: boolean, log?: (line: string) => void }} opts

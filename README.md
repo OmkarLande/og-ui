@@ -40,15 +40,19 @@ contract. A new theme is one new file in `packages/tokens/src/themes/`; users ch
   translucency + a highlight. The token build warns when a theme breaks this.
 - Max two shadow layers per surface. Animations stick to `transform`, colours and opacity.
 
-## Components (V1)
+## Components (50)
 
-Actions and display: button, icon button, badge, avatar, card. Forms: input, textarea, select,
-checkbox, radio group, switch, slider. Overlays: dialog, drawer, popover, tooltip, dropdown menu.
-Feedback: toast, alert, progress, skeleton. Navigation and data: tabs, accordion, table, pagination.
+- **Actions and display:** button, badge, avatar, card, surface, kbd, status, stat, chip, code block, toolbar
+- **Forms:** input, textarea, select, checkbox, radio group, switch, slider, swatches, copy field, dropzone
+- **Overlays:** dialog, drawer, popover, dropdown menu, panel, tooltip, command palette
+- **Feedback:** toast, alert, progress, skeleton, empty state
+- **Navigation and data:** tabs, accordion, table, pagination, segmented, breadcrumb, stepper
+- **Motion and layout:** marquee, ticker, spotlight, beam, bento
+- **Pages:** navbar, footer, section, prose, timeline, carousel, frame, hover list, link preview
 
 They're built on native elements (`<dialog>`, `<details>`, the popover API, real form inputs), so
-focus trapping, Esc, light dismiss and screen-reader semantics come from the browser. One small
-script adds the rest (menu and tab arrow keys, popover placement, slider fill, toasts):
+focus trapping, Esc, light dismiss and screen-reader semantics come from the browser. One script
+(7 KB gzipped) adds the rest, such as arrow keys, popover placement, table sorting and toasts:
 
 ```js
 import { initOgUI, ogToast } from '@og-ui/core/og-ui.js';

@@ -29,10 +29,7 @@
     opacity: 1;
   }
 
-  &:focus-visible {
-    outline: 2px solid var(--og-color-focus-ring);
-    outline-offset: 2px;
-  }
+  @include focus-ring;
 
   @media (hover: hover) and (pointer: fine) {
     &:hover:not(:disabled, :read-only, [aria-invalid='true']) {
@@ -57,17 +54,12 @@
     outline-color: var(--og-color-danger);
   }
 
-  // <textarea class="og-input og-input--multiline"> or <textarea class="og-textarea">
-  &--multiline {
-    height: auto;
-    min-height: 5.5rem;
-    padding: 0.625rem calc(var(--og-control-px) * 0.875);
-    border-radius: var(--og-radius-md);
-    resize: vertical;
-  }
 }
 
-.og-textarea {
+// <textarea class="og-input og-input--multiline"> or <textarea class="og-textarea">
+.og-input--multiline,
+.og-textarea,
+.og-textarea--multiline {
   height: auto;
   min-height: 5.5rem;
   padding: 0.625rem calc(var(--og-control-px) * 0.875);

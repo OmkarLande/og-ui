@@ -90,24 +90,22 @@
     @include focus-ring;
   }
 
-  &--success {
-    --_c: var(--og-color-success);
-    background: color-mix(in oklab, var(--_c) 7%, var(--og-surface-overlay-fill));
+  // A toast with its own [data-og-theme] keeps the overlay material rather than base.scss's page background.
+  &[data-og-theme] {
+    background: var(--og-surface-overlay-fill);
+    background-image: none;
   }
 
-  &--warning {
-    --_c: var(--og-color-warning);
-    background: color-mix(in oklab, var(--_c) 7%, var(--og-surface-overlay-fill));
-  }
+  @include status-colors;
 
+  &--accent,
+  &--success,
+  &--warning,
   &--danger {
-    --_c: var(--og-color-danger);
-    background: color-mix(in oklab, var(--_c) 7%, var(--og-surface-overlay-fill));
-  }
-
-  &--accent {
-    --_c: var(--og-color-accent);
-    background: color-mix(in oklab, var(--_c) 7%, var(--og-surface-overlay-fill));
+    &,
+    &[data-og-theme] {
+      background: color-mix(in oklab, var(--_c) 7%, var(--og-surface-overlay-fill));
+    }
   }
 
   &[data-leaving] {
@@ -116,19 +114,6 @@
     transition:
       opacity var(--og-motion-duration) var(--og-easing),
       transform var(--og-motion-duration) var(--og-easing);
-  }
-}
-
-// Scoped [data-og-theme] toasts must keep the overlay material rather than base.scss's page background.
-.og-toast[data-og-theme] {
-  background: var(--og-surface-overlay-fill);
-  background-image: none;
-
-  &.og-toast--success,
-  &.og-toast--warning,
-  &.og-toast--danger,
-  &.og-toast--accent {
-    background: color-mix(in oklab, var(--_c) 7%, var(--og-surface-overlay-fill));
   }
 }
 

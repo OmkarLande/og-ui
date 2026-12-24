@@ -41,10 +41,6 @@
     background-size: 40% 100%;
     animation: og-progress-slide 1.2s ease-in-out infinite;
 
-    &::-webkit-progress-bar {
-      background: transparent;
-    }
-
     &::-moz-progress-bar {
       background: transparent;
     }

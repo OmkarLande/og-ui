@@ -1,3 +1,5 @@
+@use '../mixins' as *;
+
 // <span class="og-avatar"><img src="…" alt="Omkar" /></span>
 // <span class="og-avatar og-avatar--2" aria-label="Omkar">OM</span>   (initials, palette colour 1–6)
 // Sizes: --sm --lg. Group: <div class="og-avatar-group">…</div>
@@ -28,11 +30,7 @@
     object-fit: cover;
   }
 
-  @for $i from 1 through 6 {
-    &--#{$i} {
-      --_c: var(--og-palette-#{$i});
-    }
-  }
+  @include palette-colors;
 
   &--sm {
     --_s: 1.75rem;

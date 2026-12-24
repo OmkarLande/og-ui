@@ -1,6 +1,6 @@
 # @og-ui/core
 
-Framework-free UI components in SCSS/CSS plus a ~3 KB behaviour script for [OG UI](https://ui.ogom.in). Every component reads `--og-*` variables from `@og-ui/tokens`, so one markup works across all seven themes.
+Framework-free UI components in SCSS/CSS plus a behaviour script of about 7 KB gzipped for [OG UI](https://ui.ogom.in). Every component reads `--og-*` variables from `@og-ui/tokens`, so one markup works across all seven themes.
 
 ## Install
 
@@ -44,18 +44,18 @@ Works seamlessly with **HTML, React, Vue, Angular, Svelte, and Astro**.
 
 | Export | Description |
 |---|---|
-| `@og-ui/core/og-ui.css` | Base styles + all component styles (expanded) |
-| `@og-ui/core/og-ui.min.css` | Minified stylesheet |
+| `@og-ui/core/og-ui.css` | Base styles + all component styles (compressed) |
+| `@og-ui/core/og-ui.min.css` | The same file as `og-ui.css` |
 | `@og-ui/core/base.css` | Page background, backdrop (`grid`, `dots`, `grain`, `photo`), box-sizing |
 | `@og-ui/core/components/<name>.css` | Individual component stylesheet |
 | `@og-ui/core/scss/*` | Raw SCSS source files |
-| `@og-ui/core/og-ui.js` | Behaviour script (`initOgUI`, `ogToast`, `parseTicker`) + TypeScript declarations |
+| `@og-ui/core/og-ui.js` | Behaviour script (`initOgUI`, `ogToast`, `sortTable`, `filterTable`, `animateTicker`, `parseTicker`) + TypeScript declarations |
 
-## Components (47)
+## Components (50)
 
-- **Actions & display:** `button`, `badge`, `avatar`, `card`, `surface`, `kbd`, `status`, `stat`, `chip`, `code-block`
-- **Forms:** `input`, `select`, `checkbox` (includes radio), `switch`, `slider`, `copy-field`, `dropzone`
-- **Overlays:** `dialog` (includes drawer), `popover` (includes dropdown menu), `tooltip`, `command`
+- **Actions & display:** `button`, `badge`, `avatar`, `card`, `surface`, `kbd`, `status`, `stat`, `chip`, `code-block`, `toolbar`
+- **Forms:** `input`, `select`, `checkbox` (includes radio), `switch`, `slider`, `swatches`, `copy-field`, `dropzone`
+- **Overlays:** `dialog` (includes drawer), `popover` (includes dropdown menu), `panel`, `tooltip`, `command`
 - **Feedback:** `toast`, `alert`, `progress`, `skeleton`, `empty-state`
 - **Navigation & data:** `tabs`, `accordion`, `table`, `pagination`, `segmented`, `breadcrumb`, `stepper`
 - **Motion & layout:** `marquee`, `ticker`, `spotlight`, `beam`, `bento`

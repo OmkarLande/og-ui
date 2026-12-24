@@ -44,19 +44,5 @@
     line-height: 1.5;
   }
 
-  &--accent {
-    --_c: var(--og-color-accent);
-  }
-
-  &--success {
-    --_c: var(--og-color-success);
-  }
-
-  &--warning {
-    --_c: var(--og-color-warning);
-  }
-
-  &--danger {
-    --_c: var(--og-color-danger);
-  }
+  @include status-colors;
 }
