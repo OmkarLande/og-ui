@@ -1,5 +1,11 @@
 # @og-ui/cli
 
+## 0.6.1
+
+### Patch Changes
+
+- The bundled Clean theme has the new light page, `#f2f0ef` (was `#faf9f6`).
+
 ## 0.6.0
 
 ### Minor Changes

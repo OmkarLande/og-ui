@@ -1,5 +1,12 @@
 # @og-ui/core
 
+## 0.7.1
+
+### Patch Changes
+
+- Updated dependencies [a703c8c]
+  - @og-ui/tokens@0.5.0
+
 ## 0.7.0
 
 ### Minor Changes
