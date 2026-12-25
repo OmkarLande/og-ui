@@ -1,5 +1,11 @@
 # @og-ui/cli
 
+## 0.6.3
+
+### Patch Changes
+
+- 7f5f013: The one-time code takes digits only: typed letters are refused and a pasted "G-123456" becomes 123456. For codes with letters, set `inputmode="text"`. The React component also turns off spellcheck.
+
 ## 0.6.2
 
 ### Patch Changes
