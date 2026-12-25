@@ -68,6 +68,7 @@ export function initOgUI(root = document) {
   // Before the page's own listeners, so they never see handles that have crossed.
   on(document, 'input', onRangeInput, true);
   on(document, 'click', onStep);
+  on(document, 'beforeinput', onCodeInput);
   on(document, 'paste', onCodePaste);
   on(document, 'focusin input selectionchange', markCodeBox);
   on(document, 'reset', () => setTimeout(() => (syncSliders(document), syncFormControls(document))));
@@ -682,12 +683,20 @@ function syncNumberInput(box) {
   }
 }
 
-/** "123 456" and "123-456" are one code; maxlength would cut off the end. */
+/** inputmode="numeric" only picks the phone keyboard, so a code of digits has to refuse the rest itself. */
+function onCodeInput(event) {
+  if (closest(event, '.og-otp__input')?.inputMode === 'numeric' && /[^0-9]/.test(event.data ?? '')) event.preventDefault();
+}
+
+/** "123 456" and "123-456" are one code; maxlength would cut off the end. A code of digits loses its letters too. */
 function onCodePaste(event) {
-  const text = closest(event, '.og-otp__input') && event.clipboardData?.getData('text');
-  if (!text || !/[\s-]/.test(text)) return;
+  const input = closest(event, '.og-otp__input');
+  const text = input && event.clipboardData?.getData('text');
+  if (!text) return;
+  const code = text.replace(input.inputMode === 'numeric' ? /[^0-9]/g : /[\s-]/g, '');
+  if (code === text) return;
   event.preventDefault();
-  document.execCommand('insertText', false, text.replace(/[\s-]/g, ''));
+  if (code) document.execCommand('insertText', false, code);
 }
 
 /** Marks the boxes under the caret or the selection. A full code keeps its last box. */

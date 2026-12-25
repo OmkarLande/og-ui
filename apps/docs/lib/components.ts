@@ -1255,6 +1255,7 @@ export function VerifyPhone({ onCode }: { onCode: (code: string) => void }) {
     notes: [
       'autocomplete="one-time-code" lets phones offer the code from a text message.',
       'One box for each character of maxlength. The boxes are decoration, so they are aria-hidden.',
+      'With inputmode="numeric" only digits go in. For a code with letters, use inputmode="text", your own pattern and spellcheck="false".',
       'A pasted “123 456” or “123-456” loses its space or dash.',
     ],
   },
