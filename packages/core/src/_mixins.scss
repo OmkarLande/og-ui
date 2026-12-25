@@ -39,6 +39,21 @@ $accent-text: color-mix(in oklab, var(--og-color-accent) 55%, var(--og-color-tex
   }
 }
 
+// Text fields match :focus-visible on every click, so a ring around them would jump out each time. They
+// recolour their own edge instead. An outline, so it also shows in themes without borders.
+@mixin field-focus {
+  --_line: max(var(--og-border-width), 1.5px);
+
+  outline: var(--_line) solid var(--og-color-focus-ring);
+  outline-offset: calc(-1 * var(--_line));
+
+  // Forced colours paint the border and the outline alike, so the edge needs its own colour and width.
+  @media (forced-colors: active) {
+    outline: 3px solid Highlight;
+    outline-offset: -3px;
+  }
+}
+
 // Only cheap properties animate. Shadows change instantly on most frames that matter.
 @mixin interactive-transition {
   transition-property: transform, background-color, border-color, color, box-shadow;

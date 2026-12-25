@@ -27,7 +27,9 @@
 
     @include disabled;
 
-    @include focus-ring;
+    &:focus-visible {
+      @include field-focus;
+    }
 
     @media (hover: hover) and (pointer: fine) {
       &:hover:not(:disabled) {

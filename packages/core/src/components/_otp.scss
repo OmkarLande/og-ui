@@ -7,7 +7,7 @@
 // </div>
 // One real input over a row of empty boxes, so paste, autofill, selection and backspace are the browser's own.
 // The letters line up with the boxes because they are monospace and spaced by one box and one gap.
-// og-ui.js takes the spaces and dashes out of a pasted code.
+// og-ui.js takes the spaces and dashes out of a pasted code and marks the active box with data-active.
 .og-otp {
   --_box: var(--og-control-h-md);
   --_gap: 0.5rem;
@@ -15,6 +15,7 @@
 
   position: relative;
   display: inline-grid;
+  direction: ltr; // codes read left to right in every language
   grid-auto-columns: var(--_box);
   grid-auto-flow: column;
   gap: var(--_gap);
@@ -27,11 +28,6 @@
   font-family: var(--og-font-mono);
   font-size: var(--_size);
 
-  &:has(:focus-visible) {
-    outline: 2px solid var(--og-color-focus-ring);
-    outline-offset: 3px;
-  }
-
   &:has(:disabled) {
     opacity: 0.5;
   }
@@ -42,6 +38,12 @@
     // As on the checkbox: the inset border alone vanishes on light glass.
     border-color: color-mix(in oklab, var(--og-color-text-muted) 55%, var(--og-surface-inset-border));
     border-radius: inherit;
+  }
+
+  // The box the next character goes in. Until og-ui.js marks one, all of them.
+  &:has(:focus-visible) &__box[data-active],
+  &:has(:focus-visible):not(:has([data-active])) &__box {
+    @include field-focus;
   }
 
   &:has([aria-invalid='true']) &__box {

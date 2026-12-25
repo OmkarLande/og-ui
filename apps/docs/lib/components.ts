@@ -968,7 +968,7 @@ export function ApiCredentials() {
         label: 'Upload dropzone',
         html: `<label class="og-dropzone" data-og-dropzone style="width: 100%; max-width: 26rem">
   <input type="file" class="og-dropzone__input" multiple />
-  <span class="og-dropzone__icon" aria-hidden="true">${SVG_FOLDER}</span>
+  <span class="og-dropzone__icon" aria-hidden="true"></span>
   <span class="og-dropzone__title">Drop files here or click to browse</span>
   <span class="og-dropzone__description">Upload builds, archives or assets up to 100 MB</span>
 </label>`,

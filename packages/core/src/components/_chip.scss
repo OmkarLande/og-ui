@@ -37,6 +37,7 @@
     min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
+    line-height: 1.5; // room for g, p and y inside the clip
   }
 
   &__icon,

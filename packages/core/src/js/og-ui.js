@@ -9,7 +9,7 @@
  *     tabs ([data-og-tabs]) and segmented controls ([data-og-segmented])
  *   - Enter to send in .og-prompt, collapsing .og-sidebar, and focus after approving a step in .og-steps
  *   - the filled part of range sliders (.og-slider)
- *   - two-handle ranges (.og-range), the buttons of number inputs ([data-og-step]) and pasting into .og-otp
+ *   - two-handle ranges (.og-range), the buttons of number inputs ([data-og-step]) and .og-otp (pasting, the active box)
  *   - sortable table columns (.og-table__sort) and row filters ([data-og-filter])
  *   - ogToast() notifications
  *   - the pointer light of .og-spotlight, count-up tickers ([data-og-ticker]) and
@@ -69,6 +69,7 @@ export function initOgUI(root = document) {
   on(document, 'input', onRangeInput, true);
   on(document, 'click', onStep);
   on(document, 'paste', onCodePaste);
+  on(document, 'focusin input selectionchange', markCodeBox);
   on(document, 'reset', () => setTimeout(() => (syncSliders(document), syncFormControls(document))));
   on(document, 'toggle', onToggle, true);
   on(document, 'dragenter dragover', onDragOver);
@@ -625,6 +626,7 @@ function syncSliders(root) {
 function syncFormControls(root) {
   root.querySelectorAll?.('.og-range').forEach((range) => syncRange(range));
   root.querySelectorAll?.('.og-number-input').forEach(syncNumberInput);
+  markCodeBox(); // an autofocused code was focused before the listeners were on
 }
 
 function onRangeInput(event) {
@@ -686,6 +688,16 @@ function onCodePaste(event) {
   if (!text || !/[\s-]/.test(text)) return;
   event.preventDefault();
   document.execCommand('insertText', false, text.replace(/[\s-]/g, ''));
+}
+
+/** Marks the boxes under the caret or the selection. A full code keeps its last box. */
+function markCodeBox() {
+  const input = document.activeElement;
+  // selectionStart is null on types without a caret, such as number.
+  if (!input?.matches('.og-otp__input') || input.selectionStart === null) return;
+  const boxes = input.parentElement.querySelectorAll('.og-otp__box');
+  const start = Math.min(input.selectionStart, boxes.length - 1);
+  boxes.forEach((box, i) => box.toggleAttribute('data-active', i === start || (i > start && i < input.selectionEnd)));
 }
 
 // ---------------------------------------------------------------------------

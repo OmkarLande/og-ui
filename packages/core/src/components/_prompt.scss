@@ -28,8 +28,7 @@
 
   // The box is the field, so the box shows the focus.
   &:has(&__input:focus-visible) {
-    outline: 2px solid var(--og-color-focus-ring);
-    outline-offset: 2px;
+    @include field-focus;
   }
 
   &__attachments {
@@ -58,6 +57,10 @@
     line-height: 1.5;
     resize: vertical;
     overscroll-behavior: contain;
+
+    &:focus-visible {
+      outline: 0;
+    }
 
     @supports (field-sizing: content) {
       field-sizing: content;
