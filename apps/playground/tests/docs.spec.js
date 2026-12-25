@@ -137,6 +137,15 @@ test('docs: table sorts by a column and filters by one column', async ({ page })
   await expect(preview.locator('tbody tr:not([hidden])')).toHaveCount(2); // Northwind, Studio Nord
 });
 
+test('docs: the site styles for code, keys and focus stay out of the previews', async ({ page }) => {
+  await page.goto(`${site}/docs/components/copy-field/`);
+  await expect(page.locator('.d-preview .og-copy-field__value').first()).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  await page.goto(`${site}/docs/components/prompt/`);
+  const input = page.locator('.d-preview .og-prompt__input').first();
+  await input.click();
+  await expect(input).toHaveCSS('outline-style', 'none');
+});
+
 test('docs: the mode switch works, survives a reload and carries between home and docs', async ({ page }) => {
   const html = page.locator('html');
   const bg = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);

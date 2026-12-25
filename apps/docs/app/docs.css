@@ -31,12 +31,13 @@ html:root {
   color: inherit;
 }
 
-.d-body :focus-visible {
+/* :where and :not([data-og-theme] *): these are for the docs' own text, and must not restyle the previews. */
+:where(.d-body :focus-visible) {
   outline: 2px solid var(--d-soft);
   outline-offset: 2px;
 }
 
-.d-body code {
+:where(.d-body code:not([data-og-theme] *)) {
   font-family: var(--d-font-mono), ui-monospace, monospace;
   font-size: 0.875em;
 }
@@ -152,7 +153,7 @@ html:root {
 
 /* Search (Ctrl+K) ----------------------------------------------------------- */
 
-.d-body kbd {
+:where(.d-body kbd:not([data-og-theme] *)) {
   padding: 0.0625rem 0.375rem;
   border: 1px solid var(--d-border);
   border-radius: 6px;
@@ -416,7 +417,7 @@ html:root {
   width: 24px;
   height: 24px;
   padding: 0;
-  border: 2px solid transparent;
+  border: 0;
   border-radius: 999px;
   cursor: pointer;
   transition: transform 150ms var(--d-ease), box-shadow 150ms;
@@ -783,7 +784,7 @@ html:root {
   user-select: none;
 }
 
-.d-body :not(pre) > code {
+:where(.d-body :not(pre) > code:not([data-og-theme] *)) {
   padding: 0.125em 0.375em;
   border-radius: 6px;
   background: var(--d-raised-2);
@@ -816,6 +817,9 @@ html:root {
   align-self: start;
   max-height: calc(100vh - var(--d-header-h) - 3rem);
   overflow-y: auto;
+  padding-right: 0.75rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--d-border) transparent;
   font-size: 0.9375rem;
 }
 
@@ -1189,7 +1193,7 @@ html[data-og-mode='dark'] .agent-tab[aria-selected='true'] .is-ink {
     position: static;
     max-height: none;
     overflow: visible;
-    padding-bottom: 0;
+    padding: 0;
     border-bottom: 0;
   }
 

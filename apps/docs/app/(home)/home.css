@@ -51,12 +51,12 @@ html:root {
   color: inherit;
 }
 
-.h-body :focus-visible {
+:where(.h-body :focus-visible) {
   outline: 2px solid var(--h-soft);
   outline-offset: 2px;
 }
 
-.h-body code {
+:where(.h-body code:not([data-og-theme] *)) {
   font-family: var(--h-font-mono);
 }
 

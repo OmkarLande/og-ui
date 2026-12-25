@@ -844,6 +844,37 @@ test('one-time code: one input, native editing, a pasted code loses its space', 
   await expect(code).toHaveValue('987654');
 });
 
+test('one-time code: the box the next character goes in is marked', async ({ page }) => {
+  const active = () => page.locator('#demo-otp ~ .og-otp__box').evaluateAll((boxes) => boxes.flatMap((b, i) => (b.hasAttribute('data-active') ? i : [])));
+  await page.locator('#demo-otp').focus();
+  await expect.poll(active).toEqual([0]);
+  await page.keyboard.type('12');
+  await expect.poll(active).toEqual([2]);
+  await page.keyboard.press('ArrowLeft');
+  await expect.poll(active).toEqual([1]);
+  await page.keyboard.press('ControlOrMeta+A');
+  await expect.poll(active).toEqual([0, 1]);
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.type('3456');
+  await expect.poll(active).toEqual([5]);
+});
+
+test('text fields: a click recolours the edge, with no ring outside it', async ({ page }) => {
+  for (const [click, field] of [
+    ['.og-input', '.og-input'],
+    ['#demo-prompt .og-prompt__input', '#demo-prompt'],
+    ['#demo-seats', '#demo-number'],
+  ]) {
+    await page.locator(click).first().click();
+    const outline = await page.locator(field).first().evaluate((el) => {
+      const s = getComputedStyle(el);
+      return { style: s.outlineStyle, outside: parseFloat(s.outlineWidth) + parseFloat(s.outlineOffset) };
+    });
+    expect(outline.style, field).toBe('solid');
+    expect(outline.outside, field).toBeLessThanOrEqual(0);
+  }
+});
+
 test('ring, sparkline and rating display have a name and a value', async ({ page }) => {
   await expect(page.getByRole('progressbar', { name: 'Storage used' })).toHaveAttribute('aria-valuenow', '72');
   await expect(page.getByRole('meter', { name: 'Battery' })).toBeVisible();

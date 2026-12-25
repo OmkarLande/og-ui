@@ -72,7 +72,8 @@
     background: var(--og-surface-raised-fill);
     color: $accent-text;
 
-    &::before {
+    // Your own icon replaces this one.
+    &:empty::before {
       @include icon($icon-upload, 1.125rem);
     }
   }

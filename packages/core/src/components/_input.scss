@@ -29,7 +29,9 @@
     opacity: 1;
   }
 
-  @include focus-ring;
+  &:focus-visible {
+    @include field-focus;
+  }
 
   @media (hover: hover) and (pointer: fine) {
     &:hover:not(:disabled, :read-only, [aria-invalid='true']) {
@@ -51,9 +53,7 @@
   &[aria-invalid='true'] {
     border-color: var(--og-color-danger);
     box-shadow: var(--og-surface-inset-shadow), 0 0 0 2px var(--og-color-danger);
-    outline-color: var(--og-color-danger);
   }
-
 }
 
 // <textarea class="og-input og-input--multiline"> or <textarea class="og-textarea">
