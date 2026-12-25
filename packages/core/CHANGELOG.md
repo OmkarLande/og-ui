@@ -1,5 +1,15 @@
 # @og-ui/core
 
+## 0.8.0
+
+### Minor Changes
+
+- dd3acb4: Text fields no longer get a ring when you click into them: input, textarea, select, prompt and number input recolour their own edge instead. The one-time code marks the active box. Chips stop cutting off g, p and y, and your own icon in a dropzone replaces the default one instead of joining it.
+
+### Patch Changes
+
+- 964243a: `og-ui.css` and `components/tooltip.css` no longer carry a hidden byte-order mark before their first rule, so the page background applies on `:root` without `data-og-theme`. The built CSS is now plain ASCII.
+
 ## 0.7.1
 
 ### Patch Changes

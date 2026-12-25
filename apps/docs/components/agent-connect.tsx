@@ -51,7 +51,7 @@ export function AgentConnect() {
   const safePartIdx = Math.min(partIdx, current.commands.length - 1);
 
   return (
-    <div className="agent-wrap" data-reveal>
+    <div className="agent-wrap">
       <div className="agent-tabs" role="tablist" aria-label="Coding agent" onKeyDown={onTabKeyDown}>
         {agents.map((a) => {
           const active = a.id === selectedId;

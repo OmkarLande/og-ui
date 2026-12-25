@@ -74,7 +74,7 @@ export function HomeFrame({ themes }: { themes: ThemeSummary[] }) {
             aria-pressed={t.name === theme}
             onClick={() => setTheme(t.name)}
           >
-            {t.label.split(' / ')[0]}
+            {t.label}
           </button>
         ))}
         <button
@@ -91,7 +91,7 @@ export function HomeFrame({ themes }: { themes: ThemeSummary[] }) {
             <select aria-label="Theme" value={theme} onChange={(e) => setTheme(e.target.value)}>
               {themes.map((t) => (
                 <option key={t.name} value={t.name}>
-                  {t.label.split(' / ')[0]}
+                  {t.label}
                 </option>
               ))}
             </select>

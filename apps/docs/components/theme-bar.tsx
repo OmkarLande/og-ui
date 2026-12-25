@@ -29,7 +29,7 @@ export function ThemeBar({ compact }: { compact?: boolean }) {
   const { themes, theme, mode, accent, backdrop, density, light, dark, setTheme, setMode, setAccent, setBackdrop, setDensity, setLight, setDark } =
     usePreviewTheme();
   // The picker starts from the theme's own colour.
-  const { page } = themes.find((t) => t.name === theme) ?? themes[0]!;
+  const page = themes.find((t) => t.name === theme)?.page ?? { light: '#808080', dark: '#808080' };
 
   return (
     <div className={compact ? 'd-themebar d-themebar--compact' : 'd-themebar'}>

@@ -32,48 +32,46 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
   );
 
   return (
-    <div>
-      <article className="d-article">
-        <p className="d-eyebrow">{doc.group}</p>
-        <h1>{doc.title}</h1>
-        <p className="d-lead">{doc.summary}</p>
-        <div className="d-sticky">
-          <ThemeBar compact />
-        </div>
+    <article className="d-article">
+      <p className="d-eyebrow">{doc.group}</p>
+      <h1>{doc.title}</h1>
+      <p className="d-lead">{doc.summary}</p>
+      <div className="d-sticky">
+        <ThemeBar compact />
+      </div>
 
-        <section className="d-example">{example(first!)}</section>
+      <section className="d-example">{example(first!)}</section>
 
+      <section className="d-example">
+        <h2 id="installation">Installation</h2>
+        <InstallTabs cli={cli} react />
+      </section>
+
+      <section className="d-example">
+        <h2 id="usage">Usage</h2>
+        <CodeBlock code={doc.react} lang="tsx" />
+      </section>
+
+      {rest.length > 0 && (
         <section className="d-example">
-          <h2 id="installation">Installation</h2>
-          <InstallTabs cli={cli} react />
+          <h2 id="examples">Examples</h2>
+          {rest.map((v) => (
+            <div key={v.label} className="d-example__item">
+              <h3 id={slugify(v.label)}>{v.label}</h3>
+              {example(v)}
+            </div>
+          ))}
         </section>
+      )}
 
-        <section className="d-example">
-          <h2 id="usage">Usage</h2>
-          <CodeBlock code={doc.react} lang="tsx" />
-        </section>
-
-        {rest.length > 0 && (
-          <section className="d-example">
-            <h2 id="examples">Examples</h2>
-            {rest.map((v) => (
-              <div key={v.label} className="d-example__item">
-                <h3 id={slugify(v.label)}>{v.label}</h3>
-                {example(v)}
-              </div>
-            ))}
-          </section>
-        )}
-
-        <section className="d-example">
-          <h2 id="accessibility">Accessibility</h2>
-          <ul>
-            {[...doc.keyboard, ...(doc.notes ?? [])].map((k) => (
-              <li key={k}>{k}</li>
-            ))}
-          </ul>
-        </section>
-      </article>
-    </div>
+      <section className="d-example">
+        <h2 id="accessibility">Accessibility</h2>
+        <ul>
+          {[...doc.keyboard, ...(doc.notes ?? [])].map((k) => (
+            <li key={k}>{k}</li>
+          ))}
+        </ul>
+      </section>
+    </article>
   );
 }

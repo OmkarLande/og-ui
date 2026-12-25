@@ -15,7 +15,11 @@ const dist = join(root, 'dist');
 mkdirSync(join(dist, 'components'), { recursive: true });
 
 const banner = (what) => `/*! OG UI ${what} | MIT | https://ui.ogom.in */\n`;
-const compile = (file) => sass.compile(file, { style: 'compressed', loadPaths: [src] }).css;
+// No charset: Sass would add a BOM, and after the banner it breaks the first selector.
+const sassOptions = { style: 'compressed', charset: false, loadPaths: [src] };
+// Sass turns escapes like '\2003' into raw characters; turn them back so any page charset works.
+const ascii = (css) => css.replace(/[^\x00-\x7f]/gu, (c) => `\\${c.codePointAt(0).toString(16)} `);
+const compile = (file) => ascii(sass.compile(file, sassOptions).css);
 const kb = (s) => `${(Buffer.byteLength(s) / 1024).toFixed(1)} KB`;
 
 const min = banner('core') + compile(join(src, 'og-ui.scss'));
@@ -30,7 +34,7 @@ const components = readdirSync(join(src, 'components'))
 
 for (const name of components) {
   // Each component compiles on its own so it can be downloaded alone.
-  const css = sass.compileString(`@use 'components/${name}';`, { style: 'compressed', loadPaths: [src] }).css;
+  const css = ascii(sass.compileString(`@use 'components/${name}';`, sassOptions).css);
   writeFileSync(join(dist, 'components', `${name}.css`), banner(name) + css + '\n');
 }
 console.log(`  ✓ dist/components/*.css (${components.join(', ')})`);

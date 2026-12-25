@@ -1,5 +1,13 @@
 # @og-ui/react
 
+## 0.7.1
+
+### Patch Changes
+
+- Updated dependencies [dd3acb4]
+- Updated dependencies [964243a]
+  - @og-ui/core@0.8.0
+
 ## 0.7.0
 
 ### Minor Changes

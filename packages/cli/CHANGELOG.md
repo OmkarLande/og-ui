@@ -1,5 +1,11 @@
 # @og-ui/cli
 
+## 0.6.2
+
+### Patch Changes
+
+- The bundled components have the calmer field focus, the chip and dropzone fixes and the tooltip stylesheet fix from `@og-ui/core` 0.8.0.
+
 ## 0.6.1
 
 ### Patch Changes
