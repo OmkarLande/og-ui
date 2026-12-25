@@ -1,6 +1,6 @@
 {
   "name": "@og-ui/react",
-  "version": "0.7.1",
+  "version": "0.7.2",
   "description": "Thin, typed React components over the OG UI CSS classes. No styling of their own.",
   "license": "MIT",
   "author": "OmkarLande",
