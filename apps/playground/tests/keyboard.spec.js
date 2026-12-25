@@ -860,10 +860,14 @@ test('one-time code: the box the next character goes in is marked', async ({ pag
 });
 
 test('text fields: a click recolours the edge, with no ring outside it', async ({ page }) => {
+  // Focused without a click, which opens the native list.
+  await page.locator('.og-select select').first().focus();
+  await expect(page.locator('.og-select select').first()).toHaveCSS('outline-style', 'solid');
   for (const [click, field] of [
     ['.og-input', '.og-input'],
     ['#demo-prompt .og-prompt__input', '#demo-prompt'],
     ['#demo-seats', '#demo-number'],
+    ['#demo-otp', '#demo-otp ~ .og-otp__box[data-active]'],
   ]) {
     await page.locator(click).first().click();
     const outline = await page.locator(field).first().evaluate((el) => {
@@ -873,6 +877,24 @@ test('text fields: a click recolours the edge, with no ring outside it', async (
     expect(outline.style, field).toBe('solid');
     expect(outline.outside, field).toBeLessThanOrEqual(0);
   }
+});
+
+test('dropzone: your own icon replaces the default one', async ({ page }) => {
+  const before = () => page.locator('.og-dropzone__icon').first().evaluate((el) => getComputedStyle(el, '::before').content);
+  expect(await before()).not.toBe('none');
+  await page.locator('.og-dropzone__icon').first().evaluate((el) => el.append(document.createElement('i')));
+  expect(await before()).toBe('none');
+});
+
+test('text fields: focus shows in forced colours', async ({ page }) => {
+  await page.emulateMedia({ forcedColors: 'active' });
+  await page.locator('.og-input').first().focus();
+  await expect(page.locator('.og-input').first()).toHaveCSS('outline-width', '3px');
+});
+
+test('one-time code: a field focused before og-ui.js starts gets its box marked', async ({ page }) => {
+  await openWith(page, '<div class="og-otp"><input class="og-otp__input" autofocus><span class="og-otp__box"></span><span class="og-otp__box"></span></div>');
+  await expect(page.locator('.og-otp__box[data-active]')).toHaveCount(1);
 });
 
 test('ring, sparkline and rating display have a name and a value', async ({ page }) => {

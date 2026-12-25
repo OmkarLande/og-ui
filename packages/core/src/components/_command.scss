@@ -88,6 +88,10 @@
     font-size: 0.9375rem;
     outline: none;
 
+    &:focus-visible {
+      outline: 0;
+    }
+
     &::placeholder {
       color: var(--og-color-text-muted);
       opacity: 1;

@@ -15,6 +15,7 @@
 
   position: relative;
   display: inline-grid;
+  direction: ltr; // codes read left to right in every language
   grid-auto-columns: var(--_box);
   grid-auto-flow: column;
   gap: var(--_gap);

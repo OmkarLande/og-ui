@@ -58,6 +58,10 @@
     resize: vertical;
     overscroll-behavior: contain;
 
+    &:focus-visible {
+      outline: 0;
+    }
+
     @supports (field-sizing: content) {
       field-sizing: content;
       min-height: 0;

@@ -626,6 +626,7 @@ function syncSliders(root) {
 function syncFormControls(root) {
   root.querySelectorAll?.('.og-range').forEach((range) => syncRange(range));
   root.querySelectorAll?.('.og-number-input').forEach(syncNumberInput);
+  markCodeBox(); // an autofocused code was focused before the listeners were on
 }
 
 function onRangeInput(event) {
@@ -692,7 +693,8 @@ function onCodePaste(event) {
 /** Marks the boxes under the caret or the selection. A full code keeps its last box. */
 function markCodeBox() {
   const input = document.activeElement;
-  if (!input?.matches('.og-otp__input')) return;
+  // selectionStart is null on types without a caret, such as number.
+  if (!input?.matches('.og-otp__input') || input.selectionStart === null) return;
   const boxes = input.parentElement.querySelectorAll('.og-otp__box');
   const start = Math.min(input.selectionStart, boxes.length - 1);
   boxes.forEach((box, i) => box.toggleAttribute('data-active', i === start || (i > start && i < input.selectionEnd)));

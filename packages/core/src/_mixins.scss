@@ -46,6 +46,12 @@ $accent-text: color-mix(in oklab, var(--og-color-accent) 55%, var(--og-color-tex
 
   outline: var(--_line) solid var(--og-color-focus-ring);
   outline-offset: calc(-1 * var(--_line));
+
+  // Forced colours paint the border and the outline alike, so the edge needs its own colour and width.
+  @media (forced-colors: active) {
+    outline: 3px solid Highlight;
+    outline-offset: -3px;
+  }
 }
 
 // Only cheap properties animate. Shadows change instantly on most frames that matter.
