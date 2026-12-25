@@ -1218,7 +1218,7 @@ export function StayRating({ average }: { average: number }) {
         html: `<div class="og-field">
   <label class="og-label" for="{id}">Code from your phone</label>
   <div class="og-otp">
-    <input class="og-otp__input" id="{id}" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" />
+    <input class="og-otp__input" id="{id}" inputmode="numeric" autocomplete="one-time-code" spellcheck="false" pattern="[0-9]{6}" maxlength="6" />
     <span class="og-otp__box" aria-hidden="true"></span>
     <span class="og-otp__box" aria-hidden="true"></span>
     <span class="og-otp__box" aria-hidden="true"></span>
@@ -1255,6 +1255,7 @@ export function VerifyPhone({ onCode }: { onCode: (code: string) => void }) {
     notes: [
       'autocomplete="one-time-code" lets phones offer the code from a text message.',
       'One box for each character of maxlength. The boxes are decoration, so they are aria-hidden.',
+      'With inputmode="numeric" only digits go in. For a code with letters, use inputmode="text", your own pattern and spellcheck="false".',
       'A pasted “123 456” or “123-456” loses its space or dash.',
     ],
   },

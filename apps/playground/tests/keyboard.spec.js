@@ -844,6 +844,33 @@ test('one-time code: one input, native editing, a pasted code loses its space', 
   await expect(code).toHaveValue('987654');
 });
 
+test('one-time code: digits only, unless inputmode allows letters', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  const code = page.locator('#demo-otp');
+  const paste = async (text) => {
+    await page.evaluate((t) => navigator.clipboard.writeText(t), text);
+    await page.keyboard.press('ControlOrMeta+A');
+    await page.keyboard.press('ControlOrMeta+V');
+  };
+  await code.focus();
+  await page.keyboard.type('f1g h2-d');
+  await expect(code).toHaveValue('12');
+  await paste('abc');
+  await expect(code).toHaveValue('12');
+  await paste('G-987654');
+  await expect(code).toHaveValue('987654');
+  // A page that handles the paste itself keeps it.
+  await code.evaluate((el) => el.addEventListener('paste', (e) => e.preventDefault(), { once: true }));
+  await paste('G-111111');
+  await expect(code).toHaveValue('987654');
+  await code.evaluate((el) => (el.inputMode = 'text'));
+  await paste('AB1-2CD');
+  await expect(code).toHaveValue('AB12CD');
+  await page.keyboard.press('Backspace');
+  await page.keyboard.type('x');
+  await expect(code).toHaveValue('AB12Cx');
+});
+
 test('one-time code: the box the next character goes in is marked', async ({ page }) => {
   const active = () => page.locator('#demo-otp ~ .og-otp__box').evaluateAll((boxes) => boxes.flatMap((b, i) => (b.hasAttribute('data-active') ? i : [])));
   await page.locator('#demo-otp').focus();

@@ -14,7 +14,7 @@ export interface OgOtpProps extends Omit<ComponentPropsWithoutRef<'input'>, 'max
 
 export type OtpProps = OgOtpProps;
 
-/** A one-time code: one real input over a row of boxes. For letters, pass inputMode="text" and your own pattern. */
+/** A one-time code: one real input over a row of boxes. Takes digits only. For letters, pass inputMode="text" and your own pattern. */
 export const OgOtp = forwardRef<HTMLInputElement, OgOtpProps>(function OgOtp(
   { length = 6, label, hint, error, required, id, className, 'aria-describedby': describedBy, ...props },
   ref,
@@ -35,6 +35,7 @@ export const OgOtp = forwardRef<HTMLInputElement, OgOtpProps>(function OgOtp(
           className="og-otp__input"
           inputMode="numeric"
           autoComplete="one-time-code"
+          spellCheck={false}
           pattern={`[0-9]{${length}}`}
           maxLength={length}
           aria-invalid={error ? true : undefined}

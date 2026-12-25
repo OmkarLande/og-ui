@@ -7,7 +7,8 @@
 // </div>
 // One real input over a row of empty boxes, so paste, autofill, selection and backspace are the browser's own.
 // The letters line up with the boxes because they are monospace and spaced by one box and one gap.
-// og-ui.js takes the spaces and dashes out of a pasted code and marks the active box with data-active.
+// With inputmode="numeric", og-ui.js refuses everything but digits; for letters use inputmode="text" spellcheck="false".
+// It also takes the spaces and dashes out of a pasted code and marks the active box with data-active.
 .og-otp {
   --_box: var(--og-control-h-md);
   --_gap: 0.5rem;
