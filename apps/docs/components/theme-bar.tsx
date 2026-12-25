@@ -30,7 +30,7 @@ export function ThemeBar({ compact }: { compact?: boolean }) {
   const { theme, mode, accent, backdrop, density, light, dark, setTheme, setMode, setAccent, setBackdrop, setDensity, setLight, setDark } =
     usePreviewTheme();
   const { modes } = themes.find((t) => t.name === theme) ?? themes[0]!;
-  // color.bg is "var(--og-light, #faf9f6)": the picker starts from the theme's own colour.
+  // color.bg is "var(--og-light, #f2f0ef)": the picker starts from the theme's own colour.
   const own = (m: 'light' | 'dark') => modes[m].color.bg.match(/#[0-9a-f]{6}/i)?.[0] ?? '#808080';
 
   return (

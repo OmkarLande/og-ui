@@ -1,17 +1,17 @@
 /* Colours shared by the home page and the docs. The header switch sets data-og-mode on <html>;
    only the [data-og-theme] preview frames pick their own theme and mode. */
 html:root {
-  --d-bg: #faf9f6;
+  --d-bg: #f2f0ef;
   --d-raised: #fdfdfb;
-  --d-raised-2: #f0eee9;
-  --d-code: #f4f2ee;
+  --d-raised-2: #e9e7e5;
+  --d-code: #ebe9e7;
   --d-text: #1e1e1e;
   --d-muted: #63615c;
-  --d-subtle: #6d6b65;
+  --d-subtle: #67655f;
   --d-soft: #4a4843;
   --d-emerald: #059669;
   --d-shadow: rgb(40 36 28 / 0.22);
-  --d-tk-comment: #6d6b65;
+  --d-tk-comment: #67655f;
   --d-tk-string: #047857;
   --d-tk-tag: #1d4ed8;
   --d-tk-attr: #6d28d9;

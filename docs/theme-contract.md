@@ -20,7 +20,7 @@ Colour, surface and effect tokens have a light and a dark value. `data-og-mode="
 
 ## Colour roles
 
-- `bg` → `--og-color-bg`: page background colour. Example: `var(--og-light, #faf9f6)` in light mode and `var(--og-dark, #1e1e1e)` in dark, so users can set their own
+- `bg` → `--og-color-bg`: page background colour. Example: `var(--og-light, #f2f0ef)` in light mode and `var(--og-dark, #1e1e1e)` in dark, so users can set their own
 - `bgImage` → `--og-color-bg-image`: page background image (gradients for glass and aurora, graph paper for brutal), or `none`. Example: `radial-gradient(at 20% 10%, #c7d2fe, transparent 60%)`
 - `bgSize` → `--og-color-bg-size`: `background-size` for `bgImage`. Example: `auto`, or `24px 24px` for a repeating grid
 - `text` → `--og-color-text`: main text. Example: `#0a0a0b`
@@ -46,7 +46,7 @@ Colour, surface and effect tokens have a light and a dark value. `data-og-mode="
 Three materials: `raised` (cards, buttons, anything above the page), `inset` (inputs, wells, tracks, pressed states) and `overlay` (dialogs, popovers, menus, toasts). Each has the same six tokens; replace `raised` with `inset` or `overlay` in the names.
 
 - `bg` → `--og-surface-raised-bg`: fill; may be translucent for glass. Example: `rgba(255, 255, 255, 0.55)`
-- `bgSolid` → `--og-surface-raised-bg-solid`: opaque fill used under `prefers-reduced-transparency`; must look right on `bg`. Example: `color-mix(in oklab, var(--og-light, #faf9f6) 40%, #ffffff)`, so it follows the page colour
+- `bgSolid` → `--og-surface-raised-bg-solid`: opaque fill used under `prefers-reduced-transparency`; must look right on `bg`. Example: `color-mix(in oklab, var(--og-light, #f2f0ef) 40%, #ffffff)`, so it follows the page colour
 - `border` → `--og-surface-raised-border`: border colour (width is `--og-border-width`), or `transparent`. Example: `#e4e4e7`
 - `shadow` → `--og-surface-raised-shadow`: `box-shadow`, two layers at most. Example: `0 1px 2px rgba(10, 10, 11, 0.05)`
 - `backdrop` → `--og-surface-raised-backdrop`: `backdrop-filter`; only `overlay` should blur, so use `none` for `raised` and `inset`. Example: `blur(20px) saturate(1.6)`
@@ -93,7 +93,7 @@ Cards, inputs and overlays are mixed from the page colour, so they follow `--og-
 
 Default page colours:
 
-- clean: `#faf9f6` light, `#1e1e1e` dark
+- clean: `#f2f0ef` light, `#1e1e1e` dark
 - glass: `#f5ebe4` light, `#191d2e` dark
 - liquid-glass: `#d4e4f7` light, `#151e2e` dark
 - neumorphism: `#eceff4` light, `#2a2d34` dark
