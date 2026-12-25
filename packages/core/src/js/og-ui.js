@@ -690,6 +690,7 @@ function onCodeInput(event) {
 
 /** "123 456" and "123-456" are one code; maxlength would cut off the end. A code of digits loses its letters too. */
 function onCodePaste(event) {
+  if (event.defaultPrevented) return;
   const input = closest(event, '.og-otp__input');
   const text = input && event.clipboardData?.getData('text');
   if (!text) return;

@@ -859,6 +859,10 @@ test('one-time code: digits only, unless inputmode allows letters', async ({ pag
   await expect(code).toHaveValue('12');
   await paste('G-987654');
   await expect(code).toHaveValue('987654');
+  // A page that handles the paste itself keeps it.
+  await code.evaluate((el) => el.addEventListener('paste', (e) => e.preventDefault(), { once: true }));
+  await paste('G-111111');
+  await expect(code).toHaveValue('987654');
   await code.evaluate((el) => (el.inputMode = 'text'));
   await paste('AB1-2CD');
   await expect(code).toHaveValue('AB12CD');
