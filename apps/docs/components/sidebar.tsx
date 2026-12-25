@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { components, groups } from '../lib/components';
 
 const GUIDE_LINKS: [string, string][] = [
   ['/docs/installation/', 'Installation'],
@@ -12,14 +11,17 @@ const GUIDE_LINKS: [string, string][] = [
   ['/docs/theming/contract/', 'Theme contract'],
 ];
 
-export function Sidebar() {
+interface SidebarGroup {
+  title: string;
+  links: [string, string][];
+}
+
+export function Sidebar({ groups }: { groups: SidebarGroup[] }) {
   const path = usePathname();
   const [open, setOpen] = useState(false);
 
   const activeTitle =
-    GUIDE_LINKS.find(([href]) => href === path)?.[1] ??
-    components.find((c) => `/docs/components/${c.slug}/` === path)?.title ??
-    'Browse docs';
+    [...GUIDE_LINKS, ...groups.flatMap((g) => g.links)].find(([href]) => href === path)?.[1] ?? 'Browse docs';
 
   const link = (href: string, label: string) => (
     <li key={href}>
@@ -62,9 +64,9 @@ export function Sidebar() {
         <p className="d-sidebar__head">Get started</p>
         <ul>{GUIDE_LINKS.map(([href, label]) => link(href, label))}</ul>
         {groups.map((g) => (
-          <div key={g}>
-            <p className="d-sidebar__head">{g}</p>
-            <ul>{components.filter((c) => c.group === g).map((c) => link(`/docs/components/${c.slug}/`, c.title))}</ul>
+          <div key={g.title}>
+            <p className="d-sidebar__head">{g.title}</p>
+            <ul>{g.links.map(([href, label]) => link(href, label))}</ul>
           </div>
         ))}
       </div>

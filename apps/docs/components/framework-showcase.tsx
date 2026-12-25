@@ -1,12 +1,8 @@
 'use client';
 
-import { useRef, useState } from 'react';
-import gsap from 'gsap';
-import { useGSAP } from '@gsap/react';
-import { FRAMEWORKS, type FrameworkId } from '../lib/frameworks';
+import { useState } from 'react';
+import { FRAMEWORKS, type FrameworkId } from '../lib/framework-list';
 import { CodeLines, CopyButton } from './code-block';
-
-gsap.registerPlugin(useGSAP);
 
 const SNIPPETS: Record<FrameworkId, string> = {
   react: `import { OgButton, OgCard, OgBadge } from '@og-ui/react';
@@ -105,25 +101,10 @@ const HtmlIcon = () => (
 
 export function FrameworkShowcase() {
   const [active, setActive] = useState<FrameworkId>('react');
-  const codeRef = useRef<HTMLDivElement>(null);
   const code = SNIPPETS[active];
 
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
-        gsap.fromTo(
-          '.d-lines',
-          { autoAlpha: 0.4, y: 5 },
-          { autoAlpha: 1, y: 0, duration: 0.24, ease: 'power2.out', clearProps: 'transform,opacity,visibility' },
-        );
-      });
-    },
-    { scope: codeRef, dependencies: [active], revertOnUpdate: true },
-  );
-
   return (
-    <div className="fw-showcase" data-gsap="reveal">
+    <div className="fw-showcase" data-reveal>
       <div className="fw-showcase__bar">
         <div className="fw-showcase__tabs" role="tablist" aria-label="Framework examples">
           {FRAMEWORKS.map((fw) => (
@@ -152,7 +133,7 @@ export function FrameworkShowcase() {
         </div>
         <CopyButton text={code} className="fw-copy" />
       </div>
-      <div ref={codeRef} className="fw-showcase__code" role="tabpanel">
+      <div className="fw-showcase__code" role="tabpanel">
         <CodeLines code={code} />
       </div>
     </div>

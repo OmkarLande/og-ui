@@ -13,11 +13,16 @@ import { OgInit } from '../../components/og-init';
 import { Search } from '../../components/search';
 import { ModeSwitch } from '../../components/site-mode';
 import { PreviewThemeProvider } from '../../components/theme-context';
+import { components } from '../../lib/components';
+import { themeList } from '../../lib/theme-list';
 
 const sans = Geist({ subsets: ['latin'], variable: '--d-font-sans', display: 'swap' });
 const mono = Geist_Mono({ subsets: ['latin'], variable: '--d-font-mono', display: 'swap' });
-const nunito = Nunito({ subsets: ['latin'], weight: ['500', '600', '700'], variable: '--d-font-nunito', display: 'swap' });
-const grotesk = Space_Grotesk({ subsets: ['latin'], weight: ['500', '700'], variable: '--d-font-grotesk', display: 'swap' });
+// Only some themes use these two, so the browser fetches them when one does.
+const nunito = Nunito({ subsets: ['latin'], weight: ['500', '600', '700'], variable: '--d-font-nunito', display: 'swap', preload: false });
+const grotesk = Space_Grotesk({ subsets: ['latin'], weight: ['500', '700'], variable: '--d-font-grotesk', display: 'swap', preload: false });
+
+const searchEntries = components.map(({ title, group, summary, slug }) => ({ title, group, summary, href: `/docs/components/${slug}/` }));
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://ui.ogom.in'),
@@ -54,7 +59,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           Skip to content
         </a>
         <FrameworkProvider>
-          <PreviewThemeProvider>
+          <PreviewThemeProvider themes={themeList}>
             <OgInit />
             <header className="d-header">
               <div className="d-wrap d-header__row">
@@ -70,7 +75,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                     <Link href="/docs/components/">Components</Link>
                     <Link href="/docs/theming/">Theming</Link>
                   </nav>
-                  <Search />
+                  <Search components={searchEntries} />
                   <ModeSwitch />
                 </div>
               </div>

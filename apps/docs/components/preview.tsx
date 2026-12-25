@@ -1,19 +1,12 @@
 'use client';
 
 import { useEffect, useId, useRef, type CSSProperties } from 'react';
-import gsap from 'gsap';
-import { useGSAP } from '@gsap/react';
 import { initOgUI } from '@og-ui/core/og-ui.js';
-import { withIds } from '../lib/components';
-import { attachComponentMicroMotion } from '../lib/component-micro-motion';
 import { resolvePreviewAccent, usePreviewTheme, type Mode } from './theme-context';
-
-gsap.registerPlugin(useGSAP);
 
 /**
  * A themed frame rendering an HTML snippet from lib/components.ts.
- * Follows the site-wide theme, mode, accent, page colours, backdrop and density unless overridden,
- * and attaches lightweight GSAP micro-interactions (respecting prefers-reduced-motion).
+ * Follows the site-wide theme, mode, accent, page colours, backdrop and density unless overridden.
  */
 export function Preview({
   html,
@@ -35,40 +28,8 @@ export function Preview({
   const activeMode = (mode ?? site.mode) as Mode;
 
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    initOgUI(el);
-    return attachComponentMicroMotion(el);
+    if (ref.current) initOgUI(ref.current);
   }, [html]);
-
-  useGSAP(
-    () => {
-      const root = ref.current;
-      if (!root) return;
-      const targets = Array.from(root.children).filter(
-        (el) => !(el instanceof HTMLDialogElement || el.hasAttribute('popover')),
-      );
-      if (!targets.length) return;
-
-      const mm = gsap.matchMedia();
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
-        gsap.fromTo(
-          targets,
-          { autoAlpha: 0.72, y: 8, scale: 0.985 },
-          {
-            autoAlpha: 1,
-            y: 0,
-            scale: 1,
-            duration: 0.34,
-            stagger: 0.04,
-            ease: 'power3.out',
-            clearProps: 'transform,opacity,visibility',
-          },
-        );
-      });
-    },
-    { scope: ref, dependencies: [activeTheme, activeMode, html], revertOnUpdate: true },
-  );
 
   const style: CSSProperties & Record<string, string> = {};
   if (followControls) {
@@ -98,7 +59,7 @@ export function Preview({
         e.preventDefault();
         (e.target as HTMLFormElement).reset();
       }}
-      dangerouslySetInnerHTML={{ __html: withIds(html, id) }}
+      dangerouslySetInnerHTML={{ __html: html.replaceAll('{id}', id) }}
     />
   );
 }

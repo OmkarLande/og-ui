@@ -1,21 +1,5 @@
 import { withIds, type ComponentDoc, type Variant } from './components.ts';
-
-export type FrameworkId = 'react' | 'nextjs' | 'vue' | 'angular' | 'html';
-
-export interface FrameworkMeta {
-  id: FrameworkId;
-  label: string;
-  icon: string | null;
-  lang: string;
-}
-
-export const FRAMEWORKS: FrameworkMeta[] = [
-  { id: 'react', label: 'React', icon: '/assets/icons/react.svg', lang: 'tsx' },
-  { id: 'nextjs', label: 'Next.js', icon: '/assets/icons/nextjs.svg', lang: 'tsx' },
-  { id: 'vue', label: 'Vue', icon: '/assets/icons/vue.svg', lang: 'vue' },
-  { id: 'angular', label: 'Angular', icon: '/assets/icons/angular.svg', lang: 'ts' },
-  { id: 'html', label: 'HTML', icon: null, lang: 'html' },
-];
+import type { FrameworkId } from './framework-list.ts';
 
 const NEEDS_OG_INIT = new Set([
   'dialog',

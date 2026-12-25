@@ -4,12 +4,13 @@ import { CopyButton } from '../../components/code-block';
 import { FrameworkShowcase } from '../../components/framework-showcase';
 import { HeroWorkbench } from '../../components/hero-workbench';
 import { HomeFrame } from '../../components/home-frame';
-import { HomeMotion } from '../../components/home-motion';
 import { HomeNav } from '../../components/home-nav';
 import { MotionPauseButton } from '../../components/motion-pause-button';
 import { NpmDownloadsStat } from '../../components/npm-downloads-stat';
 import { OgInit } from '../../components/og-init';
+import { TopHash } from '../../components/top-hash';
 import { components } from '../../lib/components';
+import { themeList } from '../../lib/theme-list';
 
 const count = components.length;
 
@@ -63,7 +64,7 @@ const faq: [string, string][] = [
 
 export default function Home() {
   return (
-    <HomeMotion>
+    <>
       <a className="h-skip" href="#top">
         Skip to content
       </a>
@@ -74,20 +75,20 @@ export default function Home() {
         <section className="h-hero" aria-labelledby="hero-h">
           <div className="h-wrap h-hero__inner">
             <div className="h-hero__copy">
-              <span className="h-badge-pill" data-gsap="hero-badge">
+              <span className="h-badge-pill" data-enter>
                 <span className="h-badge-pill__dot" aria-hidden="true" />
                 <span>{count} components · 7 themes</span>
               </span>
 
-              <h1 id="hero-h" data-gsap="hero-title">
+              <h1 id="hero-h" data-enter>
                 One library. Seven themes.
               </h1>
 
-              <p className="h-hero__lead" data-gsap="hero-lead">
+              <p className="h-hero__lead" data-enter>
                 Accessible components for React, Next.js, Vue, and Angular. Switch themes with one attribute.
               </p>
 
-              <div className="h-hero__actions" data-gsap="hero-actions">
+              <div className="h-hero__actions" data-enter>
                 <a className="h-btn h-btn--primary" href="/docs/installation/">
                   Get Started
                 </a>
@@ -123,9 +124,9 @@ export default function Home() {
           <HeroWorkbench />
         </section>
 
-        <section className="h-section" id="components" data-gsap="band" aria-labelledby="components-h">
+        <section className="h-section" id="components" aria-labelledby="components-h">
           <div className="h-wrap">
-            <div className="h-sec-head" data-gsap="reveal">
+            <div className="h-sec-head" data-reveal>
               <div className="h-sec-head__copy">
                 <p className="h-eyebrow">Live Component Showcase</p>
                 <h2 id="components-h">Every component, live in seven themes</h2>
@@ -136,15 +137,15 @@ export default function Home() {
               </a>
             </div>
 
-            <div className="app app--showcase" data-gsap="reveal">
-              <HomeFrame />
+            <div className="app app--showcase" data-reveal>
+              <HomeFrame themes={themeList} />
             </div>
           </div>
         </section>
 
-        <section className="h-section h-section--alt" id="themes" data-gsap="band" aria-labelledby="themes-h">
+        <section className="h-section h-section--alt" id="themes" aria-labelledby="themes-h">
           <div className="h-wrap">
-            <div className="h-sec-head" data-gsap="reveal">
+            <div className="h-sec-head" data-reveal>
               <div className="h-sec-head__copy">
                 <p className="h-eyebrow">Frozen v1.0 Contract</p>
                 <h2 id="themes-h">Seven distinct visual systems from identical markup</h2>
@@ -157,7 +158,7 @@ export default function Home() {
 
             <div className="themes-grid">
               {themes.map((t) => (
-                <div key={t.name} className="theme-tile" data-gsap="reveal">
+                <div key={t.name} className="theme-tile" data-reveal>
                   <p className="theme-tile__name">{t.label}</p>
                   <div
                     className="theme-tile__frame og-live"
@@ -167,7 +168,7 @@ export default function Home() {
                   />
                 </div>
               ))}
-              <div className="theme-tile" data-gsap="reveal">
+              <div className="theme-tile" data-reveal>
                 <p className="theme-tile__name">Custom Accent Override</p>
                 <div
                   className="theme-tile__frame og-live"
@@ -179,21 +180,21 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="figures" data-gsap="reveal">
+            <div className="figures" data-reveal>
               <div>
-                <p className="figure-stat" data-gsap-count="7">7</p>
+                <p className="figure-stat" data-og-ticker>7</p>
                 <p className="figure-desc">themes, each with dedicated light and dark tokens</p>
               </div>
               <div>
-                <p className="figure-stat" data-gsap-count={String(count)}>{count}</p>
+                <p className="figure-stat" data-og-ticker>{count}</p>
                 <p className="figure-desc">accessible components in CSS, React and the registry</p>
               </div>
               <div>
-                <p className="figure-stat" data-gsap-count="420">420</p>
+                <p className="figure-stat" data-og-ticker>420</p>
                 <p className="figure-desc">colour pairs verified for WCAG 2.2 AA contrast</p>
               </div>
               <div>
-                <p className="figure-stat" data-gsap-count="7" data-gsap-suffix=" KB">7 KB</p>
+                <p className="figure-stat" data-og-ticker>7 KB</p>
                 <p className="figure-desc">gzipped progressive script; the rest is pure CSS</p>
               </div>
               <NpmDownloadsStat />
@@ -201,9 +202,9 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="h-section" id="frameworks" data-gsap="band" aria-labelledby="frameworks-h">
+        <section className="h-section" id="frameworks" aria-labelledby="frameworks-h">
           <div className="h-wrap">
-            <div className="fw-center" data-gsap="reveal">
+            <div className="fw-center" data-reveal>
               <p className="h-eyebrow">Individuality &amp; Portability</p>
               <h2 id="frameworks-h">
                 Clean <code translate="no">&lt;Og*&gt;</code> components in React. Idiomatic templates everywhere else.
@@ -219,7 +220,7 @@ export default function Home() {
               <FrameworkShowcase />
             </div>
 
-            <div className="fw-points--3" data-gsap="reveal">
+            <div className="fw-points--3" data-reveal>
               <div className="fw-point">
                 <h3>Component individuality</h3>
                 <p>Each component lives in its own module with explicit props, ref forwarding, and accessible defaults.</p>
@@ -236,10 +237,10 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="h-section h-section--alt h-section--collage" id="motion" data-gsap="band" aria-labelledby="motion-h">
+        <section className="h-section h-section--alt h-section--collage" id="motion" aria-labelledby="motion-h">
           <div className="h-wrap">
             <div className="collage__grid">
-              <div className="collage__intro" data-gsap="reveal">
+              <div className="collage__intro" data-reveal>
                 <p className="h-eyebrow">Motion &amp; Surfaces</p>
                 <h2 id="motion-h">
                   Copy, paste, or build
@@ -252,7 +253,7 @@ export default function Home() {
                 </p>
                 <MotionPauseButton />
               </div>
-              <div className="collage__hero-card og-live" data-og-theme="clean" data-og-mode="dark" data-gsap="reveal">
+              <div className="collage__hero-card og-live" data-og-theme="clean" data-og-mode="dark" data-reveal>
                 <article className="og-card og-beam collage-card">
                   <div className="collage-chrome">
                     <span className="collage-chrome__dot" />
@@ -288,7 +289,7 @@ export default function Home() {
                   </div>
                 </article>
               </div>
-              <div className="collage__auth og-live" data-og-theme="clean" data-og-mode="light" data-gsap="reveal" style={{ ['--og-accent' as string]: '#18181b', ['--og-accent-contrast' as string]: '#ffffff' }}>
+              <div className="collage__auth og-live" data-og-theme="clean" data-og-mode="light" data-reveal style={{ ['--og-accent' as string]: '#18181b', ['--og-accent-contrast' as string]: '#ffffff' }}>
                 <article className="og-card collage-card collage-auth">
                   <div className="collage-auth__brand">
                     <OgBrandMark size={20} />
@@ -314,7 +315,7 @@ export default function Home() {
                   <span className="og-button collage-auth__btn">GitHub</span>
                 </article>
               </div>
-              <div className="collage__edge og-live" data-og-theme="clean" data-og-mode="light" data-gsap="reveal">
+              <div className="collage__edge og-live" data-og-theme="clean" data-og-mode="light" data-reveal>
                 <article className="og-card collage-card collage-edge">
                   <h3>Theme switching at the edge</h3>
                   <p className="og-card__description">
@@ -330,7 +331,7 @@ export default function Home() {
                   </svg>
                 </article>
               </div>
-              <div className="collage__dark-mid og-live" data-og-theme="aurora" data-og-mode="dark" data-gsap="reveal">
+              <div className="collage__dark-mid og-live" data-og-theme="aurora" data-og-mode="dark" data-reveal>
                 <article className="og-card collage-card">
                   <h3>Verified everywhere</h3>
                   <p className="og-card__description">420 foreground pairs checked per release.</p>
@@ -350,7 +351,7 @@ export default function Home() {
                   </div>
                 </article>
               </div>
-              <div className="collage__ticker og-live" data-og-theme="glass" data-og-mode="dark" data-gsap="reveal">
+              <div className="collage__ticker og-live" data-og-theme="glass" data-og-mode="dark" data-reveal>
                 <article className="og-card og-spotlight collage-card collage-ticker-card">
                   <div className="collage-ticker-head">
                     <span className="og-card__description">Tokens served monthly</span>
@@ -359,10 +360,10 @@ export default function Home() {
                   <span className="og-ticker mo-big" data-og-ticker>
                     $48,920
                   </span>
-                  <p className="og-card__description">Hover to replay counter &middot; 60fps tabular numerals</p>
+                  <p className="og-card__description">Counts up on scroll &middot; tabular numerals</p>
                 </article>
               </div>
-              <div className="collage__kbd og-live" data-og-theme="clean" data-og-mode="light" data-gsap="reveal">
+              <div className="collage__kbd og-live" data-og-theme="clean" data-og-mode="light" data-reveal>
                 <article className="og-card collage-card">
                   <h3>Keyboard-first primitives</h3>
                   <p className="og-card__description">APG shortcuts and focus management out of the box.</p>
@@ -388,7 +389,7 @@ export default function Home() {
                   </div>
                 </article>
               </div>
-              <div className="collage__wide-light og-live" data-og-theme="clean" data-og-mode="light" data-gsap="reveal" style={{ ['--og-accent' as string]: '#18181b', ['--og-accent-contrast' as string]: '#ffffff' }}>
+              <div className="collage__wide-light og-live" data-og-theme="clean" data-og-mode="light" data-reveal style={{ ['--og-accent' as string]: '#18181b', ['--og-accent-contrast' as string]: '#ffffff' }}>
                 <article className="og-card collage-card collage-editorial">
                   <div className="collage-editorial__nav">
                     <strong>Studio Craft</strong>
@@ -409,9 +410,9 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="h-section" id="install" data-gsap="band" aria-labelledby="install-h">
+        <section className="h-section" id="install" aria-labelledby="install-h">
           <div className="h-wrap">
-            <div className="h-sec-head" data-gsap="reveal">
+            <div className="h-sec-head" data-reveal>
               <div className="h-sec-head__copy">
                 <p className="h-eyebrow">Quick Setup</p>
                 <h2 id="install-h">Install OG UI in three steps</h2>
@@ -421,7 +422,7 @@ export default function Home() {
 
             <div className="install-live">
               <ol className="og-timeline og-timeline--horizontal install-timeline" data-og-timeline-auto="2600">
-                <li className="og-timeline__item" aria-current="step" data-gsap="reveal">
+                <li className="og-timeline__item" aria-current="step" data-reveal>
                   <span className="og-timeline__marker" aria-hidden="true" />
                   <span className="og-timeline__time">Step 01</span>
                   <div className="og-timeline__content">
@@ -443,7 +444,7 @@ export default function Home() {
                   </div>
                 </li>
 
-                <li className="og-timeline__item" data-gsap="reveal">
+                <li className="og-timeline__item" data-reveal>
                   <span className="og-timeline__marker" aria-hidden="true" />
                   <span className="og-timeline__time">Step 02</span>
                   <div className="og-timeline__content">
@@ -465,7 +466,7 @@ export default function Home() {
                   </div>
                 </li>
 
-                <li className="og-timeline__item" data-gsap="reveal">
+                <li className="og-timeline__item" data-reveal>
                   <span className="og-timeline__marker" aria-hidden="true" />
                   <span className="og-timeline__time">Step 03</span>
                   <div className="og-timeline__content">
@@ -491,9 +492,9 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="h-section h-section--mcp" id="agents" data-gsap="band" aria-labelledby="agents-h">
+        <section className="h-section h-section--mcp" id="agents" aria-labelledby="agents-h">
           <div className="h-wrap mcp-grid">
-            <div className="mcp-copy" data-gsap="reveal">
+            <div className="mcp-copy" data-reveal>
               <div className="mcp-eyebrow">
                 <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
                   <path d="M5 11.5L11.5 5M5 5l6.5 6.5M2.5 8h2M11.5 8h2M8 2.5v2M8 11.5v2" />
@@ -520,7 +521,7 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="mcp-orbit" data-gsap="reveal" aria-label="Supported MCP coding agents">
+            <div className="mcp-orbit" data-reveal aria-label="Supported MCP coding agents">
               <div className="mcp-orbit__center">
                 <p className="mcp-orbit__sub">It builds with</p>
                 <p className="mcp-orbit__num">{count}+ components</p>
@@ -543,15 +544,15 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="h-section h-section--alt" id="faq" data-gsap="band" aria-labelledby="faq-h">
+        <section className="h-section h-section--alt" id="faq" aria-labelledby="faq-h">
           <div className="h-wrap faq-center">
-            <div className="faq-center__head" data-gsap="reveal">
+            <div className="faq-center__head" data-reveal>
               <p className="h-eyebrow">FAQ</p>
               <h2 id="faq-h">Common questions</h2>
               <p>Everything about the theme contract, multi-framework support, and accessibility guarantees.</p>
             </div>
 
-            <div className="faq-list" data-gsap="reveal">
+            <div className="faq-list" data-reveal>
               {faq.map(([q, a], idx) => (
                 <details key={q} className="faq-item" open={idx === 0}>
                   <summary>{q}</summary>
@@ -655,6 +656,7 @@ export default function Home() {
       </footer>
 
       <OgInit />
-    </HomeMotion>
+      <TopHash />
+    </>
   );
 }

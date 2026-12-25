@@ -791,17 +791,6 @@ html:root {
   color: var(--d-text);
 }
 
-[data-enter] {
-  animation: d-enter 700ms var(--d-ease) both;
-}
-
-@keyframes d-enter {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-}
-
 /* Docs pages ------------------------------------------------------------------------- */
 
 .d-docs {
@@ -1349,10 +1338,6 @@ html[data-og-mode='dark'] .agent-tab[aria-selected='true'] .is-ink {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-enter] {
-    animation: none;
-  }
-
   .d-btn,
   .d-pill,
   .d-copy {

@@ -1,5 +1,3 @@
-'use client';
-
 import type { CSSProperties, ReactNode } from 'react';
 
 interface ShowcaseCard {
@@ -325,7 +323,7 @@ function TileCard({ card, duplicate }: { card: ShowcaseCard; duplicate?: boolean
  */
 export function HeroWorkbench() {
   return (
-    <div className="hw-wall" data-gsap="hero-stage" aria-label="Live OG UI component gallery">
+    <div className="hw-wall" data-enter aria-label="Live OG UI component gallery">
       <div className="hw-wall__cols">
         {COLUMNS.map((cards, colIndex) => {
           const reverse = colIndex === 1;

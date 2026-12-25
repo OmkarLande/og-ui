@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { CodeBlock } from '../../../../../components/code-block';
-import { DocsMotion } from '../../../../../components/docs-motion';
 import { ExampleCard } from '../../../../../components/example-card';
 import { InstallTabs } from '../../../../../components/install-tabs';
 import { ThemeBar } from '../../../../../components/theme-bar';
@@ -33,7 +32,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
   );
 
   return (
-    <DocsMotion>
+    <div>
       <article className="d-article">
         <p className="d-eyebrow">{doc.group}</p>
         <h1>{doc.title}</h1>
@@ -75,6 +74,6 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
           </ul>
         </section>
       </article>
-    </DocsMotion>
+    </div>
   );
 }
