@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   alternates: { types: { 'text/plain': '/llms.txt' } },
 };
 
-export const viewport: Viewport = { themeColor: '#faf9f6' };
+export const viewport: Viewport = { themeColor: '#f2f0ef' };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

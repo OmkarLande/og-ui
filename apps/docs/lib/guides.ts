@@ -293,7 +293,7 @@ Every field becomes a CSS variable: \`--og-color-text\`, \`--og-surface-raised-s
 
 ## Choose your light and dark colour
 
-Every theme has a page colour for each mode. Clean uses an off-white, \`#faf9f6\`, and a soft dark, \`#1e1e1e\`. Set your own with two variables, on \`<html>\` or on any element that has its own \`data-og-theme\`:
+Every theme has a page colour for each mode. Clean uses an off-white, \`#f2f0ef\`, and a soft dark, \`#1e1e1e\`. Set your own with two variables, on \`<html>\` or on any element that has its own \`data-og-theme\`:
 
 \`\`\`css
 :root {

@@ -1,7 +1,7 @@
 import { defineTheme } from '../contract.js';
 import { accent, accentContrast, fonts, noGlow, palettes, status, divider, scrim, darkPage, lightPage, mix } from '../shared.js';
 
-const light = lightPage('#faf9f6');
+const light = lightPage('#f2f0ef');
 const dark = darkPage('#1e1e1e');
 
 /** The default: crisp, quiet SaaS. Hairline borders, tiny shadows. */

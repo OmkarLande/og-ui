@@ -145,7 +145,7 @@ test('docs: the mode switch works, survives a reload and carries between home an
   await page.emulateMedia({ colorScheme: 'dark' }); // the site starts light even when the system is dark
   await page.goto(`${site}/`);
   await expect(html).toHaveAttribute('data-og-mode', 'light');
-  expect(await bg()).toBe('rgb(250, 249, 246)');
+  expect(await bg()).toBe('rgb(242, 240, 239)');
 
   await toggle.click();
   await expect(toggle).toHaveAttribute('aria-pressed', 'true');
