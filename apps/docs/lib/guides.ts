@@ -246,13 +246,13 @@ No build step: load the files from a CDN.
 <!doctype html>
 <html lang="en" data-og-theme="clean">
   <head>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@og-ui/tokens@0.1/dist/themes.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@og-ui/core@0.1/dist/og-ui.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@og-ui/tokens/dist/themes.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@og-ui/core/dist/og-ui.css" />
   </head>
   <body>
     <button class="og-button og-button--primary">Save</button>
     <script type="module">
-      import { initOgUI } from 'https://cdn.jsdelivr.net/npm/@og-ui/core@0.1/dist/og-ui.js';
+      import { initOgUI } from 'https://cdn.jsdelivr.net/npm/@og-ui/core/dist/og-ui.js';
       initOgUI();
     </script>
   </body>
