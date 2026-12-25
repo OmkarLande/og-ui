@@ -8,7 +8,7 @@
 
 ### Patch Changes
 
-- 964243a: `og-ui.css` no longer carries a hidden byte-order mark before its first rule, so the page background applies on `:root` without `data-og-theme`.
+- 964243a: `og-ui.css` and `components/tooltip.css` no longer carry a hidden byte-order mark before their first rule, so the page background applies on `:root` without `data-og-theme`. The built CSS is now plain ASCII.
 
 ## 0.7.1
 
