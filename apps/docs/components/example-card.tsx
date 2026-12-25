@@ -1,16 +1,11 @@
 'use client';
 
-import { useRef, useState } from 'react';
-import gsap from 'gsap';
-import { useGSAP } from '@gsap/react';
-import { themes } from '@og-ui/tokens';
-import { FRAMEWORKS, type FrameworkId } from '../lib/frameworks';
+import { useState } from 'react';
+import { FRAMEWORKS, type FrameworkId } from '../lib/framework-list';
 import { CodeLines, CopyButton } from './code-block';
 import { useFramework } from './framework-context';
 import { Preview } from './preview';
 import { usePreviewTheme } from './theme-context';
-
-gsap.registerPlugin(useGSAP);
 
 const HtmlIcon = () => (
   <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -30,25 +25,10 @@ export function ExampleCard({
 }) {
   const { framework, setFramework } = useFramework();
   const [open, setOpen] = useState(false);
-  const { theme, mode } = usePreviewTheme();
-  const codeWrapRef = useRef<HTMLDivElement>(null);
+  const { themes, theme, mode } = usePreviewTheme();
 
-  const themeLabel = themes.find((t) => t.name === theme)?.label.split(' / ')[0] ?? theme;
+  const themeLabel = themes.find((t) => t.name === theme)?.label ?? theme;
   const shown = examples[framework];
-
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
-        gsap.fromTo(
-          '.d-lines',
-          { autoAlpha: 0.45, y: 4 },
-          { autoAlpha: 1, y: 0, duration: 0.22, ease: 'power2.out', clearProps: 'transform,opacity,visibility' },
-        );
-      });
-    },
-    { scope: codeWrapRef, dependencies: [framework], revertOnUpdate: true },
-  );
 
   return (
     <div className="d-example-card">
@@ -59,7 +39,7 @@ export function ExampleCard({
         <Preview html={html} className={previewClassName ? `d-preview ${previewClassName}` : 'd-preview'} />
       </div>
 
-      <div ref={codeWrapRef} className="d-example-card__code" data-open={open || undefined}>
+      <div className="d-example-card__code" data-open={open || undefined}>
         <div className="d-example-card__bar">
           <div className="d-code__tabs" role="group" aria-label="Framework">
             {FRAMEWORKS.map((fw) => (

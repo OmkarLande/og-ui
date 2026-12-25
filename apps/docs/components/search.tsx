@@ -2,25 +2,23 @@
 
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { useRouter } from 'next/navigation';
-import { components } from '../lib/components';
 
-interface Entry {
+export interface Entry {
   title: string;
   group: string;
   summary: string;
   href: string;
 }
 
-const entries: Entry[] = [
+const GUIDES: Entry[] = [
   { title: 'Installation', group: 'Guide', summary: 'CLI, shadcn, npm, React and Next.js', href: '/docs/installation/' },
   { title: 'CLI & MCP Server', group: 'Guide', summary: 'Connect Claude Code, Codex, Cursor, Gemini CLI, VS Code, Windsurf via MCP', href: '/docs/cli/#mcp-server' },
   { title: 'Theming', group: 'Guide', summary: 'The theme contract, every token, writing a theme', href: '/docs/theming/' },
   { title: 'Theme contract', group: 'Guide', summary: 'Every --og-* token (v1.0) and the stability promise', href: '/docs/theming/contract/' },
-  ...components.map((c) => ({ title: c.title, group: c.group, summary: c.summary, href: `/docs/components/${c.slug}/` })),
 ];
 
 /** Title matches first (prefix before substring), then group and summary matches. */
-function search(query: string): Entry[] {
+function search(entries: Entry[], query: string): Entry[] {
   const q = query.trim().toLowerCase();
   if (!q) return entries;
   const scored = entries
@@ -34,7 +32,7 @@ function search(query: string): Entry[] {
 }
 
 /** Header button plus a Ctrl+K / ⌘K / "/" search dialog over components and guides. */
-export function Search() {
+export function Search({ components }: { components: Entry[] }) {
   const router = useRouter();
   const dialog = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
@@ -42,7 +40,7 @@ export function Search() {
   const [query, setQuery] = useState('');
   const [active, setActive] = useState(0);
   const [mac, setMac] = useState(false);
-  const results = useMemo(() => search(query), [query]);
+  const results = useMemo(() => search([...GUIDES, ...components], query), [components, query]);
 
   const open = () => {
     setQuery('');

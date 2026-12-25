@@ -1,12 +1,8 @@
 'use client';
 
-import { useRef, useState, type KeyboardEvent } from 'react';
-import gsap from 'gsap';
-import { useGSAP } from '@gsap/react';
+import { useState, type KeyboardEvent } from 'react';
 import { agents } from '../lib/agents';
 import { CopyButton } from './code-block';
-
-gsap.registerPlugin(useGSAP);
 
 /**
  * Accessible, React-controlled agent connection tabs (Claude Code, Codex, Gemini, Cursor, VS Code, Windsurf…)
@@ -15,23 +11,8 @@ gsap.registerPlugin(useGSAP);
 export function AgentConnect() {
   const [selectedId, setSelectedId] = useState(agents[0]!.id);
   const [partIdx, setPartIdx] = useState(0);
-  const panelRef = useRef<HTMLDivElement>(null);
 
   const current = agents.find((a) => a.id === selectedId) ?? agents[0]!;
-
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
-        gsap.fromTo(
-          panelRef.current,
-          { autoAlpha: 0.4, y: 6 },
-          { autoAlpha: 1, y: 0, duration: 0.25, ease: 'power2.out', clearProps: 'transform,opacity,visibility' },
-        );
-      });
-    },
-    { scope: panelRef, dependencies: [selectedId, partIdx], revertOnUpdate: true },
-  );
 
   const onTabKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     const idx = agents.findIndex((a) => a.id === selectedId);
@@ -70,7 +51,7 @@ export function AgentConnect() {
   const safePartIdx = Math.min(partIdx, current.commands.length - 1);
 
   return (
-    <div className="agent-wrap" data-gsap="reveal">
+    <div className="agent-wrap" data-reveal>
       <div className="agent-tabs" role="tablist" aria-label="Coding agent" onKeyDown={onTabKeyDown}>
         {agents.map((a) => {
           const active = a.id === selectedId;
@@ -103,7 +84,6 @@ export function AgentConnect() {
       </div>
 
       <div
-        ref={panelRef}
         className="agent-panel"
         role="tabpanel"
         id={`agent-panel-${current.id}`}

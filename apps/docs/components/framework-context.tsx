@@ -1,7 +1,7 @@
 'use client';
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
-import type { FrameworkId } from '../lib/frameworks';
+import type { FrameworkId } from '../lib/framework-list';
 
 const STORAGE_KEY = 'og-docs-framework';
 

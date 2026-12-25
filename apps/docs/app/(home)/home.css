@@ -2420,3 +2420,48 @@ html:root {
     transition: none;
   }
 }
+
+/* Entrances: the hero once on load, sections as they scroll in. Rise only: a fade
+   leaves the hero blank until a slow first load is ready to animate, and text at
+   part opacity below the fold fails WCAG contrast. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-enter] {
+    animation: h-enter 550ms cubic-bezier(0.23, 1, 0.32, 1) backwards;
+  }
+
+  h1[data-enter] {
+    animation-delay: 60ms;
+  }
+
+  .h-hero__lead[data-enter] {
+    animation-delay: 120ms;
+  }
+
+  .h-hero__actions[data-enter] {
+    animation-delay: 180ms;
+  }
+
+  .hw-wall[data-enter] {
+    animation-delay: 240ms;
+  }
+
+  @keyframes h-enter {
+    from {
+      translate: 0 14px;
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    [data-reveal] {
+      animation: h-reveal linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 160px;
+    }
+
+    @keyframes h-reveal {
+      from {
+        translate: 0 16px;
+      }
+    }
+  }
+}

@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { AgentConnect } from '../../../../components/agent-connect';
 import { CodeBlock } from '../../../../components/code-block';
-import { DocsMotion } from '../../../../components/docs-motion';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/docs/cli/' },
@@ -25,7 +24,7 @@ npx shadcn@latest add https://ui.ogom.in/r/button-react.json`;
 
 export default function CliAndMcpPage() {
   return (
-    <DocsMotion>
+    <div>
       <article className="d-article">
         <p className="d-eyebrow">Get started</p>
         <h1>CLI &amp; MCP Server</h1>
@@ -73,6 +72,6 @@ export default function CliAndMcpPage() {
           .
         </p>
       </article>
-    </DocsMotion>
+    </div>
   );
 }

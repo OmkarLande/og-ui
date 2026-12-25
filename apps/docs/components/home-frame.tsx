@@ -1,14 +1,9 @@
 'use client';
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import gsap from 'gsap';
-import { useGSAP } from '@gsap/react';
-import { themes } from '@og-ui/tokens';
 import { initOgUI } from '@og-ui/core/og-ui.js';
-import { attachComponentMicroMotion } from '../lib/component-micro-motion';
+import type { ThemeSummary } from '../lib/theme-list';
 import { usePreviewMode } from './site-mode';
-
-gsap.registerPlugin(useGSAP);
 
 const CONTRIBUTION_MONTHS = [
   { label: 'Dec', pct: 58, amount: '$2,420' },
@@ -35,10 +30,10 @@ const SUPPORT_MENU = [
 ] as const;
 
 /**
- * Interactive 4-column component showcase wired to live OG UI CSS and GSAP micro-motion.
+ * Interactive 4-column component showcase wired to live OG UI CSS.
  * Preserves `.app__pane--open` and theme button names (including Neubrutalism) for E2E verification.
  */
-export function HomeFrame() {
+export function HomeFrame({ themes }: { themes: ThemeSummary[] }) {
   const [theme, setTheme] = useState('clean');
   const { mode, setMode } = usePreviewMode();
   const [activeMonth, setActiveMonth] = useState<number>(0);
@@ -50,32 +45,8 @@ export function HomeFrame() {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    initOgUI(el);
-    return attachComponentMicroMotion(el);
+    if (ref.current) initOgUI(ref.current);
   }, []);
-
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
-        gsap.fromTo(
-          '.wb-grid > .wb-col > .og-card, .wb-grid > .wb-col > .wb-nav-pair',
-          { autoAlpha: 0.78, y: 6 },
-          {
-            autoAlpha: 1,
-            y: 0,
-            duration: 0.28,
-            stagger: 0.025,
-            ease: 'power2.out',
-            clearProps: 'transform,opacity,visibility',
-          },
-        );
-      });
-    },
-    { scope: ref, dependencies: [theme, mode], revertOnUpdate: true },
-  );
 
   const frameStyle: (CSSProperties & Record<string, string>) | undefined =
     theme === 'clean'

@@ -1,6 +1,7 @@
 'use client';
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import type { ThemeSummary } from '../lib/theme-list';
 import { usePreviewMode, type Mode } from './site-mode';
 
 export type { Mode };
@@ -23,6 +24,7 @@ export function resolvePreviewAccent(
 }
 
 interface PreviewTheme {
+  themes: ThemeSummary[];
   theme: string;
   mode: Mode;
   accent: string | null;
@@ -42,6 +44,7 @@ interface PreviewTheme {
 }
 
 const Ctx = createContext<PreviewTheme>({
+  themes: [],
   theme: 'clean',
   mode: 'light',
   accent: MONO_ACCENT,
@@ -60,7 +63,7 @@ const Ctx = createContext<PreviewTheme>({
 });
 
 /** The theme, mode, accent, page colours, backdrop and density every preview frame on the site shows, remembered per browser. */
-export function PreviewThemeProvider({ children }: { children: ReactNode }) {
+export function PreviewThemeProvider({ themes, children }: { themes: ThemeSummary[]; children: ReactNode }) {
   const [theme, setTheme] = useState('clean');
   const { mode, setMode, pick, setPick } = usePreviewMode();
   const [accent, setAccentValue] = useState<string | null>(MONO_ACCENT);
@@ -100,6 +103,7 @@ export function PreviewThemeProvider({ children }: { children: ReactNode }) {
   return (
     <Ctx.Provider
       value={{
+        themes,
         theme,
         mode,
         accent,

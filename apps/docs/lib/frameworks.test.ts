@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { components } from './components.ts';
-import { FRAMEWORKS, buildFrameworkExamples } from './frameworks.ts';
+import { buildFrameworkExamples } from './frameworks.ts';
+import { FRAMEWORKS } from './framework-list.ts';
 
 test('every component generates valid examples for all 5 frameworks', () => {
   assert.equal(FRAMEWORKS.length, 5);

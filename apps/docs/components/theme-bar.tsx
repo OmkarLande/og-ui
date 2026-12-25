@@ -1,6 +1,5 @@
 'use client';
 
-import { themes } from '@og-ui/tokens';
 import { MONO_ACCENT, usePreviewTheme, type Backdrop } from './theme-context';
 
 const ACCENTS: { label: string; color: string | null; contrast: string | null; swatchBg?: string }[] = [
@@ -27,11 +26,10 @@ const BACKDROPS: { value: Backdrop; label: string }[] = [
 
 /** Theme pills, light/dark switch, accent swatches, page colours, backdrop and density controls. */
 export function ThemeBar({ compact }: { compact?: boolean }) {
-  const { theme, mode, accent, backdrop, density, light, dark, setTheme, setMode, setAccent, setBackdrop, setDensity, setLight, setDark } =
+  const { themes, theme, mode, accent, backdrop, density, light, dark, setTheme, setMode, setAccent, setBackdrop, setDensity, setLight, setDark } =
     usePreviewTheme();
-  const { modes } = themes.find((t) => t.name === theme) ?? themes[0]!;
-  // color.bg is "var(--og-light, #f2f0ef)": the picker starts from the theme's own colour.
-  const own = (m: 'light' | 'dark') => modes[m].color.bg.match(/#[0-9a-f]{6}/i)?.[0] ?? '#808080';
+  // The picker starts from the theme's own colour.
+  const { page } = themes.find((t) => t.name === theme) ?? themes[0]!;
 
   return (
     <div className={compact ? 'd-themebar d-themebar--compact' : 'd-themebar'}>
@@ -45,7 +43,7 @@ export function ThemeBar({ compact }: { compact?: boolean }) {
               aria-pressed={t.name === theme}
               onClick={() => setTheme(t.name)}
             >
-              {t.label.split(' / ')[0]}
+              {t.label}
             </button>
           ))}
         </div>
@@ -94,7 +92,7 @@ export function ThemeBar({ compact }: { compact?: boolean }) {
               <input
                 type="color"
                 aria-label={`${label} page colour`}
-                value={value ?? own(m)}
+                value={value ?? page[m]}
                 onChange={(e) => {
                   set(e.target.value);
                   setMode(m); // show the mode being edited

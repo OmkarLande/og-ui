@@ -860,9 +860,17 @@ test('one-time code: the box the next character goes in is marked', async ({ pag
 });
 
 test('text fields: a click recolours the edge, with no ring outside it', async ({ page }) => {
+  const expectInside = async (field) => {
+    const outline = await page.locator(field).first().evaluate((el) => {
+      const s = getComputedStyle(el);
+      return { style: s.outlineStyle, outside: parseFloat(s.outlineWidth) + parseFloat(s.outlineOffset) };
+    });
+    expect(outline.style, field).toBe('solid');
+    expect(outline.outside, field).toBeLessThanOrEqual(0);
+  };
   // Focused without a click, which opens the native list.
   await page.locator('.og-select select').first().focus();
-  await expect(page.locator('.og-select select').first()).toHaveCSS('outline-style', 'solid');
+  await expectInside('.og-select select');
   for (const [click, field] of [
     ['.og-input', '.og-input'],
     ['#demo-prompt .og-prompt__input', '#demo-prompt'],
@@ -870,12 +878,7 @@ test('text fields: a click recolours the edge, with no ring outside it', async (
     ['#demo-otp', '#demo-otp ~ .og-otp__box[data-active]'],
   ]) {
     await page.locator(click).first().click();
-    const outline = await page.locator(field).first().evaluate((el) => {
-      const s = getComputedStyle(el);
-      return { style: s.outlineStyle, outside: parseFloat(s.outlineWidth) + parseFloat(s.outlineOffset) };
-    });
-    expect(outline.style, field).toBe('solid');
-    expect(outline.outside, field).toBeLessThanOrEqual(0);
+    await expectInside(field);
   }
 });
 
